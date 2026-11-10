@@ -1,0 +1,2446 @@
+{
+  "documents": {
+    "49ef7529-69e7-4ae8-b15b-39bb0106897e": {
+      "id": "49ef7529-69e7-4ae8-b15b-39bb0106897e",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "CBC_Metabolic_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1587,
+      "upload_timestamp": "2026-03-12T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2026-03-12\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nCOMPLETE BLOOD COUNT (CBC) & METABOLIC PANEL:\nHemoglobin              10.8 g/dL          (12.0 - 15.5 g/dL)       LOW\nRBC Count               3.8 10^6/uL        (4.0 - 5.2 10^6/uL)      LOW\nWBC Count               8.4 10^3/uL        (4.0 - 11.0 10^3/uL)     NORMAL\nPlatelets               245 10^3/uL        (150 - 450 10^3/uL)      NORMAL\nFasting Blood Glucose   138 mg/dL          (70 - 100 mg/dL)         HIGH\nHbA1c                   6.8 %              (4.0 - 5.7 %)            HIGH\nSerum Creatinine        1.1 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nBlood Urea Nitrogen     18 mg/dL           (7 - 20 mg/dL)           NORMAL\nTotal Cholesterol       218 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           185 mg/dL          (50 - 150 mg/dL)         HIGH\nHDL Cholesterol         42 mg/dL           (40 - 60 mg/dL)          NORMAL\nLDL Cholesterol         139 mg/dL          (50 - 100 mg/dL)         HIGH\nPotassium               4.2 mEq/L          (3.5 - 5.0 mEq/L)        NORMAL\nSodium                  141 mEq/L          (135 - 145 mEq/L)        NORMAL\n\nComments: Mild microcytic normochromic anemia. Elevated fasting glucose & glycated hemoglobin indicative of suboptimal glycemic control. Hyperlipidemia flagged.\nBiochemist In-Charge: Dr. R. Gomez, PhD, DABCC",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2026-03-12",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 10.8,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 1.2)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 245.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Hba1C",
+            "value": 6.8,
+            "unit": "%",
+            "reference_range": "4.0 - 5.7 %",
+            "reference_min": 4.0,
+            "reference_max": 5.7,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 1.1)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Blood Urea Nitrogen",
+            "value": 18.0,
+            "unit": "mg/dL",
+            "reference_range": "7.0 - 20.0 mg/dL",
+            "reference_min": 7.0,
+            "reference_max": 20.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 185.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 35.0)"
+          },
+          {
+            "test_name": "Hdl Cholesterol",
+            "value": 42.0,
+            "unit": "mg/dL",
+            "reference_range": "40.0 - 60.0 mg/dL",
+            "reference_min": 40.0,
+            "reference_max": 60.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Ldl Cholesterol",
+            "value": 139.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 100.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 39.0)"
+          },
+          {
+            "test_name": "Potassium",
+            "value": 4.2,
+            "unit": "mEq/L",
+            "reference_range": "3.5 - 5.0 mEq/L",
+            "reference_min": 3.5,
+            "reference_max": 5.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Sodium",
+            "value": 141.0,
+            "unit": "mEq/L",
+            "reference_range": "135.0 - 145.0 mEq/L",
+            "reference_min": 135.0,
+            "reference_max": 145.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 8,
+        "clinical_notes": "Processed 15 test parameter(s) with 8 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "49ef7529-69e7-4ae8-b15b-39bb0106897e",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 15 individual analyte(s). Evaluation reveals 7 parameter(s) within normal limits and 8 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=10.8 g/dL, Fasting Blood Glucose=138.0 mg/dL, Glucose=138.0 mg/dL, Hba1C=6.8 %, Total Cholesterol=218.0 mg/dL, Cholesterol=218.0 mg/dL, Triglycerides=185.0 mg/dL, Ldl Cholesterol=139.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 10.8 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Hba1C is 6.8 % [Ref: 4.0 - 5.7 %] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 185.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Ldl Cholesterol is 139.0 mg/dL [Ref: 50.0 - 100.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T09:14:50.091496",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/49ef7529-69e7-4ae8-b15b-39bb0106897e/image",
+      "has_image": true
+    },
+    "ace96148-0ab8-46c4-acef-5d9fc9f07e5f": {
+      "id": "ace96148-0ab8-46c4-acef-5d9fc9f07e5f",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Prior_CBC_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 773,
+      "upload_timestamp": "2025-11-20T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2025-11-20\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nHISTORICAL METABOLIC PROGRESSION:\nHemoglobin              11.2 g/dL          (12.0 - 15.5 g/dL)       LOW\nFasting Blood Glucose   154 mg/dL          (70 - 100 mg/dL)         HIGH\nSerum Creatinine        1.2 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nTotal Cholesterol       232 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           210 mg/dL          (50 - 150 mg/dL)         HIGH\nPlatelets               260 10^3/uL        (150 - 450 10^3/uL)      NORMAL",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2025-11-20",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 11.2,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 0.8)"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 210.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 60.0)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 260.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 6,
+        "clinical_notes": "Processed 9 test parameter(s) with 6 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "ace96148-0ab8-46c4-acef-5d9fc9f07e5f",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 9 individual analyte(s). Evaluation reveals 3 parameter(s) within normal limits and 6 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=11.2 g/dL, Fasting Blood Glucose=154.0 mg/dL, Glucose=154.0 mg/dL, Total Cholesterol=232.0 mg/dL, Cholesterol=232.0 mg/dL, Triglycerides=210.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 11.2 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 210.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T09:14:50.136387",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/ace96148-0ab8-46c4-acef-5d9fc9f07e5f/image",
+      "has_image": true
+    },
+    "4e1f5b3e-372d-4cf2-a429-31de4a566872": {
+      "id": "4e1f5b3e-372d-4cf2-a429-31de4a566872",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Chest_PA_Radiology_Report_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1173,
+      "upload_timestamp": "2026-03-14T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "DEPARTMENT OF RADIOLOGY & CLINICAL IMAGING\nDIAGNOSTIC RADIOGRAPHY REPORT (CHEST PA VIEW)\nExam Date: 2026-03-14                Accession No: RAD-89412\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nReferring Physician: Dr. Jenkins     Modality: Diagnostic X-Ray Chest PA View\n\nCLINICAL INDICATION:\n58-year-old female with persistent mild dyspnea on exertion and chronic dry cough. Evaluate for pulmonary consolidation or cardiomegaly.\n\nCOMPARISON:\nNo prior imaging available for direct comparison.\n\nFINDINGS:\nLungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.\nCardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.\nThoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles.\n\nIMPRESSION:\nNo acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up.\nReporting Radiologist: Dr. Marcus Sterling, MD, FACR",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "modality": "Computed Tomography (CT)",
+        "body_part": "Chest / Thorax",
+        "clinical_indication": null,
+        "examination_date": "2026-03-14",
+        "findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "impression": "No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "urgency_tier": "Urgent / Emergency"
+      },
+      "summary": {
+        "document_id": "4e1f5b3e-372d-4cf2-a429-31de4a566872",
+        "category": "Radiology",
+        "concise_summary": "Diagnostic Computed Tomography (CT) examination of the Chest / Thorax. Clinical Diagnostic Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist: Triage Urgency Tier: Urgent / Emergency.",
+        "soap_subjective": "Radiological imaging requested for clinical evaluation of Chest / Thorax.",
+        "soap_objective": "Computed Tomography (CT) performed with detailed morphological review of targeted anatomical structures.",
+        "soap_assessment": "Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "soap_plan": "Correlate imaging findings with patient clinical course and prior imaging examinations. Urgency: Urgent / Emergency.",
+        "key_findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "generated_at": "2026-11-09T09:14:50.142952",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/4e1f5b3e-372d-4cf2-a429-31de4a566872/image",
+      "has_image": true
+    },
+    "111205ab-e9f6-4a1e-94b3-dadb4befcd8e": {
+      "id": "111205ab-e9f6-4a1e-94b3-dadb4befcd8e",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Endocrinology_Cardio_Prescription_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 946,
+      "upload_timestamp": "2026-03-15T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "METROPOLITAN CARDIOMETABOLIC CLINIC\nOUTPATIENT PRESCRIPTION & PHARMACOTHERAPY ORDER\nDate: 2026-03-15                     Rx Order #: RX-55214\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nPhysician: Dr. Sarah Jenkins, MD, FACP (Reg # MED-88492)\nReported Symptoms: Fatigue, mild exertional dyspnea, elevated home blood sugars, dyspepsia.\n\nRx Prescribed Medications:\n1. Tab Metformin 500 mg - 1-0-1 (Twice daily) for 30 days. Take with meals.\n2. Tab Atorvastatin 20 mg - 0-0-1 (Once daily at bedtime) for 30 days.\n3. Tab Lisinopril 10 mg - 1-0-0 (Once daily morning) for 30 days. Monitor blood pressure.\n4. Tab Pantoprazole 40 mg - 1-0-0 (Once daily morning) for 14 days before breakfast.\n5. Tab Paracetamol 650 mg - PRN (As needed for headache or fever), max 3 tabs/day.\n\nClinical Notes: Maintain low-glycemic, Mediterranean-style diet. Daily home glucose logging before breakfast.\nDoctor Signature: Dr. Sarah Jenkins [Digital Verified]",
+      "classification": {
+        "predicted_category": "Prescription",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 1.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "doctor_name": "Dr. Dr. Sarah Jenkins",
+        "clinic_or_hospital": "General Medical Center",
+        "prescription_date": "2026-03-15",
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "symptoms": [
+          "Fever",
+          "Dyspnea",
+          "Headache",
+          "Fatigue"
+        ],
+        "medications": [
+          {
+            "drug_name": "Metformin",
+            "dosage": "500 mg",
+            "frequency": "1-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Type 2 Diabetes Mellitus glycemic regulation"
+          },
+          {
+            "drug_name": "Atorvastatin",
+            "dosage": "20 mg",
+            "frequency": "0-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take at bedtime",
+            "possible_indication": "Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis"
+          },
+          {
+            "drug_name": "Lisinopril",
+            "dosage": "10 mg",
+            "frequency": "1-0-0",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Hypertension & heart failure management (ACE inhibitor)"
+          },
+          {
+            "drug_name": "Pantoprazole",
+            "dosage": "40 mg",
+            "frequency": "1-0-0",
+            "duration": "14 days",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Gastroesophageal reflux disease (GERD) & peptic ulcer protection"
+          },
+          {
+            "drug_name": "Paracetamol",
+            "dosage": "650 mg",
+            "frequency": "PRN",
+            "duration": "Course duration as indicated",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+          }
+        ],
+        "clinical_indication_summary": "Prescribed regimen covers: Hypertension & heart failure management (ACE inhibitor); Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Gastroesophageal reflux disease (GERD) & peptic ulcer protection; Type 2 Diabetes Mellitus glycemic regulation.",
+        "safety_disclaimer": "AI-Assisted Indication: This automated analysis is generated for clinical decision support and triage. It does not substitute licensed medical diagnosis. Always cross-examine contraindications."
+      },
+      "summary": {
+        "document_id": "111205ab-e9f6-4a1e-94b3-dadb4befcd8e",
+        "category": "Prescription",
+        "concise_summary": "Outpatient pharmacotherapy regimen containing 5 prescribed therapeutic agent(s). Prescription targets active symptomatic relief for: Fever, Dyspnea, Headache, Fatigue. Prescribed regimen covers: Hypertension & heart failure management (ACE inhibitor); Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Gastroesophageal reflux disease (GERD) & peptic ulcer protection; Type 2 Diabetes Mellitus glycemic regulation.",
+        "soap_subjective": "Patient presenting with reported complaints: Fever, Dyspnea, Headache, Fatigue.",
+        "soap_objective": "Vital signs documented; physical exam and clinical history reviewed by prescribing physician.",
+        "soap_assessment": "Prescribed medical therapy indicated for acute or chronic symptom management.",
+        "soap_plan": "Initiate pharmaceutical therapy as indicated: Metformin 500 mg (1-0-1); Atorvastatin 20 mg (0-0-1); Lisinopril 10 mg (1-0-0); Pantoprazole 40 mg (1-0-0); Paracetamol 650 mg (PRN). Follow medication safety disclaimers.",
+        "key_findings": [
+          "Metformin (500 mg): 1-0-1 for 30 days - Indication: Type 2 Diabetes Mellitus glycemic regulation",
+          "Atorvastatin (20 mg): 0-0-1 for 30 days - Indication: Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis",
+          "Lisinopril (10 mg): 1-0-0 for 30 days - Indication: Hypertension & heart failure management (ACE inhibitor)",
+          "Pantoprazole (40 mg): 1-0-0 for 14 days - Indication: Gastroesophageal reflux disease (GERD) & peptic ulcer protection",
+          "Paracetamol (650 mg): PRN for Course duration as indicated - Indication: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+        ],
+        "generated_at": "2026-11-09T09:14:50.157443",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/111205ab-e9f6-4a1e-94b3-dadb4befcd8e/image",
+      "has_image": true
+    },
+    "d37f2c56-be1b-4719-811e-3c0be0d7861a": {
+      "id": "d37f2c56-be1b-4719-811e-3c0be0d7861a",
+      "patient_id": "PAT-002",
+      "patient_name": "Marcus Brody",
+      "patient_age": 42,
+      "patient_gender": "M",
+      "filename": "Surgical_Discharge_Summary_PAT002.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1487,
+      "upload_timestamp": "2026-03-10T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - DEPARTMENT OF GENERAL SURGERY\nINPATIENT DISCHARGE SUMMARY\nPatient Name: Marcus Brody           Patient ID: PAT-002\nDate of Admission: 2026-03-05        Date of Discharge: 2026-03-10\nAttending Surgeon: Dr. Robert Chen, FACS\n\nPRIMARY DIAGNOSIS:\nAcute calculous cholecystitis with localized pericholecystic fluid.\n\nSECONDARY DIAGNOSES:\nEssential hypertension, controlled.\n\nPROCEDURE PERFORMED:\nLaparoscopic Cholecystectomy (performed 2026-03-06 under general anesthesia).\n\nHOSPITAL COURSE:\n42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours prior to discharge.\n\nDISCHARGE CONDITION:\nStable, ambulating independently, surgical trocar port sites healing cleanly with intact steri-strips.\n\nDISCHARGE MEDICATIONS:\n- Tab Amoxicillin 500 mg every 8 hours for 5 days.\n- Tab Paracetamol 650 mg PRN for mild surgical site discomfort.\n- Tab Pantoprazole 40 mg once daily for 7 days.\n\nFOLLOW-UP INSTRUCTIONS:\nReturn to surgical outpatient clinic in 10 days for wound check. Avoid lifting heavy objects (>10 lbs) for 3 weeks.",
+      "classification": {
+        "predicted_category": "Discharge Summary",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 1.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "admission_date": "2026-03-05",
+        "discharge_date": "2026-03-05",
+        "primary_diagnosis": "Acute clinical condition requiring inpatient observation",
+        "secondary_diagnoses": [],
+        "hospital_course": "42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours p",
+        "discharge_condition": "Stable & Afebrile",
+        "discharge_medications": [
+          "Tab Amoxicillin 500 mg every 8 hours for 5 days.",
+          "Tab Paracetamol 650 mg PRN for mild surgical site discomfort.",
+          "Tab Pantoprazole 40 mg once daily for 7 days."
+        ],
+        "follow_up_instructions": "Return for clinic review in 7 to 10 days or immediately if symptoms recur."
+      },
+      "summary": {
+        "document_id": "d37f2c56-be1b-4719-811e-3c0be0d7861a",
+        "category": "Discharge Summary",
+        "concise_summary": "Hospital Inpatient Discharge Summary. Primary Diagnosis: Acute clinical condition requiring inpatient observation. Hospital Course: 42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple galls... Condition on discharge: Stable. 3 discharge medication(s) prescribed with outpatient follow-up orders.",
+        "soap_subjective": "Inpatient admission and medical stabilization complete.",
+        "soap_objective": "Patient afebrile, hemodynamically stable, tolerating oral intake.",
+        "soap_assessment": "Final Diagnosis: Acute clinical condition requiring inpatient observation.",
+        "soap_plan": "Continue discharge medications. Follow up in outpatient clinic in 7-10 days.",
+        "key_findings": [
+          "Primary Diagnosis: Acute clinical condition requiring inpatient observation",
+          "Discharge Condition: Stable",
+          "Prescribed Meds: 3 item(s)"
+        ],
+        "generated_at": "2026-11-09T09:14:50.164186",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/d37f2c56-be1b-4719-811e-3c0be0d7861a/image",
+      "has_image": true
+    },
+    "d342d042-06ad-45bc-b45e-5ef8694e854d": {
+      "id": "d342d042-06ad-45bc-b45e-5ef8694e854d",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "CBC_Metabolic_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1587,
+      "upload_timestamp": "2026-03-12T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2026-03-12\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nCOMPLETE BLOOD COUNT (CBC) & METABOLIC PANEL:\nHemoglobin              10.8 g/dL          (12.0 - 15.5 g/dL)       LOW\nRBC Count               3.8 10^6/uL        (4.0 - 5.2 10^6/uL)      LOW\nWBC Count               8.4 10^3/uL        (4.0 - 11.0 10^3/uL)     NORMAL\nPlatelets               245 10^3/uL        (150 - 450 10^3/uL)      NORMAL\nFasting Blood Glucose   138 mg/dL          (70 - 100 mg/dL)         HIGH\nHbA1c                   6.8 %              (4.0 - 5.7 %)            HIGH\nSerum Creatinine        1.1 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nBlood Urea Nitrogen     18 mg/dL           (7 - 20 mg/dL)           NORMAL\nTotal Cholesterol       218 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           185 mg/dL          (50 - 150 mg/dL)         HIGH\nHDL Cholesterol         42 mg/dL           (40 - 60 mg/dL)          NORMAL\nLDL Cholesterol         139 mg/dL          (50 - 100 mg/dL)         HIGH\nPotassium               4.2 mEq/L          (3.5 - 5.0 mEq/L)        NORMAL\nSodium                  141 mEq/L          (135 - 145 mEq/L)        NORMAL\n\nComments: Mild microcytic normochromic anemia. Elevated fasting glucose & glycated hemoglobin indicative of suboptimal glycemic control. Hyperlipidemia flagged.\nBiochemist In-Charge: Dr. R. Gomez, PhD, DABCC",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2026-03-12",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 10.8,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 1.2)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 245.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Hba1C",
+            "value": 6.8,
+            "unit": "%",
+            "reference_range": "4.0 - 5.7 %",
+            "reference_min": 4.0,
+            "reference_max": 5.7,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 1.1)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Blood Urea Nitrogen",
+            "value": 18.0,
+            "unit": "mg/dL",
+            "reference_range": "7.0 - 20.0 mg/dL",
+            "reference_min": 7.0,
+            "reference_max": 20.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 185.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 35.0)"
+          },
+          {
+            "test_name": "Hdl Cholesterol",
+            "value": 42.0,
+            "unit": "mg/dL",
+            "reference_range": "40.0 - 60.0 mg/dL",
+            "reference_min": 40.0,
+            "reference_max": 60.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Ldl Cholesterol",
+            "value": 139.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 100.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 39.0)"
+          },
+          {
+            "test_name": "Potassium",
+            "value": 4.2,
+            "unit": "mEq/L",
+            "reference_range": "3.5 - 5.0 mEq/L",
+            "reference_min": 3.5,
+            "reference_max": 5.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Sodium",
+            "value": 141.0,
+            "unit": "mEq/L",
+            "reference_range": "135.0 - 145.0 mEq/L",
+            "reference_min": 135.0,
+            "reference_max": 145.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 8,
+        "clinical_notes": "Processed 15 test parameter(s) with 8 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "d342d042-06ad-45bc-b45e-5ef8694e854d",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 15 individual analyte(s). Evaluation reveals 7 parameter(s) within normal limits and 8 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=10.8 g/dL, Fasting Blood Glucose=138.0 mg/dL, Glucose=138.0 mg/dL, Hba1C=6.8 %, Total Cholesterol=218.0 mg/dL, Cholesterol=218.0 mg/dL, Triglycerides=185.0 mg/dL, Ldl Cholesterol=139.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 10.8 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Hba1C is 6.8 % [Ref: 4.0 - 5.7 %] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 185.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Ldl Cholesterol is 139.0 mg/dL [Ref: 50.0 - 100.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T10:07:07.747717",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/d342d042-06ad-45bc-b45e-5ef8694e854d/image",
+      "has_image": true
+    },
+    "78cf7487-5f20-4b27-b1d6-2c3368fe9960": {
+      "id": "78cf7487-5f20-4b27-b1d6-2c3368fe9960",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Prior_CBC_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 773,
+      "upload_timestamp": "2025-11-20T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2025-11-20\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nHISTORICAL METABOLIC PROGRESSION:\nHemoglobin              11.2 g/dL          (12.0 - 15.5 g/dL)       LOW\nFasting Blood Glucose   154 mg/dL          (70 - 100 mg/dL)         HIGH\nSerum Creatinine        1.2 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nTotal Cholesterol       232 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           210 mg/dL          (50 - 150 mg/dL)         HIGH\nPlatelets               260 10^3/uL        (150 - 450 10^3/uL)      NORMAL",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2025-11-20",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 11.2,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 0.8)"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 210.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 60.0)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 260.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 6,
+        "clinical_notes": "Processed 9 test parameter(s) with 6 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "78cf7487-5f20-4b27-b1d6-2c3368fe9960",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 9 individual analyte(s). Evaluation reveals 3 parameter(s) within normal limits and 6 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=11.2 g/dL, Fasting Blood Glucose=154.0 mg/dL, Glucose=154.0 mg/dL, Total Cholesterol=232.0 mg/dL, Cholesterol=232.0 mg/dL, Triglycerides=210.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 11.2 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 210.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T10:07:07.754950",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/78cf7487-5f20-4b27-b1d6-2c3368fe9960/image",
+      "has_image": true
+    },
+    "91f2f01d-20dc-41e0-ac96-97fe84f792dd": {
+      "id": "91f2f01d-20dc-41e0-ac96-97fe84f792dd",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Chest_PA_Radiology_Report_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1173,
+      "upload_timestamp": "2026-03-14T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "DEPARTMENT OF RADIOLOGY & CLINICAL IMAGING\nDIAGNOSTIC RADIOGRAPHY REPORT (CHEST PA VIEW)\nExam Date: 2026-03-14                Accession No: RAD-89412\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nReferring Physician: Dr. Jenkins     Modality: Diagnostic X-Ray Chest PA View\n\nCLINICAL INDICATION:\n58-year-old female with persistent mild dyspnea on exertion and chronic dry cough. Evaluate for pulmonary consolidation or cardiomegaly.\n\nCOMPARISON:\nNo prior imaging available for direct comparison.\n\nFINDINGS:\nLungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.\nCardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.\nThoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles.\n\nIMPRESSION:\nNo acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up.\nReporting Radiologist: Dr. Marcus Sterling, MD, FACR",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "modality": "Computed Tomography (CT)",
+        "body_part": "Chest / Thorax",
+        "clinical_indication": null,
+        "examination_date": "2026-03-14",
+        "findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "impression": "No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "urgency_tier": "Urgent / Emergency"
+      },
+      "summary": {
+        "document_id": "91f2f01d-20dc-41e0-ac96-97fe84f792dd",
+        "category": "Radiology",
+        "concise_summary": "Diagnostic Computed Tomography (CT) examination of the Chest / Thorax. Clinical Diagnostic Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist: Triage Urgency Tier: Urgent / Emergency.",
+        "soap_subjective": "Radiological imaging requested for clinical evaluation of Chest / Thorax.",
+        "soap_objective": "Computed Tomography (CT) performed with detailed morphological review of targeted anatomical structures.",
+        "soap_assessment": "Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "soap_plan": "Correlate imaging findings with patient clinical course and prior imaging examinations. Urgency: Urgent / Emergency.",
+        "key_findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "generated_at": "2026-11-09T10:07:07.761252",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/91f2f01d-20dc-41e0-ac96-97fe84f792dd/image",
+      "has_image": true
+    },
+    "5e5c807f-295b-45d7-a848-38246ff569b7": {
+      "id": "5e5c807f-295b-45d7-a848-38246ff569b7",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Endocrinology_Cardio_Prescription_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 946,
+      "upload_timestamp": "2026-03-15T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "METROPOLITAN CARDIOMETABOLIC CLINIC\nOUTPATIENT PRESCRIPTION & PHARMACOTHERAPY ORDER\nDate: 2026-03-15                     Rx Order #: RX-55214\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nPhysician: Dr. Sarah Jenkins, MD, FACP (Reg # MED-88492)\nReported Symptoms: Fatigue, mild exertional dyspnea, elevated home blood sugars, dyspepsia.\n\nRx Prescribed Medications:\n1. Tab Metformin 500 mg - 1-0-1 (Twice daily) for 30 days. Take with meals.\n2. Tab Atorvastatin 20 mg - 0-0-1 (Once daily at bedtime) for 30 days.\n3. Tab Lisinopril 10 mg - 1-0-0 (Once daily morning) for 30 days. Monitor blood pressure.\n4. Tab Pantoprazole 40 mg - 1-0-0 (Once daily morning) for 14 days before breakfast.\n5. Tab Paracetamol 650 mg - PRN (As needed for headache or fever), max 3 tabs/day.\n\nClinical Notes: Maintain low-glycemic, Mediterranean-style diet. Daily home glucose logging before breakfast.\nDoctor Signature: Dr. Sarah Jenkins [Digital Verified]",
+      "classification": {
+        "predicted_category": "Prescription",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 1.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "doctor_name": "Dr. Dr. Sarah Jenkins",
+        "clinic_or_hospital": "General Medical Center",
+        "prescription_date": "2026-03-15",
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "symptoms": [
+          "Fever",
+          "Dyspnea",
+          "Headache",
+          "Fatigue"
+        ],
+        "medications": [
+          {
+            "drug_name": "Metformin",
+            "dosage": "500 mg",
+            "frequency": "1-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Type 2 Diabetes Mellitus glycemic regulation"
+          },
+          {
+            "drug_name": "Atorvastatin",
+            "dosage": "20 mg",
+            "frequency": "0-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take at bedtime",
+            "possible_indication": "Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis"
+          },
+          {
+            "drug_name": "Lisinopril",
+            "dosage": "10 mg",
+            "frequency": "1-0-0",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Hypertension & heart failure management (ACE inhibitor)"
+          },
+          {
+            "drug_name": "Pantoprazole",
+            "dosage": "40 mg",
+            "frequency": "1-0-0",
+            "duration": "14 days",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Gastroesophageal reflux disease (GERD) & peptic ulcer protection"
+          },
+          {
+            "drug_name": "Paracetamol",
+            "dosage": "650 mg",
+            "frequency": "PRN",
+            "duration": "Course duration as indicated",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+          }
+        ],
+        "clinical_indication_summary": "Prescribed regimen covers: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Type 2 Diabetes Mellitus glycemic regulation; Gastroesophageal reflux disease (GERD) & peptic ulcer protection; Hypertension & heart failure management (ACE inhibitor).",
+        "safety_disclaimer": "AI-Assisted Indication: This automated analysis is generated for clinical decision support and triage. It does not substitute licensed medical diagnosis. Always cross-examine contraindications."
+      },
+      "summary": {
+        "document_id": "5e5c807f-295b-45d7-a848-38246ff569b7",
+        "category": "Prescription",
+        "concise_summary": "Outpatient pharmacotherapy regimen containing 5 prescribed therapeutic agent(s). Prescription targets active symptomatic relief for: Fever, Dyspnea, Headache, Fatigue. Prescribed regimen covers: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Type 2 Diabetes Mellitus glycemic regulation; Gastroesophageal reflux disease (GERD) & peptic ulcer protection; Hypertension & heart failure management (ACE inhibitor).",
+        "soap_subjective": "Patient presenting with reported complaints: Fever, Dyspnea, Headache, Fatigue.",
+        "soap_objective": "Vital signs documented; physical exam and clinical history reviewed by prescribing physician.",
+        "soap_assessment": "Prescribed medical therapy indicated for acute or chronic symptom management.",
+        "soap_plan": "Initiate pharmaceutical therapy as indicated: Metformin 500 mg (1-0-1); Atorvastatin 20 mg (0-0-1); Lisinopril 10 mg (1-0-0); Pantoprazole 40 mg (1-0-0); Paracetamol 650 mg (PRN). Follow medication safety disclaimers.",
+        "key_findings": [
+          "Metformin (500 mg): 1-0-1 for 30 days - Indication: Type 2 Diabetes Mellitus glycemic regulation",
+          "Atorvastatin (20 mg): 0-0-1 for 30 days - Indication: Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis",
+          "Lisinopril (10 mg): 1-0-0 for 30 days - Indication: Hypertension & heart failure management (ACE inhibitor)",
+          "Pantoprazole (40 mg): 1-0-0 for 14 days - Indication: Gastroesophageal reflux disease (GERD) & peptic ulcer protection",
+          "Paracetamol (650 mg): PRN for Course duration as indicated - Indication: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+        ],
+        "generated_at": "2026-11-09T10:07:07.776026",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/5e5c807f-295b-45d7-a848-38246ff569b7/image",
+      "has_image": true
+    },
+    "e81b9554-70f5-423d-a3d0-8f4055f989fb": {
+      "id": "e81b9554-70f5-423d-a3d0-8f4055f989fb",
+      "patient_id": "PAT-002",
+      "patient_name": "Marcus Brody",
+      "patient_age": 42,
+      "patient_gender": "M",
+      "filename": "Surgical_Discharge_Summary_PAT002.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1487,
+      "upload_timestamp": "2026-03-10T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - DEPARTMENT OF GENERAL SURGERY\nINPATIENT DISCHARGE SUMMARY\nPatient Name: Marcus Brody           Patient ID: PAT-002\nDate of Admission: 2026-03-05        Date of Discharge: 2026-03-10\nAttending Surgeon: Dr. Robert Chen, FACS\n\nPRIMARY DIAGNOSIS:\nAcute calculous cholecystitis with localized pericholecystic fluid.\n\nSECONDARY DIAGNOSES:\nEssential hypertension, controlled.\n\nPROCEDURE PERFORMED:\nLaparoscopic Cholecystectomy (performed 2026-03-06 under general anesthesia).\n\nHOSPITAL COURSE:\n42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours prior to discharge.\n\nDISCHARGE CONDITION:\nStable, ambulating independently, surgical trocar port sites healing cleanly with intact steri-strips.\n\nDISCHARGE MEDICATIONS:\n- Tab Amoxicillin 500 mg every 8 hours for 5 days.\n- Tab Paracetamol 650 mg PRN for mild surgical site discomfort.\n- Tab Pantoprazole 40 mg once daily for 7 days.\n\nFOLLOW-UP INSTRUCTIONS:\nReturn to surgical outpatient clinic in 10 days for wound check. Avoid lifting heavy objects (>10 lbs) for 3 weeks.",
+      "classification": {
+        "predicted_category": "Discharge Summary",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 1.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "admission_date": "2026-03-05",
+        "discharge_date": "2026-03-05",
+        "primary_diagnosis": "Acute clinical condition requiring inpatient observation",
+        "secondary_diagnoses": [],
+        "hospital_course": "42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours p",
+        "discharge_condition": "Stable & Afebrile",
+        "discharge_medications": [
+          "Tab Amoxicillin 500 mg every 8 hours for 5 days.",
+          "Tab Paracetamol 650 mg PRN for mild surgical site discomfort.",
+          "Tab Pantoprazole 40 mg once daily for 7 days."
+        ],
+        "follow_up_instructions": "Return for clinic review in 7 to 10 days or immediately if symptoms recur."
+      },
+      "summary": {
+        "document_id": "e81b9554-70f5-423d-a3d0-8f4055f989fb",
+        "category": "Discharge Summary",
+        "concise_summary": "Hospital Inpatient Discharge Summary. Primary Diagnosis: Acute clinical condition requiring inpatient observation. Hospital Course: 42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple galls... Condition on discharge: Stable. 3 discharge medication(s) prescribed with outpatient follow-up orders.",
+        "soap_subjective": "Inpatient admission and medical stabilization complete.",
+        "soap_objective": "Patient afebrile, hemodynamically stable, tolerating oral intake.",
+        "soap_assessment": "Final Diagnosis: Acute clinical condition requiring inpatient observation.",
+        "soap_plan": "Continue discharge medications. Follow up in outpatient clinic in 7-10 days.",
+        "key_findings": [
+          "Primary Diagnosis: Acute clinical condition requiring inpatient observation",
+          "Discharge Condition: Stable",
+          "Prescribed Meds: 3 item(s)"
+        ],
+        "generated_at": "2026-11-09T10:07:07.783407",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/e81b9554-70f5-423d-a3d0-8f4055f989fb/image",
+      "has_image": true
+    },
+    "751d0109-c7a9-495a-91e6-5b58428a71b7": {
+      "id": "751d0109-c7a9-495a-91e6-5b58428a71b7",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "CBC_Metabolic_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1587,
+      "upload_timestamp": "2026-03-12T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2026-03-12\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nCOMPLETE BLOOD COUNT (CBC) & METABOLIC PANEL:\nHemoglobin              10.8 g/dL          (12.0 - 15.5 g/dL)       LOW\nRBC Count               3.8 10^6/uL        (4.0 - 5.2 10^6/uL)      LOW\nWBC Count               8.4 10^3/uL        (4.0 - 11.0 10^3/uL)     NORMAL\nPlatelets               245 10^3/uL        (150 - 450 10^3/uL)      NORMAL\nFasting Blood Glucose   138 mg/dL          (70 - 100 mg/dL)         HIGH\nHbA1c                   6.8 %              (4.0 - 5.7 %)            HIGH\nSerum Creatinine        1.1 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nBlood Urea Nitrogen     18 mg/dL           (7 - 20 mg/dL)           NORMAL\nTotal Cholesterol       218 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           185 mg/dL          (50 - 150 mg/dL)         HIGH\nHDL Cholesterol         42 mg/dL           (40 - 60 mg/dL)          NORMAL\nLDL Cholesterol         139 mg/dL          (50 - 100 mg/dL)         HIGH\nPotassium               4.2 mEq/L          (3.5 - 5.0 mEq/L)        NORMAL\nSodium                  141 mEq/L          (135 - 145 mEq/L)        NORMAL\n\nComments: Mild microcytic normochromic anemia. Elevated fasting glucose & glycated hemoglobin indicative of suboptimal glycemic control. Hyperlipidemia flagged.\nBiochemist In-Charge: Dr. R. Gomez, PhD, DABCC",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2026-03-12",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 10.8,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 1.2)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 245.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 138.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 38.0)"
+          },
+          {
+            "test_name": "Hba1C",
+            "value": 6.8,
+            "unit": "%",
+            "reference_range": "4.0 - 5.7 %",
+            "reference_min": 4.0,
+            "reference_max": 5.7,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 1.1)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.1,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Blood Urea Nitrogen",
+            "value": 18.0,
+            "unit": "mg/dL",
+            "reference_range": "7.0 - 20.0 mg/dL",
+            "reference_min": 7.0,
+            "reference_max": 20.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 218.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 18.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 185.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 35.0)"
+          },
+          {
+            "test_name": "Hdl Cholesterol",
+            "value": 42.0,
+            "unit": "mg/dL",
+            "reference_range": "40.0 - 60.0 mg/dL",
+            "reference_min": 40.0,
+            "reference_max": 60.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Ldl Cholesterol",
+            "value": 139.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 100.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 39.0)"
+          },
+          {
+            "test_name": "Potassium",
+            "value": 4.2,
+            "unit": "mEq/L",
+            "reference_range": "3.5 - 5.0 mEq/L",
+            "reference_min": 3.5,
+            "reference_max": 5.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Sodium",
+            "value": 141.0,
+            "unit": "mEq/L",
+            "reference_range": "135.0 - 145.0 mEq/L",
+            "reference_min": 135.0,
+            "reference_max": 145.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 8,
+        "clinical_notes": "Processed 15 test parameter(s) with 8 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "751d0109-c7a9-495a-91e6-5b58428a71b7",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 15 individual analyte(s). Evaluation reveals 7 parameter(s) within normal limits and 8 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=10.8 g/dL, Fasting Blood Glucose=138.0 mg/dL, Glucose=138.0 mg/dL, Hba1C=6.8 %, Total Cholesterol=218.0 mg/dL, Cholesterol=218.0 mg/dL, Triglycerides=185.0 mg/dL, Ldl Cholesterol=139.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 10.8 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 138.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Hba1C is 6.8 % [Ref: 4.0 - 5.7 %] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 218.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 185.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Ldl Cholesterol is 139.0 mg/dL [Ref: 50.0 - 100.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T10:38:30.468243",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/751d0109-c7a9-495a-91e6-5b58428a71b7/image",
+      "has_image": true
+    },
+    "1bd450d3-8b9f-45ed-b7f8-39742f373a82": {
+      "id": "1bd450d3-8b9f-45ed-b7f8-39742f373a82",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Prior_CBC_Lab_Panel_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 773,
+      "upload_timestamp": "2025-11-20T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - CENTRAL PATHOLOGY LABORATORY\nLABORATORY REPORT & CLINICAL BIOCHEMISTRY PANEL\nSpecimen: Whole Blood / Serum        Collection Date: 2025-11-20\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nAge: 58   Gender: Female             Attending: Dr. Sarah Jenkins, MD\n\nHISTORICAL METABOLIC PROGRESSION:\nHemoglobin              11.2 g/dL          (12.0 - 15.5 g/dL)       LOW\nFasting Blood Glucose   154 mg/dL          (70 - 100 mg/dL)         HIGH\nSerum Creatinine        1.2 mg/dL          (0.6 - 1.2 mg/dL)        NORMAL\nTotal Cholesterol       232 mg/dL          (125 - 200 mg/dL)        HIGH\nTriglycerides           210 mg/dL          (50 - 150 mg/dL)         HIGH\nPlatelets               260 10^3/uL        (150 - 450 10^3/uL)      NORMAL",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "collection_date": "2025-11-20",
+        "specimen": "Blood/Serum",
+        "parameters": [
+          {
+            "test_name": "Hemoglobin",
+            "value": 11.2,
+            "unit": "g/dL",
+            "reference_range": "12.0 - 15.5 g/dL",
+            "reference_min": 12.0,
+            "reference_max": 15.5,
+            "status": "Low",
+            "interpretation": "Below standard reference range (deficit of 0.8)"
+          },
+          {
+            "test_name": "Fasting Blood Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Glucose",
+            "value": 154.0,
+            "unit": "mg/dL",
+            "reference_range": "70.0 - 100.0 mg/dL",
+            "reference_min": 70.0,
+            "reference_max": 100.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 54.0)"
+          },
+          {
+            "test_name": "Serum Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Creatinine",
+            "value": 1.2,
+            "unit": "mg/dL",
+            "reference_range": "0.6 - 1.2 mg/dL",
+            "reference_min": 0.6,
+            "reference_max": 1.2,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          },
+          {
+            "test_name": "Total Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Cholesterol",
+            "value": 232.0,
+            "unit": "mg/dL",
+            "reference_range": "125.0 - 200.0 mg/dL",
+            "reference_min": 125.0,
+            "reference_max": 200.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 32.0)"
+          },
+          {
+            "test_name": "Triglycerides",
+            "value": 210.0,
+            "unit": "mg/dL",
+            "reference_range": "50.0 - 150.0 mg/dL",
+            "reference_min": 50.0,
+            "reference_max": 150.0,
+            "status": "High",
+            "interpretation": "Elevated above standard reference range (excess of 60.0)"
+          },
+          {
+            "test_name": "Platelets",
+            "value": 260.0,
+            "unit": "10^3/uL",
+            "reference_range": "150.0 - 450.0 10^3/uL",
+            "reference_min": 150.0,
+            "reference_max": 450.0,
+            "status": "Normal",
+            "interpretation": "Within expected biological reference interval"
+          }
+        ],
+        "abnormal_count": 6,
+        "clinical_notes": "Processed 9 test parameter(s) with 6 abnormal finding(s)."
+      },
+      "summary": {
+        "document_id": "1bd450d3-8b9f-45ed-b7f8-39742f373a82",
+        "category": "Laboratory",
+        "concise_summary": "Comprehensive diagnostic laboratory panel comprised of 9 individual analyte(s). Evaluation reveals 3 parameter(s) within normal limits and 6 abnormal deviation(s).",
+        "soap_subjective": "Routine blood/specimen collection for clinical lab monitoring.",
+        "soap_objective": "Diagnostic assays performed. Abnormal values: Hemoglobin=11.2 g/dL, Fasting Blood Glucose=154.0 mg/dL, Glucose=154.0 mg/dL, Total Cholesterol=232.0 mg/dL, Cholesterol=232.0 mg/dL, Triglycerides=210.0 mg/dL",
+        "soap_assessment": "Physiological biochemical status: Metabolic/hematologic anomalies noted.",
+        "soap_plan": "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology.",
+        "key_findings": [
+          "Abnormal: Hemoglobin is 11.2 g/dL [Ref: 12.0 - 15.5 g/dL] - ValueStatus.LOW",
+          "Abnormal: Fasting Blood Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Glucose is 154.0 mg/dL [Ref: 70.0 - 100.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Total Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Cholesterol is 232.0 mg/dL [Ref: 125.0 - 200.0 mg/dL] - ValueStatus.HIGH",
+          "Abnormal: Triglycerides is 210.0 mg/dL [Ref: 50.0 - 150.0 mg/dL] - ValueStatus.HIGH"
+        ],
+        "generated_at": "2026-11-09T10:38:30.478298",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/1bd450d3-8b9f-45ed-b7f8-39742f373a82/image",
+      "has_image": true
+    },
+    "d870a480-d39e-40fa-a387-fed0d7693962": {
+      "id": "d870a480-d39e-40fa-a387-fed0d7693962",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Chest_PA_Radiology_Report_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1173,
+      "upload_timestamp": "2026-03-14T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "DEPARTMENT OF RADIOLOGY & CLINICAL IMAGING\nDIAGNOSTIC RADIOGRAPHY REPORT (CHEST PA VIEW)\nExam Date: 2026-03-14                Accession No: RAD-89412\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nReferring Physician: Dr. Jenkins     Modality: Diagnostic X-Ray Chest PA View\n\nCLINICAL INDICATION:\n58-year-old female with persistent mild dyspnea on exertion and chronic dry cough. Evaluate for pulmonary consolidation or cardiomegaly.\n\nCOMPARISON:\nNo prior imaging available for direct comparison.\n\nFINDINGS:\nLungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.\nCardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.\nThoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles.\n\nIMPRESSION:\nNo acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up.\nReporting Radiologist: Dr. Marcus Sterling, MD, FACR",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "modality": "Computed Tomography (CT)",
+        "body_part": "Chest / Thorax",
+        "clinical_indication": null,
+        "examination_date": "2026-03-14",
+        "findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "impression": "No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "urgency_tier": "Urgent / Emergency"
+      },
+      "summary": {
+        "document_id": "d870a480-d39e-40fa-a387-fed0d7693962",
+        "category": "Radiology",
+        "concise_summary": "Diagnostic Computed Tomography (CT) examination of the Chest / Thorax. Clinical Diagnostic Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist: Triage Urgency Tier: Urgent / Emergency.",
+        "soap_subjective": "Radiological imaging requested for clinical evaluation of Chest / Thorax.",
+        "soap_objective": "Computed Tomography (CT) performed with detailed morphological review of targeted anatomical structures.",
+        "soap_assessment": "Impression: No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:",
+        "soap_plan": "Correlate imaging findings with patient clinical course and prior imaging examinations. Urgency: Urgent / Emergency.",
+        "key_findings": [
+          "Lungs: Normal inflation bilaterally. No focal airspace consolidation, pneumothorax, or pleural effusion is identified. Bronchovascular markings appear within normal limits.",
+          "Cardiomediastinal Silhouette: Cardiothoracic ratio is normal (less than 0.50). Mediastinal contours and hila appear normal.",
+          "Thoracic Skeleton & Soft Tissues: Unremarkable osseous structures of the thorax. Diaphragmatic domes are smooth and clear with sharp costophrenic angles."
+        ],
+        "generated_at": "2026-11-09T10:38:30.485692",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/d870a480-d39e-40fa-a387-fed0d7693962/image",
+      "has_image": true
+    },
+    "a963f1ac-4718-4c45-8f3d-d7e3eb4d8f9a": {
+      "id": "a963f1ac-4718-4c45-8f3d-d7e3eb4d8f9a",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "Endocrinology_Cardio_Prescription_PAT001.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 946,
+      "upload_timestamp": "2026-03-15T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "METROPOLITAN CARDIOMETABOLIC CLINIC\nOUTPATIENT PRESCRIPTION & PHARMACOTHERAPY ORDER\nDate: 2026-03-15                     Rx Order #: RX-55214\nPatient Name: Eleanor Vance          Patient ID: PAT-001\nPhysician: Dr. Sarah Jenkins, MD, FACP (Reg # MED-88492)\nReported Symptoms: Fatigue, mild exertional dyspnea, elevated home blood sugars, dyspepsia.\n\nRx Prescribed Medications:\n1. Tab Metformin 500 mg - 1-0-1 (Twice daily) for 30 days. Take with meals.\n2. Tab Atorvastatin 20 mg - 0-0-1 (Once daily at bedtime) for 30 days.\n3. Tab Lisinopril 10 mg - 1-0-0 (Once daily morning) for 30 days. Monitor blood pressure.\n4. Tab Pantoprazole 40 mg - 1-0-0 (Once daily morning) for 14 days before breakfast.\n5. Tab Paracetamol 650 mg - PRN (As needed for headache or fever), max 3 tabs/day.\n\nClinical Notes: Maintain low-glycemic, Mediterranean-style diet. Daily home glucose logging before breakfast.\nDoctor Signature: Dr. Sarah Jenkins [Digital Verified]",
+      "classification": {
+        "predicted_category": "Prescription",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 1.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "doctor_name": "Dr. Dr. Sarah Jenkins",
+        "clinic_or_hospital": "General Medical Center",
+        "prescription_date": "2026-03-15",
+        "patient_name": "Eleanor Vance          Patient",
+        "patient_id": "PAT-001",
+        "symptoms": [
+          "Fever",
+          "Dyspnea",
+          "Headache",
+          "Fatigue"
+        ],
+        "medications": [
+          {
+            "drug_name": "Metformin",
+            "dosage": "500 mg",
+            "frequency": "1-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Type 2 Diabetes Mellitus glycemic regulation"
+          },
+          {
+            "drug_name": "Atorvastatin",
+            "dosage": "20 mg",
+            "frequency": "0-0-1",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take at bedtime",
+            "possible_indication": "Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis"
+          },
+          {
+            "drug_name": "Lisinopril",
+            "dosage": "10 mg",
+            "frequency": "1-0-0",
+            "duration": "30 days",
+            "route": "Oral",
+            "instructions": "Take after food with plenty of water",
+            "possible_indication": "Hypertension & heart failure management (ACE inhibitor)"
+          },
+          {
+            "drug_name": "Pantoprazole",
+            "dosage": "40 mg",
+            "frequency": "1-0-0",
+            "duration": "14 days",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Gastroesophageal reflux disease (GERD) & peptic ulcer protection"
+          },
+          {
+            "drug_name": "Paracetamol",
+            "dosage": "650 mg",
+            "frequency": "PRN",
+            "duration": "Course duration as indicated",
+            "route": "Oral",
+            "instructions": "Take 30 minutes before meal on empty stomach",
+            "possible_indication": "Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+          }
+        ],
+        "clinical_indication_summary": "Prescribed regimen covers: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Type 2 Diabetes Mellitus glycemic regulation; Hypertension & heart failure management (ACE inhibitor); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Gastroesophageal reflux disease (GERD) & peptic ulcer protection.",
+        "safety_disclaimer": "AI-Assisted Indication: This automated analysis is generated for clinical decision support and triage. It does not substitute licensed medical diagnosis. Always cross-examine contraindications."
+      },
+      "summary": {
+        "document_id": "a963f1ac-4718-4c45-8f3d-d7e3eb4d8f9a",
+        "category": "Prescription",
+        "concise_summary": "Outpatient pharmacotherapy regimen containing 5 prescribed therapeutic agent(s). Prescription targets active symptomatic relief for: Fever, Dyspnea, Headache, Fatigue. Prescribed regimen covers: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction); Type 2 Diabetes Mellitus glycemic regulation; Hypertension & heart failure management (ACE inhibitor); Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis; Gastroesophageal reflux disease (GERD) & peptic ulcer protection.",
+        "soap_subjective": "Patient presenting with reported complaints: Fever, Dyspnea, Headache, Fatigue.",
+        "soap_objective": "Vital signs documented; physical exam and clinical history reviewed by prescribing physician.",
+        "soap_assessment": "Prescribed medical therapy indicated for acute or chronic symptom management.",
+        "soap_plan": "Initiate pharmaceutical therapy as indicated: Metformin 500 mg (1-0-1); Atorvastatin 20 mg (0-0-1); Lisinopril 10 mg (1-0-0); Pantoprazole 40 mg (1-0-0); Paracetamol 650 mg (PRN). Follow medication safety disclaimers.",
+        "key_findings": [
+          "Metformin (500 mg): 1-0-1 for 30 days - Indication: Type 2 Diabetes Mellitus glycemic regulation",
+          "Atorvastatin (20 mg): 0-0-1 for 30 days - Indication: Hyperlipidemia / hypercholesterolemia & cardiovascular prophylaxis",
+          "Lisinopril (10 mg): 1-0-0 for 30 days - Indication: Hypertension & heart failure management (ACE inhibitor)",
+          "Pantoprazole (40 mg): 1-0-0 for 14 days - Indication: Gastroesophageal reflux disease (GERD) & peptic ulcer protection",
+          "Paracetamol (650 mg): PRN for Course duration as indicated - Indication: Analgesia (mild-to-moderate pain) & antipyresis (fever reduction)"
+        ],
+        "generated_at": "2026-11-09T10:38:30.501344",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/a963f1ac-4718-4c45-8f3d-d7e3eb4d8f9a/image",
+      "has_image": true
+    },
+    "7ae2e448-3835-4275-abb3-a31e212ef96e": {
+      "id": "7ae2e448-3835-4275-abb3-a31e212ef96e",
+      "patient_id": "PAT-002",
+      "patient_name": "Marcus Brody",
+      "patient_age": 42,
+      "patient_gender": "M",
+      "filename": "Surgical_Discharge_Summary_PAT002.txt",
+      "file_type": ".txt",
+      "file_size_bytes": 1487,
+      "upload_timestamp": "2026-03-10T10:00:00",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "ST. JUDE MEMORIAL HOSPITAL - DEPARTMENT OF GENERAL SURGERY\nINPATIENT DISCHARGE SUMMARY\nPatient Name: Marcus Brody           Patient ID: PAT-002\nDate of Admission: 2026-03-05        Date of Discharge: 2026-03-10\nAttending Surgeon: Dr. Robert Chen, FACS\n\nPRIMARY DIAGNOSIS:\nAcute calculous cholecystitis with localized pericholecystic fluid.\n\nSECONDARY DIAGNOSES:\nEssential hypertension, controlled.\n\nPROCEDURE PERFORMED:\nLaparoscopic Cholecystectomy (performed 2026-03-06 under general anesthesia).\n\nHOSPITAL COURSE:\n42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours prior to discharge.\n\nDISCHARGE CONDITION:\nStable, ambulating independently, surgical trocar port sites healing cleanly with intact steri-strips.\n\nDISCHARGE MEDICATIONS:\n- Tab Amoxicillin 500 mg every 8 hours for 5 days.\n- Tab Paracetamol 650 mg PRN for mild surgical site discomfort.\n- Tab Pantoprazole 40 mg once daily for 7 days.\n\nFOLLOW-UP INSTRUCTIONS:\nReturn to surgical outpatient clinic in 10 days for wound check. Avoid lifting heavy objects (>10 lbs) for 3 weeks.",
+      "classification": {
+        "predicted_category": "Discharge Summary",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 1.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Automated AI validation criteria satisfied.",
+      "parsed_data": {
+        "admission_date": "2026-03-05",
+        "discharge_date": "2026-03-05",
+        "primary_diagnosis": "Acute clinical condition requiring inpatient observation",
+        "secondary_diagnoses": [],
+        "hospital_course": "42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple gallstones. Successful uncomplicated laparoscopic cholecystectomy was performed on hospital day 2. Post-operative recovery was smooth. Bowel function resumed on POD 1. Diet advanced from clear liquids to regular diet without nausea or abdominal pain. Vital signs stable and patient afebrile for 48 hours p",
+        "discharge_condition": "Stable & Afebrile",
+        "discharge_medications": [
+          "Tab Amoxicillin 500 mg every 8 hours for 5 days.",
+          "Tab Paracetamol 650 mg PRN for mild surgical site discomfort.",
+          "Tab Pantoprazole 40 mg once daily for 7 days."
+        ],
+        "follow_up_instructions": "Return for clinic review in 7 to 10 days or immediately if symptoms recur."
+      },
+      "summary": {
+        "document_id": "7ae2e448-3835-4275-abb3-a31e212ef96e",
+        "category": "Discharge Summary",
+        "concise_summary": "Hospital Inpatient Discharge Summary. Primary Diagnosis: Acute clinical condition requiring inpatient observation. Hospital Course: 42-year-old male admitted with 24-hour history of acute right upper quadrant pain, Murphy's sign positive, and leukocytosis. Preoperative ultrasound confirmed distended gallbladder with multiple galls... Condition on discharge: Stable. 3 discharge medication(s) prescribed with outpatient follow-up orders.",
+        "soap_subjective": "Inpatient admission and medical stabilization complete.",
+        "soap_objective": "Patient afebrile, hemodynamically stable, tolerating oral intake.",
+        "soap_assessment": "Final Diagnosis: Acute clinical condition requiring inpatient observation.",
+        "soap_plan": "Continue discharge medications. Follow up in outpatient clinic in 7-10 days.",
+        "key_findings": [
+          "Primary Diagnosis: Acute clinical condition requiring inpatient observation",
+          "Discharge Condition: Stable",
+          "Prescribed Meds: 3 item(s)"
+        ],
+        "generated_at": "2026-11-09T10:38:30.509945",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/7ae2e448-3835-4275-abb3-a31e212ef96e/image",
+      "has_image": true
+    },
+    "784a4c6e-69d1-4479-8c34-fb0b041095bd": {
+      "id": "784a4c6e-69d1-4479-8c34-fb0b041095bd",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "patient_age": 58,
+      "patient_gender": "F",
+      "filename": "A4263O1793682778752_RLS.pdf",
+      "file_type": ".pdf",
+      "file_size_bytes": 1410502,
+      "folder_path": "uploads/PAT-001/Radiology/A4263O1793682778752_RLS.pdf",
+      "upload_timestamp": "2026-11-09T18:16:25.401723",
+      "extraction_source": "PyMuPDF (Native Layer)",
+      "raw_text": "Name\n:    Ms Shanti(21Y/F)\nDate\n:    3 Nov, 2026\nTest Asked\n:    Hemogram - 6 Part (diff), Esr + 3 Others\nReport Status :    Complete Report\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\nHEMOGRAM - 6 PART \n(DIFF),ESR,CRP,RFAC,ANA\nTests Done         :\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress                     :\nReferred By               :\nMS SHANTI (21Y/F)\nSELF\nPatient Name            :\nReport Availability Summary\nNote: Please refer to the table below for status of your tests.\n5 Ready\n0 Ready with Cancellation\n0 Processing\n0 Cancelled in Lab\nTEST DETAILS\nREPORT STATUS\nC-REACTIVE PROTEIN (CRP)\nReady\nRHEUMATOID FACTOR (RF)\nReady\nANTI NUCLEAR ANTIBODIES (ANA)\nReady\nHEMOGRAM - 6 PART (DIFF)\nReady\nERYTHROCYTE SEDIMENTATION RATE (ESR)\nReady\nPage: 1 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\nHEMOGRAM - 6 PART \n(DIFF),ESR,CRP,RFAC,ANA\nTests Done         :\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress                     :\nReferred By               :\nMS SHANTI (21Y/F)\nSELF\nPatient Name            :\nTests Outside Reference Range\nNote: Please refer to the table below for tests outside reference range.\nTest Name\nObserved Value\nUnits\nBio. Ref. Interval.\nCOMPLETE HEMOGRAM\n11.4\nHEMOGLOBIN\n12.0-15.0\ng/dL\n15.6\nPLATELET DISTRIBUTION WIDTH(PDW)\n9.6-15.2\nfL\nOTHER COUNTS\n24.49\nERYTHROCYTE SEDIMENTATION RATE (ESR)\n<20\nmm / hr\nDisclaimer: The above listed is the summary of the  parameters with values outside the BRI. For detailed report values, parameter correlation and clinical \ninterpretation, kindly refer to the same in subsequent pages.\nPage: 2 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\n03 Nov 2026 08:04\n03 Nov 2026 12:13\n03 Nov 2026 14:39\nSample Type | Barcode\nReport  Released on (RRT)\nSample Collected on (SCT)\nSample Received on (SRT)\nEDTA Whole Blood | GV126303\n:\n:\n:\n:\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress\nSELF\nReferred By\nMS SHANTI (21Y/F)\nPatient Name\n:\n:\n:\nTEST NAME\nVALUE\nUNITS\nBio. Ref. Interval.\nMETHODOLOGY\ng/dL\n 11.4\n12.0-15.0\nHEMOGLOBIN\nSLS-Hemoglobin Method\n%\n 36\n36.0-46.0\nHematocrit (PCV)\nCPH Detection\nX 10^6/\u00b5L\n 4.1\n3.8-4.8\nTotal RBC\nHF & EI\nfL\n 87.8\n83.0-101.0\nMean Corpuscular Volume (MCV)\nCalculated\npg\n 27.8\n27.0-32.0\nMean Corpuscular Hemoglobin (MCH)\nCalculated\ng/dL\n 31.7\n31.5-34.5\nMean Corp.Hemo. Conc (MCHC)\nCalculated\nfL\n 41.1\n39.0-46.0\nRed Cell Distribution Width - SD (RDW-SD)\nCalculated\n%\n 12.8\n11.6-14.0\nRed Cell Distribution Width (RDW - CV)\nCalculated\n-\n 274.1\n*Refer Note below\nRED CELL DISTRIBUTION WIDTH INDEX (RDWI)\nCalculated\n-\n 21.4\n*Refer Note below\nMENTZER INDEX\nCalculated\nX 10\u00b3 / \u00b5L\n 5.92\n4.0 - 10.0\nTOTAL LEUCOCYTE COUNT (WBC)\nHF & FC\nDIFFERENTIAL LEUCOCYTE COUNT\n%\n 55.9\n40-80\nNeutrophils Percentage\nFlow Cytometry\n%\n 35\n20-40\nLymphocytes Percentage\nFlow Cytometry\n%\n 5.2\n2-10\nMonocytes Percentage\nFlow Cytometry\n%\n 3.4\n1-6\nEosinophils Percentage\nFlow Cytometry\n%\n 0.5\n0-2\nBasophils Percentage\nFlow Cytometry\n%\n 0.2\n0.0-0.4\nImmature Granulocyte Percentage (IG%)\nFlow Cytometry\n%\n 0.01\n0.0-5.0\nNucleated Red Blood Cells %\nFlow Cytometry\nABSOLUTE LEUCOCYTE COUNT\nX 10\u00b3 / \u00b5L\n 3.31\n2.0-7.0\nNeutrophils - Absolute Count\nCalculated\nX 10\u00b3 / \u00b5L\n 2.07\n1.0-3.0\nLymphocytes - Absolute Count\nCalculated\nX 10\u00b3 / \u00b5L\n 0.31\n0.2 - 1.0\nMonocytes - Absolute Count\nCalculated\nX 10\u00b3 / \u00b5L\n 0.03\n0.02 - 0.1\nBasophils - Absolute Count\nCalculated\nX 10\u00b3 / \u00b5L\n 0.2\n0.02 - 0.5\nEosinophils - Absolute Count\nCalculated\nX 10\u00b3 / \u00b5L\n 0.01\n0.0-0.3\nImmature Granulocytes (IG)\nCalculated\nX 10\u00b3 / \u00b5L\n 0.01\n0.0-0.5\nNucleated Red Blood Cells\nCalculated\nX 10\u00b3 / \u00b5L\n 201\n150-410\nPLATELET COUNT\nHF & EI\nfL\n 12\n6.5-12\nMean Platelet Volume (MPV)\nCalculated\nfL\n 15.6\n9.6-15.2\nPlatelet Distribution Width (PDW)\nCalculated\n%\n 41.4\n19.7-42.4\nPlatelet to Large Cell Ratio (PLCR)\nCalculated\n%\n 0.24\n0.19-0.39\nPlateletcrit (PCT)\nCalculated\nAlert!!!  Predominantly normocytic normochromic with ovalocytes.  Platelets:Appear adequate in smear.\nRemarks : \nMethod : Fully automated bidirectional analyser\n(Reference : *FC- flowcytometry, *HF- hydrodynamic focussing, *EI- Electric Impedence, *Hb- hemoglobin, *CPH- Cumulative pulse height)\n*Note - Mentzer index (MI), RDW-CV and RDWI are hematological indices to differentiate between Iron Deficiency Anemia (IDA) and Beta Thalassemia Trait (BTT). MI >13, RDWI \n>220 and RDW-CV >14 more likely to be IDA. MI <13, RDWI <220, and RDW-CV <14 more likely to be BTT. Suggested Clinical correlation. BTT to be confirmed with HB \nelectrophoresis if clinically indicated.\nPage : 1 of\nScan QR to verify(valid for \n30 days from release time)\nDr Preety Garg \nMD(Path)\nDr Meenal Upadhyay \nMD (Path)\nHEMOGRAM - 6 PART (DIFF),ESR\nTests Done :\nReport Remarks : LabCode:0311081541/A4263\nPage: 3 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\n03 Nov 2026 08:04\n03 Nov 2026 12:13\n03 Nov 2026 14:39\nSample Type | Barcode\nReport  Released on (RRT)\nSample Collected on (SCT)\nSample Received on (SRT)\nEDTA Whole Blood | GV126303\n:\n:\n:\n:\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress\nSELF\nReferred By\nMS SHANTI (21Y/F)\nPatient Name\n:\n:\n:\nTEST NAME\nUNITS\nVALUE\nTECHNOLOGY \nmm / hr\n24.49\nBio. Ref. Interval. :-\nERYTHROCYTE SEDIMENTATION RATE (ESR)\nAutomated ESR\n<50 years : Male - 0 to 15 mm/hr, Female - 0 to 20 mm/hr\n>50 years : Male - 0 to 20 mm/hr, Female - 0 to 30 mm/hr\n Children : </=10 mm/hr \nClinical Significance:\n- An erythrocyte sedimentation rate (ESR) is a blood test that can rise if you have inflammation in your\n body. Its also used as a marker to monitor prognosis of an existing inflammatory/infective condition.\n- Inflammation is your immune systems response to injury, infection, and many types of conditions,\n including immune system disorders, certain cancers and blood disorders.\n- A high ESR test result may be from a condition that causes inflammation, such as: Arteritis, Arthritis,\n Systemic vasculitis, Polymyalgia rheumatica, Inflammatory bowel disease, Kidney disease, Infections like\n Tuberculosis etc, Rheumatoid arthritis and other autoimmune diseases, Heart disease, Certain cancers and\n many other Conditions.\n- A low ESR test result may be caused by conditions such as: A blood disorder, such as: Polycythemia, Sickle\n cell disease (SCD), Leukocytosis, Heart failure, Certain kidney and liver problems etc.\n- Certain physiological conditions also affect ESR results, these include : Pregnancy, menstrual cycle,\n ageing, obesity, drinking alcohol regularly, and exercise, Certain medicines and supplements also can\n affect ESR results.\n- ESR is a non-specific test and may be influenced by factors such as anemia, polycythemia, and red cell morphology.\n- Results should be interpreted in clinical correlation.\nReferences :\nhttps://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/\nPlease correlate with clinical conditions.\nMethod:-\nPhotometric : Modified westergren method\nScan QR to verify(valid for \n30 days from release time)\nDr Preety Garg \nMD(Path)\nDr Meenal Upadhyay \nMD (Path)\nReport Remarks :\nHEMOGRAM - 6 PART (DIFF),ESR\nTests Done :\nPage : 1 of\nLabCode:0311081541/A4263\nPage: 4 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\n03 Nov 2026 08:04\n03 Nov 2026 12:13\n03 Nov 2026 16:48\nSample Type | Barcode\nReport  Released on (RRT)\nSample Collected on (SCT)\nSample Received on (SRT)\nSERUM | GK855658\n:\n:\n:\n:\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress\nSELF\nReferred By\nMS SHANTI (21Y/F)\nPatient Name\n:\n:\n:\nTEST NAME\nTECHNOLOGY\nVALUE\nUNITS\nIU/mL\n8.2\nIMMUNOTURBIDIMETRY\nRHEUMATOID FACTOR (RF)\nADULT : <= 18\nClinical Significance:\nRheumatoid factor is an anti IgG autoimmune antibody. There are high concentration of rheumatoid factor in the serum of some disease, \nespecially rheumatoid arthritis patients. It helps to diagnose rheumatism ,systematic lupus erythematosus, chronic hepatitis etc.\nSpecifications:\nPrecision %CV :- Intra assay %CV- 1.38% ,  Inter assay %CV-2.88%, Sensitivity :- 40 IU/mL.\nKit Validation Reference:\nAnderson, S.G., Bentzon, M.W., Houba, V. and Krag, P. Bull. Wld. Hlth. Org. 42: 311-318 (1970).\nBio. Ref. Interval. :\nLATEX ENHANCED IMMUNOTURBIDIMETRY\nMethod :\nPlease correlate with clinical conditions. \nScan QR to verify(valid for \n30 days from release time)\nDr Preety Garg \nMD(Path)\nDr Meenal Upadhyay \nMD (Path)\nReport Remarks :\nCRP,RFAC,ANA\nTests Done :\nPage : 1 of\nLabCode:0311081567/A4263\nPage: 5 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\n03 Nov 2026 08:04\n03 Nov 2026 12:13\n03 Nov 2026 16:48\nSample Type | Barcode\nReport  Released on (RRT)\nSample Collected on (SCT)\nSample Received on (SRT)\nSERUM | GK855658\n:\n:\n:\n:\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress\nSELF\nReferred By\nMS SHANTI (21Y/F)\nPatient Name\n:\n:\n:\nTEST NAME\nUNITS\nVALUE\nTECHNOLOGY \nmg/L\n1.47\nBio. Ref. Interval. :-\nC-REACTIVE PROTEIN (CRP)\nIMMUNOTURBIDIMETRY\nAcute phase determination : < 5 mg/L\nClinical Significance: \nIt\u2019s a protein present in the sera of acutely ill patients that bound cell wall C-polysaccharide of streptococcus pneumoniae and \nagglutinates the organisms. CRP is one of the strongest acute -phase reactants, with plasma concentrations rising up after \nmyocardial infarction, stress, trauma, infection, inflammation, surgery, or neoplastic proliferation. \nConcentrations >5 mg/L suggest the presence of an infection or inflammatory process. Concentrations are generally higher in \nbacterial than viral infection. The increase in peak is proportional to tissue damage. Determination of CRP is clinically useful to \nscreen activity of inflammatory diseases such as rheumatoid arthritis; SLE;Leukemia;after surgery;to detect rejection in renal \nallograft recipients;to detect neonatal septicemia and meningitis. However, it is a nonspecific marker and cannot be interpreted \nwithout other clinical information.\nReference: \nTietz Textbook of clinical chemistry and molecular diagnosis fifth edition chapter 21 P538-539\nPlease correlate with clinical conditions.\nMethod:-\nFULLY AUTOMATED LATEX AGGLUTINATION \u2013 BECKMAN COULTER\nScan QR to verify(valid for \n30 days from release time)\nDr Preety Garg \nMD(Path)\nDr Meenal Upadhyay \nMD (Path)\nReport Remarks :\nCRP,RFAC,ANA\nTests Done :\nPage : 1 of\nLabCode:0311081567/A4263\nPage: 6 of 8\n\n\n--- Page Break ---\n\nProcessed At :\nD-79, 3rd Floor, Sector-63, \nGautam Budh Nagar, Noida, \nUP-201301\n03 Nov 2026 08:04\n03 Nov 2026 12:13\n03 Nov 2026 16:48\nSample Type | Barcode\nReport  Released on (RRT)\nSample Collected on (SCT)\nSample Received on (SRT)\nSERUM | GK855658\n:\n:\n:\n:\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\nAddress\nSELF\nReferred By\nMS SHANTI (21Y/F)\nPatient Name\n:\n:\n:\nTEST NAME\nTECHNOLOGY\nVALUE\nUNITS\nOD ratio\n0.19\nE.L.I.S.A.\nANTI NUCLEAR ANTIBODIES (ANA)\nNegative: <0.90\nEquivocal : 0.90 - 1.10\nPositive: >1.11\nClinical Significance:\nAnti-nuclear antibodies (ANA) are autoantibodies directed against nuclear components and are\ncommonly associated with autoimmune diseases such as systemic lupus erythematosus (SLE),\nmixed connective tissue disease (MCTD), systemic sclerosis, Sj\u00f6gren\u2019s syndrome, and rheumatoid arthritis.\nHowever, ANA positivity is not specific to any one condition and may also be seen in healthy\nindividuals, especially the elderly, or in cases of infections, malignancies, or drug-induced\nautoimmunity.\nEquivocal results may require repeat testing or additional evaluation with specific antibody panels\n(e.g., anti-Sm, anti-RNP, anti-Ro, anti-La) for diagnostic clarification. A negative ANA test does not\ncompletely rule out autoimmune disease, particularly in early stages or when non-ANA-specific\nautoantibodies are involved.  The final diagnosis should be made by the physician based on the\noverall clinical picture and appropriate correlation with additional investigations.\nNote: Hemolysis, lipemia, icterus, microbial contamination, high-dose biotin, or heterophile\nantibodies may interfere with test accuracy and may lead to false-positive or false-negative results.\nBio. Ref. Interval. :\nINDIRECT SOLID PHASE IMMUNOASSAY\nMethod :\nPlease correlate with clinical conditions. \nScan QR to verify(valid for \n30 days from release time)\nDr Preety Garg \nMD(Path)\nDr Meenal Upadhyay \nMD (Path)\nReport Remarks :\nCRP,RFAC,ANA\nTests Done :\nPage : 1 of\nLabCode:0311081567/A4263\nPage: 7 of 8\n\n\n--- Page Break ---\n\nCUSTOMER DETAILS\nAs declared in our data base\nName:\nF\nSex:\n21Y\nAge:\nMS SHANTI \nBarcodes/Sample_Type\nSELF\nGV126303(EDTA), GK855658(SERUM)\n:\n:\nRef By\nLabcode\n: 0311081541, 0311081567\nSample_Type/Tests\n: EDTA:HEMOGRAM - 6 PART (DIFF), ESR\nSERUM:CRP, RFAC, ANA\nAddress\nFlats No 7 First floor Pocket C 8 Sector 15 Delhi - 110089\n:\n03 Nov 2026 14:39\n:\n03 Nov 2026 08:04\n:\nSample Collected on (SCT)\nReport  Released on (RRT)\nAmount Collected \n: Rs.1100/-(one thousand one hundred  only)\nThyrocare,D-37/1,MIDC,Turbhe,Navi Mumbai - 400703. | Phone:022 - 6712 3400 |www.thyrocare.com | info@thyrocare.com\nPage: 8 of 8\n\n\n--- Page Break ---",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": "Staff verified and segregated into Radiology. Notes: Verified and classified by hospital staff"
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Staff Verified (Verified and classified by hospital staff)",
+      "parsed_data": {
+        "modality": "Computed Tomography (CT)",
+        "body_part": "Chest / Thorax",
+        "clinical_indication": null,
+        "examination_date": "12.0-15",
+        "findings": [
+          "ANTI NUCLEAR ANTIBODIES (ANA)",
+          "ANTI NUCLEAR ANTIBODIES (ANA)",
+          "Anti-nuclear antibodies (ANA) are autoantibodies directed against nuclear components and are"
+        ],
+        "impression": "No acute diagnostic abnormality identified.",
+        "urgency_tier": "Urgent / Emergency"
+      },
+      "summary": {
+        "document_id": "784a4c6e-69d1-4479-8c34-fb0b041095bd",
+        "category": "Radiology",
+        "concise_summary": "Diagnostic Computed Tomography (CT) examination of the Chest / Thorax. Clinical Diagnostic Impression: No acute diagnostic abnormality identified. Triage Urgency Tier: Urgent / Emergency.",
+        "soap_subjective": "Radiological imaging requested for clinical evaluation of Chest / Thorax.",
+        "soap_objective": "Computed Tomography (CT) performed with detailed morphological review of targeted anatomical structures.",
+        "soap_assessment": "Impression: No acute diagnostic abnormality identified.",
+        "soap_plan": "Correlate imaging findings with patient clinical course and prior imaging examinations. Urgency: Urgent / Emergency.",
+        "key_findings": [
+          "ANTI NUCLEAR ANTIBODIES (ANA)",
+          "ANTI NUCLEAR ANTIBODIES (ANA)",
+          "Anti-nuclear antibodies (ANA) are autoantibodies directed against nuclear components and are"
+        ],
+        "generated_at": "2026-11-10T06:36:21.414466",
+        "model_used": "google/flan-t5-base (Clinical Fine-Tuned)"
+      },
+      "image_url": "/api/documents/784a4c6e-69d1-4479-8c34-fb0b041095bd/image",
+      "has_image": true,
+      "needs_review": false
+    },
+    "dc2748ad-f9c5-43fe-b443-51c3f0dfcf8d": {
+      "id": "dc2748ad-f9c5-43fe-b443-51c3f0dfcf8d",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 1)",
+      "file_type": ".png",
+      "file_size_bytes": 1274521,
+      "folder_path": "uploads/PAT-2026-0003/Laboratory/Noor_Fatima_Report_Page_1.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "H\u00b7O\u00b7D\nMC-2853\nHOSSEOf DIAGNOSTICS\nNoorFatma\nLab No :\nPatient Name:\nZ5726021107\n34 Y/F\nAge / Sex :\nRegistration On :\n19-Feb-2610:07\nReferred By :\nPatient ID :\nDr. ULLAS BATRA\nUZ57.0000000185\nCentre :\nSCFJAITPUREXTNPART-2\nCBC\nEDTAWhole Blood Sample\nCollectedOn:19-Feb-2610:07\nReceivedOn:19-Feb-2612:42\nAccessionNo:ED01748859\nApprovedOn:19-Feb-2615:02\nResult\nUnit\nObservation\nBiological Ref.Interval\nMethod\n13.2\n12.0-15.0\nHemoglobin\ngm/dL\nColorimetric\nTatal RBC\n4.64\nmitlion/\u03bcL\n3.8-4.8\nElectrical Impedance\nPlatelet Count\n152\nX 103 / \u03bcL\n150-410x10/\u03bcL\nImpedance\nX103/\u03bcL\n10.70\n4.0-10.0\nTatalLeucocyteCount (WBC)\nFlow Cytometry\nDifferential LeucocyteCount(DLC)\n40 -80\nNeutrophils\n48.7\nFlow Cytometry\nLymphocytes\n42.2\n20-40\nFlowCytometry\n2-10\n5.6\nMonocytes\nFlowCytometry\n3.3\n1-6\nEosinophils\nFlowCytometry\n0-1\n0.2\nBasophils\nFlow Cytometry\nX 103 /\u03bcL\n2.0-7.5\n5.21\nAbsoluteNeutrophilCount\nFlowCytometry\nX103/\u03bcL\n4.52\n1.0-4.0\nAbsoluteLymphocyteCount\nFlowCytometry\n0.2 -1.0\n0.6\nX 103 / \u03bcL\nAbsolute Monocyte Count\nFlowCytometry\nX 103 /\u03bcL\n0.04-0.44\n0.35\nAbsoluteEosinophil Count\nFlowCytometry\nX 103 / \u03bcL\n0.00-0.30\nAbsolute Basophil Count\n0.03\nFlowCytometry\nIndices\n36-46\nHematocrit (PCV)\n41.7\nCalculated\nfL\n83 -101\nMeanCorpuscularVolume (MCV)\n89.9\nCalculated\n28.5\n27 - 32\npg\nMeanCorp.Hemoglobin (MCH)\nCalculated\nIp/6\n31.5-34.5\n31.7\nMCHConcentration(MCHC)\nCalculated\n14.3\n11.5-14.5\nRedCellDist.Width(RDW-CV)\nCalculated\n46.5\n39-46\nRedCellDist.Width(RDW-SD)\nCalculated\nMeanPlateletVolume(MPV)\n15.9\n7-5-12.0\nCalculated\n19.38\nIndex\nMentzerIndex\nCalculated\nRemarks:Pleasecorrelatewithdinicalconditions\nDr.Ruhani Kanwar\nSr.ConsultantPathologist&QualityHead\nM.B.B.S.,M.D.(Pathology)\nDMCReg.No.:88891\nIncaseofanyunexpectedoralarmingresults.pfeasecontactusimmediatelyforre-confirmation,clarifications,andrectifications,ifneeded.\nGlucose Fasting\nSodium Fluoride Sample\nCollected On:19-Feb-2610:07\nReceivedOn:19-Feb-2612:42\nAccessionNo:CL03656453\nApproved On:19-Feb-2614:23\nUnit\nObservation\nResult\nBiological Ref.Interval\nMethod\nBiood Sugar Fasting\n111\n70-1CO\nmg/dL\nGOD/POD,colorimetric\nSampleType:SodiumFluonde:Abloodsamplewllbetakenafter8-12hoursof fasting\nMethod:Glucoseoxidasehydrogen_peroxidase\nTechnology:DryChemistry (ViRosMicroslide,MicroSensor&IntellicheckTechnology)\nAnalyzer:FullyAutomated'integrated Biochemistry&ImmunoAssayAnalyzer:VITROS56c0\nRemarks:Please correlateclinically\nNote:Bloodglucoselevel is maintainedbya very complex integrated mechanism involvinga critical interplay of thereleaseof hormonesandactionof enzymes onkeymetabolic\npathways.Ifpostprandialglucoseisiowerthanfasting glucose,itistemedaspostprandialreactivehypoglycemia (PRH).ThepossiblecauseofPRHarehigh insulinsensitivity,\nexaggeratedresponse of insulin and glucagon-likepeptide l,defects in counterregulation,very lean individuals,anxious individuals,aftermassive weight reduction,women with\nScan to Validate\nPage 1 of 4\nHouseOfDiagnosticsHealthcarePvtLtd.14,15&16HargovindEnclaveDelhi-110092",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/dc2748ad-f9c5-43fe-b443-51c3f0dfcf8d/image",
+      "has_image": true,
+      "page_number": 1,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:30:00Z"
+    },
+    "571cf6e9-6ee3-42e2-bafe-d4e5d2b8953c": {
+      "id": "571cf6e9-6ee3-42e2-bafe-d4e5d2b8953c",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 2)",
+      "file_type": ".png",
+      "file_size_bytes": 969418,
+      "folder_path": "uploads/PAT-2026-0003/Laboratory/Noor_Fatima_Report_Page_2.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "H.O\u00b7D\nMC-2853\nHO&SEOf DIAGNOSTICS\nLab No :\nPatient Name:\nNoorFatma\nZ5726021107\nRegistration On:\n34 Y/F\nAge / Sex :\n19-Feb-26 10:07\nPatient ID :\nDr. ULLAS BATRA\nReferred By :\nUZ57.0000000185\nCentre :\nSCF JAITPUR EXTN PART-2\nlowerbody overweight physical activity priortest,hypoglycemic medication.deliberately eating less or eat a non-carbohydrate meal before testing.\nDr.Amita Gupta\nConsultant-Pathologist\nM.B.B.S., M.D. (Pathology)\nDMC Reg.No.:91678\nKidney Function Test\nSerumSample\nReceived0n:19-Feb-2612:42\nCollected On:19-Feb-2610:07\nApproved On: 19-Feb-26 15:11\nAccessionNo:CL03656454\nBiological Ref.Interval\nUnit\nResult\nMethod\nObservation\n15-36\n21\nmg/dL\nBlood Urea\nUrease,Colorimetric\n7 - 17\n9.81\nmg/dL\nBlood Urea Nitrogen\nCalculated\n0.5-1.04\nmg/dL\n0.53\nCreatinine\nEnzymatic\nmL/min/1.73m2\n124.40\nEstimated GFR\nCalculated ByCKD-EPI(2021)\n2.5 - 6.2\n5.1\nmg/dL\nUric Acid\nUricase,Colorimetric\n8.4-10.2\nmg/dL\n9.8\nCalcium\nArsenazo Il!\n2.5 - 4.5\n7P/6W\n4.2\nPhosphomolybdatereduction\nPhosphorus\nRatio\n18.51\nBUN/Creatinine Ratio\nCalculated\n39.62\nRatio\nUrea/Creatinine Ratio\nCalculated\nElectrolytes\n137-145\nmmol/L\n136\nSodium\nISEDirect\n3.5-5.1\nmmol/L\n4.7\nPotassium\nISEDirect\n98 -107\n102\nmmol/L\nChloride\nISEDirect\nClassification of eGFR by UK Kidney Association (2017):\neGFR(ml/min/1.73m2)GFRCategory\nSignificance\nG1\n>90\nNormal Renal Function\nG2\n60-90\nMild Impalrmentof RenalFunction\n45-59\nG3a\nImpairedKidneyFunction\nG3b\n30-44\nImpairedKidneyFunction\n15-29\nG4\nSignificant Impairmentof RenalFunction\nG5\n<15\nEnd-StageRenalFailure (ESRF)\nTechnology:DryChemistry.(MITROsMicroSlide,MicroSensorandIntellicheckTechnology)\nRemarks:Please correlateresults cinically.\nDr. Ruhani Kanwar\nSr.Consultant Pathologist&Quality Head\nM.B.B.S., M.D. (Pathology)\nDMC Reg. No.: 88891\nIncaseofanyunexpectedoralarmngresutts,pleasecontactusimmediatelyforeconfimation,clarificationsandrectifications,ifneeded\nScan to Validate\nPage 2 of 4\nHouseOfDiagnosticsHealthcarePvtLtd.14,15&16HargovindEnclaveDelhi-110092",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/571cf6e9-6ee3-42e2-bafe-d4e5d2b8953c/image",
+      "has_image": true,
+      "page_number": 2,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:31:00Z"
+    },
+    "f7cb83a9-08cc-4798-a5c9-81530a541fba": {
+      "id": "f7cb83a9-08cc-4798-a5c9-81530a541fba",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 3)",
+      "file_type": ".png",
+      "file_size_bytes": 1370805,
+      "folder_path": "uploads/PAT-2026-0003/Laboratory/Noor_Fatima_Report_Page_3.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "HO\u00b7D\nMC-2853\nHOSSEOf DIAGNOSTICS\nPatient Name:i\nNoorFatma\nLab No :\nZ5726021107\nAge / Sex :\n34 Y/F\nRegistration On :\n19-Feb-2610:07\nPatient ID:\nReferred By :\nDr.ULLAS BATRA\nUZ57.0000000185\nCentre :\nSCFJAITPUREXTNPART-2\nLiver Function Test\nSerumSample\nCollected0n:19-Feb-2610:07\nReceivedOn:19-Feb-2612:42\nAccessionNo:CL03656454\nApprovedOn:19-Feb-2615:53\nObservation\nUnit\nResult\nBiological Ref.Interval\nMethod\nTotal Protein\n8.2\ng/dL\n6.5-7.8\nBiuret, NoSerum Blank\nAlbumin\n4.8\ng/dL\n3.9-5.0\nBromocresolGreen\nGlobutin\n3.4\n2.0-3.5\ngm/dL\nCalculated\nA/G Ratio\n1.41\n1.5-2.5\nRatio\nCalculated\nTotal Bilirubin\n0.58\nmg/dL\n0.2-1.3\nDichforoanilineDiazonium Salt\nConjugated Bilirubin\n0.09\nmg/dL\n<0.3\nCaiculated\n0.49\nmg/dL\n<1.1\nUnconjugated Bilirubin\nSpectrophotometry\nSGOT (AST)\n44\nU/L\n18-34\nEnzymaticColorimetric\n56\nU/L\nSGPT (ALT)\n4-35\nUVwithP5P\nSGOT/SGPT Ratio\n0.79\nRatio\nCalculated\nAlkalinePhosphatase\n81\n46-122\nUL\nPNPP,AMPbuffer\n67\nU/L\n12-38\nGammaGlutamyl Transferase\nG-glutamyl-p-nitroanilide\nClinical Significance of LFT:Clinical suspidion of liverdisease usually leads to the measurement of the liverfunction tests (LFT)which indudemeasurementof several enzymes\nTechnology:DryChemistry(ViTRosMicroslide,MicroSensorand intellicheck.Technology)\nAnalyzer:FullyAutomatedBiochemistryandImmunoAssayAnalyzer:VITROS5600\nAdvise:Pleasecorrelateresultsclinically.\nDr.Amita Gupta\nConsultant-Pathologist\nM.B.B.S., M.D. (Pathoiogy)\nDMCReg.No.:91678\nIncaseofanyunexpectedoralarmingresults,pleasecontactusimmediatelyforre-confirmation,clarifications,andrectifications, ifneeded.\nLipid Profile\nSerumSample\nReceived On: 19-Feb-26 12:42\nCollectedOn:19-Feb-2610:07\nAccessionNo:CL03656454\nApproved On: 19-Feb-26 15:11\nUnit\nResult\nBiological Ref.Interval\nObservation\nMethod\n186\n<200\nmg/dL\nTotalCholesterol\nEnzymatic(CHE/CHO/POD)\nmg/dL\n<150\nTriglyceride\n180\nEnzymatic,Endpoin\n57\n>45\nmg/dL\nHDL Cholesterol\nDirect Measure,PTA/MgCI2\n36\n7p/6u\n5-40\nVLDLCholesterol\nCalculated\nmg/dL\nE6\n<100\nLDL Cholesterol\nFriedewaldFormula (Calculated)\n<130\n7p/6w\nNon-HDL Cholesterol\n129\nCalculated\nLDL/HDLRatio\n1.5-3.5\n1.63\nRatio\nCalculated\nRatio\n3-5\nTC/HDLRatio\n3.26\nCalculated\nAbove Optimal Borderline Highl\nHigh\nClinicalDecisionLimits*\nVery High\n200-499\n<150\n150-199\nTriglycerides\n>=500\n200-239\n<200\nTotal Cholesterol\n>=239\n130-159\n160-189\n100-129\nLDLCholesterol\n>-189\n40-45\n>45\nHDLCholestrol\n<40\n190-219\n<130\n130-159\n160-189\nNonHDLCholesterol**\n>=220\nClinicalDeasionUmitsaresuggestedfromTietzFundamentaisOfClinical ChemistryAndMolecularDiagnosticsBthEdition\nSuggested fromNationalUpid Association Recommendations forPatientCenteredManagementofDyslipidemia:Part1-Full Report (Volume9, Issue2,P129-169,March\n01.2015.TerryAJacobson,MD etal.\nScan to Validate\nPage 3 of 4\nHouse Of DiagnosticsHealthcarePvt Ltd.14,15&16Hargovind Enclave Delhi-110092",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/f7cb83a9-08cc-4798-a5c9-81530a541fba/image",
+      "has_image": true,
+      "page_number": 3,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:32:00Z"
+    },
+    "f25f9b61-8be0-4793-a860-51f8d68fe197": {
+      "id": "f25f9b61-8be0-4793-a860-51f8d68fe197",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 4)",
+      "file_type": ".png",
+      "file_size_bytes": 966013,
+      "folder_path": "uploads/PAT-2026-0003/Laboratory/Noor_Fatima_Report_Page_4.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "H:O\u00b7D\nMC-2853\nHOUSEOf DIAGNOSTICS\nPatient Name: Noor Fatma\nLab No :\nZ5726021107\nAge/ Sex :\n34 Y/F\nRegistration On :\n19-Feb-2610:07\nReferred By :\nDr.ULLAS BATRA\nPatient ID :\nUZ57.0000000185\nCentre :\nSCFJAITPUREXTNPART-2\nReportsotLipidProfilearebestobtainedwith1ohoursfasting.\nClinical Significance:\nTniglyceride:Lery high levels of Triglyceride can be indicative ofa significanty higher risk of coronary vascufardisease.Elevation of triglyceride can be seen withfasting less than\n12hours,obesitymedication,alcohofintake,diabetesmellitusorpancreatitis\nTotal Cholestrol:its fractions and triglycendes are the important plasma lipids identifying cardiovascular risk factor and in themanagement ofcardiovascular disease.Values above\n220mg/dlareassociatedwithincreasedriskofCHDregardlessofHDLLbLvalue.\nHDL-\nCholestrol:Lowlevelsof HDLareassociated withan increasedriskofcoronary vasculardiseaseeven inthefaceofdesirablelevelsof Cholesteroland LDL-Cholestrol\nadvisedfora direct-LDLCholesteroltest\nRemarks:Please coelate results dlinically.\nDisclaimer:*Estimation of LDL cholesterol is done by direct method when the triglyceride is >00 mg/dl.\nDr.RuhaniKanwar\nSr.ConsultantPathologist&QualityHead\nM.B.B.S., M.D. (Pathology)\nDMC Reg. No.: 88891\nIncaseofanyunexpectedoralarmingresults.peasecontactusimmediatelyforre-confirmation,clarifications,andrectifications,ifneeded\nESR\nEDTA Whole Blood Sample\nAccessionNo:ED01748859\nCollected n:19-Feb-2610:07\nReceivedOn:19-Feb-2612:42\nApprovedOn:19-Feb-2614:33\nObservation\nResult\nUnit\nBiological Ref. Interval\nMethod\nESR\n<20\nmm/hr\nModified Westergren\nCinical Notes for ESR:\ncreased Levels are commonly observed in:\nnanychronicinfection\nctive rheumaticfever\ncutemyocardial infection\nHephrosis\nltypeofshocks\necreased Levelsare commonlyobserved in:\nHewbominfants\nPolycythemia\nongestiveheartfaiture\nickelcellanaemia\nnarks:Please corelateresults withdinicalconditions.\nDr. Amita Gupta\nConsultant-Pathologist\nM.B.B.S., M.D. (Pathology)\nDMCReg.No.:91678\nIn case ofany unexpected oralarming results,pleasecontact us immediately for.re-confirmation, clarifications, and rectificatiors, ifneeded\nScantoValidate\nPage 4 of 4\nHouse Of Diagnostics Healthcare Pvt Ltd.14, 15&16 Hargovind Enclave Delhi -110092",
+      "classification": {
+        "predicted_category": "Laboratory",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 1.0,
+          "Radiology": 0.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/f25f9b61-8be0-4793-a860-51f8d68fe197/image",
+      "has_image": true,
+      "page_number": 4,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:33:00Z"
+    },
+    "7858e456-19ac-4631-8543-0d977567856b": {
+      "id": "7858e456-19ac-4631-8543-0d977567856b",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 5)",
+      "file_type": ".png",
+      "file_size_bytes": 1131623,
+      "folder_path": "uploads/PAT-2026-0003/Radiology/Noor_Fatima_Report_Page_5.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "MAX\nHealthcare\nDEPARTMENT OF NUCLEAR MEDICINE AND PET-CT\nWhole Body 18F-FDG PET-CT Scan\n34Yr/F\nDate\nAge/Sex :\n: Noor Fatima\n30.08.2024\nName\nRef. Dr : Shefali Sardana\nUHID\n: SKMS.681954\nBrief clinical history: Patient presented with pain abdomen and weight loss. MRI abdomen was\nsuggestive of ovarian mass. CA 125 - 466.6 U/ml. Current PET-CT is being done for pretreatment\nevaluation.\nProcedure: Whole body FDG PET scan was acquired from vertex to mid thigh in a whole-body\nPET-CT scanner (GE Discovery MI Gen 2), one hour after intravenous injection of 18F-FDG. High\nresolution, 128 'slice, contrast CT scan was also obtained of the same area. Oral contrast was\nadministered for bowel opacification, over 90 min, before the scan. A table dose of oral contrast\nwas given just before the scan. Images were reconstructed using TOF & Q clear algorithm and\nslices were reformatted into transaxial, coronal and sagittal views. Semi-quantitative estimation of\nFDG uptake was performed by calculating SUVmax value, corrected for dose administered and lean\nbody mass (g/ml*).\nFindings:\nBrain:\nNormal physiological tracer distribution noted in the brain parenchyma. No focal lesion with\nabnormal uptake noted in the brain.\nNote: All brain metastases may not be apparent on a PET/CT scan and a MRI can be performed where clinically\nindicated.\nHead and neck:\nNormal physiologic uptake noted in the nasopharynx, oropharynx, hypopharynx and larynx. Parotid\nand submandibular glands demonstrate normal metabolic activity.\nFDG avid (SUV max: 4.0) hypodense lesion is noted in left lobe of thyroid gland, measuring\n~7.0 mm. Another non FDG avid, subcentimeter sized hypodense nodule is seen in right lobe.\nNo significant FDG avid cervical or supraclavicular lymphadenopathy noted.\nThorax:\nThe heart and the mediastinal vascular structures are well opacified with I/V contrast. No FDG avid\nlesion is noted in the trachea and main bronchi.\nMaxSuperSpecialityHospital,Saket\nNo0rFatima/PET-CT/30.08.2024\n(EastBlock)-AUnitofDevkiDeviFoundation\n(DevkiDevi Foundation registeredunderthe Societies Registration ActXxlof1860)\nRegd.Office:2,PressEnclaveRoad,Saket,NewDelhi-110O17\nFormedical servicequeriesorappointments,call:+91-1126515050\nFax:+91-11-26510050\nwww.maxhealthcare.in\nMC-2714\nSinceFeb 6,20",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/7858e456-19ac-4631-8543-0d977567856b/image",
+      "has_image": true,
+      "page_number": 5,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:34:00Z"
+    },
+    "b9e03ee6-e0b8-46f0-b311-abd11b6f7600": {
+      "id": "b9e03ee6-e0b8-46f0-b311-abd11b6f7600",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 6)",
+      "file_type": ".png",
+      "file_size_bytes": 1389785,
+      "folder_path": "uploads/PAT-2026-0003/Radiology/Noor_Fatima_Report_Page_6.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "MAX\nHealthcare\nPatchy ground glass opacities are noted in right lung lower lobe - likely inflammatory. Rest of the\nlung fields appear clear. No focal lesion with abnormal FDG uptake noted in the lung parenchyma.\nModerate left pleural effusion is noted with passive collapse of underlying lung and\nheterogeneous FDG uptake within.\nFDG avid (SUV max: 3.6) paratracheal, subcarinal and right hilar lymph nodes are noted,\nlargest measuring -1.4 x 0.9 cm - likely inflammatory.\nBreasts:\nNon FDG avid nodular lesion with calcification is noted in inner quadrant of right breast, largest\nmeasuring 1.4 x 1.3 cm - benign.\nNon FDG avid, subcentimeter sized bilateral axillary lymph nodes are noted.\nLeft breast appears unremarkable.\nAbdomen and pelvis:\nThe liver is enlarged in size (measures ~20.0 cm), normal in shape and attenuation pattern. No FDG\navid focal intrahepatic lesion is noted. The intrahepatic biliary radicles are not dilated.\nThe gall bladder is not visualized - post cholecystectomy status.  \nThe pancreas and spleen show no abnormal FDG avid lesion. Splenunculus is noted.\nBilateral adrenal glands show no abnormal FDG avid lesion.\nRight kidney appears normal in size, shape and attenuation.\nLeft kidney shows irregular cortical outline. Calculus is noted in left kidney.\nThe stomach, opacified small bowel and large bowel loops appear normal in caliber and fold\npattern.\nNon FDG avid subcentimeter to centimeter sized aortocaval, paraaortic, bilateral external iliac and\nbilateral inguinal lymph nodes are noted. No significant FDG avid abdominal, retroperitoneal or\ninguinal lymphadenopathy noted.\nFDG avid (SUV max: 7.4) large, solid cystic mass measuring ~4.4 x 4.0 x 4.0 cm is noted in\nright adnexal region. Another cystic lesion is also seen in left adnexal region, measuring ~2.9 x\n2.4 cm. Bilateral ovaries are not visualized separately.\nFDG uptake is noted in endometrial cavity.\nFDG avid (SUV max: 5.7) multiple perihepatic, peritoneal, perisplenic, omental and\nmesenteric deposits with omental and peritoneal thickening are noted in abdomen and pelvis.\nAbdominopelvic ascites is noted.\nMax Super SpecialityHospital, Saket\nNo0r Fatima/PET-CT/30.08.2024\n(EastBlock)-AUnitofDevkiDeviFoundation\n(DevkiDevi Foundation registeredunderthe Societies Registration Act Xxlof 1860)\nRegd.Office:2,PressEnclaveRoad,Saket,NewDelhi-110O17\nFormedicalservicequeriesorappointments,call:+91-1126515050\nFax:+91-11-26510050\nH-2007-0005\nwww.maxhealthcare.in\nMC-2714",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/b9e03ee6-e0b8-46f0-b311-abd11b6f7600/image",
+      "has_image": true,
+      "page_number": 6,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:35:00Z"
+    },
+    "5447c8f5-b02b-4c48-8a80-b02f392b957c": {
+      "id": "5447c8f5-b02b-4c48-8a80-b02f392b957c",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Mrs. Noor Fatima",
+      "patient_age": 34,
+      "patient_gender": "F",
+      "filename": "Noor_Fatima_LAB_PET_CT (Page 7)",
+      "file_type": ".png",
+      "file_size_bytes": 731133,
+      "folder_path": "uploads/PAT-2026-0003/Radiology/Noor_Fatima_Report_Page_7.png",
+      "extraction_source": "Hybrid Multi-Engine (RapidOCR)",
+      "raw_text": "MAX\nHealthcare\nUrinary bladder is well distended with no abnormal FDG uptake.\nMusculoskeletal system:\nSclerosis is noted in bilateral sacro-iliac joint.\nNo significant FDG avid lesion is noted in the visualized portion of the musculoskeletal system.\nIMPRESSION:\nPET/CT scan shows:\n FDG avid large, solid cystic mass measuring ~4.4 x 4.0 x 4.0 cm in right adnexal\nregion and another cystic lesion in left adnexal region, measuring ~2.9 x 2.4 cm.\nBilateral ovaries are not visualized separately.\nFDG avid multiple perihepatic, peritoneal, perisplenic, omental and mesenteric\ndeposits with omental and peritoneal thickening in abdomen and pelvis.\nFDG avid hypodense lesion in left lobe of thyroid gland, measuring ~7.0 mm\nadvised: FNAC correlation.\nAbdominopelvicascites\nDrJSaurav Jha\n Jaspriya Bal\nSenior Resident\nSenior Consultant\nDr. Madhavi Chawla\nDr. Sonia Dhall\n Dr. Pankaj Dougall\nPrincipal Radiologist\nDirector+Principal Director & HOD\nMaxSuperSpecialityHospital, Saket\nNoorFatima/PET-CT/30.08.2024\n(EastBlock)-AUnitofDevkiDeviFoundation\n(Devki Devi Foundation registeredunder the Societies Registration Act XXI of1860)\nRegd.Office:2,Press EnclaveRoad,Saket,NewDelhi-110O17\nFormedical servicequeriesorappointments,call:+91-1126515050\nFax:+91-11-26510050\nH-2007-0005\nwww.maxhealthcare.in\nMC-2714\nFeb 6,\nSirice Feb 6, 2007",
+      "classification": {
+        "predicted_category": "Radiology",
+        "confidence_score": 1.0,
+        "all_probabilities": {
+          "Laboratory": 0.0,
+          "Radiology": 1.0,
+          "Prescription": 0.0,
+          "Discharge Summary": 0.0,
+          "Consultation": 0.0,
+          "Other": 0.0
+        },
+        "model_architecture": "emilyalsentzer/Bio_ClinicalBERT (Clinical Fine-Tuned)",
+        "needs_verification": false,
+        "verification_reason": null
+      },
+      "verification_status": "Verified",
+      "verification_reason": "Bio_ClinicalBERT Segregation (100.0%)",
+      "image_url": "/api/documents/5447c8f5-b02b-4c48-8a80-b02f392b957c/image",
+      "has_image": true,
+      "page_number": 7,
+      "total_pages": 7,
+      "needs_review": false,
+      "upload_timestamp": "2026-11-09T22:36:00Z"
+    }
+  },
+  "patients": {
+    "PAT-001": {
+      "patient_id": "PAT-001",
+      "name": "Eleanor Vance",
+      "age": 58,
+      "gender": "F",
+      "created_at": "2026-11-09T09:14:50.132542",
+      "full_name": "Eleanor Vance",
+      "document_count": 13,
+      "latest_iao_brief": "58Y Female (Eleanor Vance, UHID: PAT-001) presenting for comprehensive clinical review. Aggregated 6 Laboratory and 4 Radiology investigation(s). Biomarker Findings: Hemoglobin: 10.8 g/dL (Low); Fasting Blood Glucose: 138.0 mg/dL (High); Glucose: 138.0 mg/dL (High); Hba1C: 6.8 % (High). Diagnostic Imaging: No acute diagnostic abnormality identified.; No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:. Current Pharmacotherapy: Metformin 500 mg; Atorvastatin 20 mg; Lisinopril 10 mg. Recommendation: Multidisciplinary Team (MDT) consultation review indicated.",
+      "doctor_notes": "IAO Brief Generated: 58Y Female (Eleanor Vance, UHID: PAT-001) presenting for comprehensive clinical review. Aggregated 6 Laboratory and 4 Radiology investigation(s). Biomarker Findings: Hemoglobin: 10.8 g/dL (Low); Fasting Blood Glucose: 138.0 mg/dL (High); Glucose: 138.0 mg/dL (High); Hba1C: 6.8 % (High). Diagnostic Imaging: No acute diagnostic abnormality identified.; No acute cardiopulmonary disease. Clear lung fields without signs of pneumonia, effusion, or active congestive failure. Routine follow-up. Reporting Radiologist:. Current Pharmacotherapy: Metformin 500 mg; Atorvastatin 20 mg; Lisinopril 10 mg. Recommendation: Multidisciplinary Team (MDT) consultation review indicated.",
+      "admission_status": "Discharged / Outpatient",
+      "bed_number": null
+    },
+    "PAT-002": {
+      "patient_id": "PAT-002",
+      "name": "Marcus Brody",
+      "age": 42,
+      "gender": "M",
+      "created_at": "2026-11-09T09:14:50.165713",
+      "full_name": "Marcus Brody",
+      "document_count": 3
+    },
+    "PAT-2026-0003": {
+      "patient_id": "PAT-2026-0003",
+      "full_name": "Mrs. Noor Fatima",
+      "name": "Mrs. Noor Fatima",
+      "age": 34,
+      "gender": "F",
+      "blood_group": "B+",
+      "admission_status": "Inpatient Admitted (Daycare Oncology / ER)",
+      "bed_number": "ONC-401",
+      "attending_doctor": "Dr. Ananya Sharma",
+      "allergies": [
+        "Penicillin",
+        "Sulfa Drugs"
+      ],
+      "chronic_conditions": [
+        "Metabolic Assessment",
+        "Lymphoma Workup"
+      ],
+      "emergency_contact": "Spouse: +91 98765 43210",
+      "created_at": "2026-11-09T18:00:00Z",
+      "created_by": "hospital_admin",
+      "document_count": 7
+    }
+  },
+  "doctors": {
+    "usr-doc-01": {
+      "id": "usr-doc-01",
+      "username": "doctor",
+      "password": "doctor123",
+      "full_name": "Dr. Sarah Jenkins, MD, FACP",
+      "role": "doctor",
+      "department": "Internal Medicine & Clinical Diagnostics",
+      "license_id": "MED-NY-89102",
+      "email": "doctor@hospital.com",
+      "phone": "+1 (555) 234-5678",
+      "qualification": "MD, FACP (Johns Hopkins)",
+      "created_at": "2026-11-09T17:45:15.618630",
+      "status": "Active"
+    },
+    "usr-doc-02": {
+      "id": "usr-doc-02",
+      "username": "dr.brody",
+      "password": "doctor123",
+      "full_name": "Dr. Marcus Brody, MD",
+      "role": "doctor",
+      "department": "Cardiovascular & Pulmonary Diagnostics",
+      "license_id": "CARD-CA-44211",
+      "email": "m.brody@hospital.com",
+      "phone": "+1 (555) 876-5432",
+      "qualification": "MD, FACC (Harvard Medical)",
+      "created_at": "2026-11-09T17:45:15.618646",
+      "status": "Active"
+    },
+    "usr-doc-03": {
+      "id": "usr-doc-03",
+      "username": "dr.sharma",
+      "password": "doctor123",
+      "full_name": "Dr. Ananya Sharma, MS, DNB",
+      "role": "doctor",
+      "department": "Clinical Oncology & Surgical Pathology",
+      "license_id": "ONCO-DL-98214",
+      "email": "a.sharma@hospital.com",
+      "phone": "+1 (555) 345-6789",
+      "qualification": "MS, DNB (Tata Memorial / AIIMS)",
+      "created_at": "2026-11-09T17:45:15.618650",
+      "status": "Active"
+    }
+  },
+  "beds": {
+    "ICU-01": {
+      "bed_number": "ICU-01",
+      "ward": "Intensive Care Unit (ICU)",
+      "bed_type": "Critical Care ICU Bed",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Discharged in stable clinical condition"
+    },
+    "ICU-02": {
+      "bed_number": "ICU-02",
+      "ward": "Intensive Care Unit (ICU)",
+      "bed_type": "Critical Care ICU Bed",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Sterilized & prepped"
+    },
+    "ICU-03": {
+      "bed_number": "ICU-03",
+      "ward": "Intensive Care Unit (ICU)",
+      "bed_type": "Ventilator Equipped",
+      "status": "Occupied",
+      "patient_id": "PAT-002",
+      "patient_name": "Marcus Brody",
+      "admitted_at": "2026-11-09T04:15:00",
+      "attending_doctor": "Dr. Marcus Brody",
+      "notes": "Post-angioplasty telemetry observation"
+    },
+    "ICU-04": {
+      "bed_number": "ICU-04",
+      "ward": "Intensive Care Unit (ICU)",
+      "bed_type": "Isolation Unit",
+      "status": "Cleaning",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Terminal disinfectant protocol underway"
+    },
+    "ER-01": {
+      "bed_number": "ER-01",
+      "ward": "Emergency & Triage",
+      "bed_type": "Trauma Crash Bay",
+      "status": "Occupied",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Noor Fatima",
+      "admitted_at": "2026-11-09T18:45:00",
+      "attending_doctor": "Dr. Ananya Sharma",
+      "notes": "Comprehensive Diagnostic Workup (Lab & PET-CT)"
+    },
+    "ER-02": {
+      "bed_number": "ER-02",
+      "ward": "Emergency & Triage",
+      "bed_type": "Trauma Stretcher",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Ready for ambulance triage"
+    },
+    "GW-101": {
+      "bed_number": "GW-101",
+      "ward": "General Medicine (Male)",
+      "bed_type": "Standard Electric",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Regular inpatient bed"
+    },
+    "GW-102": {
+      "bed_number": "GW-102",
+      "ward": "General Medicine (Male)",
+      "bed_type": "Standard Electric",
+      "status": "Occupied",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "admitted_at": "2026-11-07T14:00:00",
+      "attending_doctor": "Dr. Sarah Jenkins",
+      "notes": "Step-down observation"
+    },
+    "GW-201": {
+      "bed_number": "GW-201",
+      "ward": "General Medicine (Female)",
+      "bed_type": "Standard Electric",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Ready for admission"
+    },
+    "GW-202": {
+      "bed_number": "GW-202",
+      "ward": "General Medicine (Female)",
+      "bed_type": "Oxygen Enriched",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Cleaned"
+    },
+    "SURG-301": {
+      "bed_number": "SURG-301",
+      "ward": "Surgical Post-Op",
+      "bed_type": "High Dependency Surgical",
+      "status": "Available",
+      "patient_id": null,
+      "patient_name": null,
+      "admitted_at": null,
+      "attending_doctor": null,
+      "notes": "Post-anesthesia recovery"
+    },
+    "ONC-401": {
+      "bed_number": "ONC-401",
+      "ward": "Oncology & Chemotherapy",
+      "bed_type": "Infusion Recliner / Bed",
+      "status": "Occupied",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Noor Fatima",
+      "admitted_at": "2026-11-09T20:00:00",
+      "attending_doctor": "Dr. Ananya Sharma",
+      "notes": "Daycare PET-CT rest & oncology consult"
+    }
+  },
+  "appointments": {
+    "apt-101": {
+      "id": "apt-101",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "doctor_id": "usr-doc-01",
+      "doctor_name": "Dr. Sarah Jenkins",
+      "department": "Internal Medicine",
+      "appointment_time": "2026-11-10T10:00:00",
+      "type": "Follow-up",
+      "status": "In Consultation",
+      "symptoms": "Post-discharge lipid profile & hypertension review",
+      "notes": "Review recent Lab parameters"
+    },
+    "apt-102": {
+      "id": "apt-102",
+      "patient_id": "PAT-002",
+      "patient_name": "Marcus Brody",
+      "doctor_id": "usr-doc-02",
+      "doctor_name": "Dr. Marcus Brody",
+      "department": "Cardiology",
+      "appointment_time": "2026-11-10T11:30:00",
+      "type": "Diagnostic Review",
+      "status": "Scheduled",
+      "symptoms": "Chest tightness on moderate exertion",
+      "notes": "Cardiac ultrasound review"
+    },
+    "apt-103": {
+      "id": "apt-103",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Noor Fatima",
+      "doctor_id": "usr-doc-03",
+      "doctor_name": "Dr. Ananya Sharma",
+      "department": "Oncology",
+      "appointment_time": "2026-11-10T14:00:00",
+      "type": "Consultation",
+      "status": "Scheduled",
+      "symptoms": "Review of Multi-Page PET-CT & Laboratory findings",
+      "notes": "MDT Tumor Board briefing"
+    }
+  },
+  "invoices": {
+    "INV-2026-001": {
+      "invoice_id": "INV-2026-001",
+      "patient_id": "PAT-001",
+      "patient_name": "Eleanor Vance",
+      "date": "2026-11-09",
+      "items": [
+        {
+          "description": "Comprehensive Metabolic Panel (CMP)",
+          "quantity": 1,
+          "unit_price": 180.0,
+          "total": 180.0
+        },
+        {
+          "description": "Lipid Panel & Cardiac Biomarkers",
+          "quantity": 1,
+          "unit_price": 220.0,
+          "total": 220.0
+        },
+        {
+          "description": "Internal Medicine Senior Consultation",
+          "quantity": 1,
+          "unit_price": 150.0,
+          "total": 150.0
+        }
+      ],
+      "subtotal": 550.0,
+      "tax": 27.5,
+      "total_amount": 577.5,
+      "payment_status": "Paid",
+      "payment_method": "Insurance (BlueCross)"
+    },
+    "INV-2026-002": {
+      "invoice_id": "INV-2026-002",
+      "patient_id": "PAT-2026-0003",
+      "patient_name": "Noor Fatima",
+      "date": "2026-11-09",
+      "items": [
+        {
+          "description": "Whole-Body 18F-FDG PET-CT Diagnostic Scan",
+          "quantity": 1,
+          "unit_price": 1250.0,
+          "total": 1250.0
+        },
+        {
+          "description": "Complete Hemogram & Biochemical Serology",
+          "quantity": 1,
+          "unit_price": 320.0,
+          "total": 320.0
+        },
+        {
+          "description": "Oncology Daycare & Telemetry Bed (ONC-401)",
+          "quantity": 1,
+          "unit_price": 400.0,
+          "total": 400.0
+        }
+      ],
+      "subtotal": 1970.0,
+      "tax": 98.5,
+      "total_amount": 2068.5,
+      "payment_status": "Pending",
+      "payment_method": "Cash / Card"
+    }
+  }
+}
