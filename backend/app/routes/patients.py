@@ -111,11 +111,13 @@ async def get_next_patient_id():
     return {"generated_patient_id": new_id}
 
 
+@router.get("/{patient_id}/folders")
 @router.get("/{patient_id}")
 async def get_patient_profile_and_folders(patient_id: str):
     """
-    GET /patients/{patient_id}: Retrieves complete patient profile along with
-    all foreign-key linked documents segregated into categorized folders.
+    GET /patients/{patient_id} and /patients/{patient_id}/folders:
+    Retrieves complete patient profile along with all foreign-key linked documents
+    segregated into categorized folders.
     """
     res = await db.get_patient_with_folders(patient_id)
     if not res:
@@ -202,40 +204,76 @@ async def get_patient_doctor_summary(patient_id: str):
             "condition": parsed.get("discharge_condition", "Stable")
         })
 
-    # 5. Generate Holistic Doctor Brief (FLAN-T5 Synthesis)
+    # 5. Generate Structured Holistic Doctor Brief (IAO - Investigation, Assessment, Orders)
     p_name = patient.get('full_name') or patient.get('name') or "Unknown"
-    brief_parts = [
-        f"Patient {p_name} ({patient.get('patient_id')}), age {patient.get('age')}, {patient.get('gender')}.",
-        f"Health Record contains {total_docs} segregated hospital document(s) across {len([k for k, v in folders.items() if len(v) > 0])} department folders."
-    ]
+    p_age = patient.get('age', 45)
+    p_gender = "Female" if str(patient.get('gender', '')).upper() in ["F", "FEMALE"] else "Male"
 
+    # Investigations (I)
+    inv_lines = []
     if abnormal_markers:
-        critical_count = sum(1 for a in abnormal_markers if a["status"] == "Critical")
-        brief_parts.append(
-            f"Laboratory Alerts: {len(abnormal_markers)} abnormal parameter(s) recorded ({critical_count} critical). "
-            f"Key flags: {', '.join([f'{a['test_name']} ({a['status']})' for a in abnormal_markers[:4]])}."
-        )
+        critical_count = sum(1 for a in abnormal_markers if a.get("status") == "Critical")
+        top_abnormal = [f"{a['test_name']} ({a['value']} {a.get('unit', '')} - {a['status']})" for a in abnormal_markers[:4]]
+        inv_lines.append(f"Laboratory Alerts ({len(abnormal_markers)} abnormal, {critical_count} critical): {', '.join(top_abnormal)}.")
+    elif lab_docs:
+        inv_lines.append("Laboratory assays: Documented tests reside within baseline biological intervals.")
     else:
-        brief_parts.append("Laboratory assays reside within expected biological intervals.")
-
-    if active_medications:
-        brief_parts.append(
-            f"Active Pharmacotherapy: {len(active_medications)} medication(s) prescribed, including: "
-            f"{', '.join([f'{m['drug_name']} {m['dosage']}' for m in active_medications[:3]])}."
-        )
+        inv_lines.append("Laboratory assays: No laboratory reports on file.")
 
     if radiology_summaries:
-        brief_parts.append(
-            f"Diagnostic Imaging: {radiology_summaries[0]['modality']} on {radiology_summaries[0]['date']} reported: "
-            f"'{radiology_summaries[0]['impression']}'."
-        )
+        rad_parts = [f"{r['modality']} ({r['date']}): {r['impression']}" for r in radiology_summaries[:2]]
+        inv_lines.append(f"Diagnostic Imaging: {'; '.join(rad_parts)}.")
+    elif rad_docs:
+        inv_lines.append("Diagnostic Imaging: Scans recorded in radiology repository.")
+    else:
+        inv_lines.append("Diagnostic Imaging: No imaging studies on file.")
 
-    holistic_summary = " ".join(brief_parts)
+    # Assessment (A)
+    assessment_lines = []
+    if discharge_summaries:
+        ds = discharge_summaries[0]
+        assessment_lines.append(f"Primary Inpatient Diagnosis: {ds.get('diagnosis', 'Inpatient Stay')} (Condition: {ds.get('condition', 'Stable')}).")
+    if abnormal_markers:
+        assessment_lines.append("Diagnostic Status: Active clinical anomalies noted requiring physician monitoring.")
+    else:
+        assessment_lines.append("Diagnostic Status: Clinically stable across current records.")
+
+    # Orders & Plan (O)
+    orders_lines = []
+    if active_medications:
+        top_meds = [f"{m['drug_name']} {m['dosage']} ({m['frequency']})" for m in active_medications[:3]]
+        orders_lines.append(f"Active Pharmacotherapy: {', '.join(top_meds)}.")
+    else:
+        orders_lines.append("Active Pharmacotherapy: No active outpatient medications recorded.")
+    orders_lines.append("Follow-up / Recommendation: Continue scheduled clinical monitoring and MDT review.")
+
+    # Compose clean IAO Brief
+    stored_brief = patient.get("latest_iao_brief")
+    if stored_brief and len(stored_brief.strip()) > 30:
+        holistic_summary = stored_brief
+    else:
+        holistic_summary = (
+            f"[IDENTIFICATION]\n"
+            f"Patient: {p_name} (UHID: {patient.get('patient_id')}) • Age: {p_age}Y • Sex: {p_gender}.\n"
+            f"Record Depth: {total_docs} segregated hospital document(s) across {len([k for k, v in folders.items() if len(v) > 0])} departments.\n\n"
+            f"[I - INVESTIGATIONS & DIAGNOSTICS]\n"
+            f"• " + "\n• ".join(inv_lines) + "\n\n"
+            f"[A - CLINICAL ASSESSMENT]\n"
+            f"• " + "\n• ".join(assessment_lines) + "\n\n"
+            f"[O - ORDERS & MANAGEMENT PLAN]\n"
+            f"• " + "\n• ".join(orders_lines)
+        )
 
     return {
         "patient": patient,
         "total_documents": total_docs,
         "holistic_clinical_summary": holistic_summary,
+        "latest_iao_brief": stored_brief or holistic_summary,
+        "iao_structured": {
+            "investigations": inv_lines,
+            "assessment": assessment_lines,
+            "orders": orders_lines
+        },
         "abnormal_lab_alerts": abnormal_markers,
         "active_medications": active_medications,
         "radiology_studies": radiology_summaries,

@@ -42,7 +42,7 @@ export default function DoctorDashboard({ currentUser, patients, documents, onNa
             Welcome, {currentUser?.full_name || 'Dr. Sarah Jenkins, MD, FACP'}
           </h2>
           <p className="text-xs text-slate-600 mt-1">
-            Department of {currentUser?.department || 'Internal Medicine & Clinical Diagnostics'} • St. Jude Memorial Hospital
+            Department of {currentUser?.department || 'Internal Medicine & Clinical Diagnostics'} • Hospital Management System
           </p>
         </div>
 

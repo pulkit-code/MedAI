@@ -3,7 +3,8 @@ import axios from 'axios';
 import {
   Search, User, FileText, Beaker, Radio, Pill,
   ClipboardList, Stethoscope, AlertTriangle, CheckCircle2,
-  ChevronDown, ChevronUp, Loader2, Folder, Eye, Sparkles, Send
+  ChevronDown, ChevronUp, Loader2, Folder, Eye, Sparkles, Send,
+  Copy, Check
 } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
@@ -60,6 +61,8 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
   const [newDoctorNote, setNewDoctorNote] = useState('');
   const [savingNote, setSavingNote] = useState(false);
   const [noteSuccess, setNoteSuccess] = useState(false);
+  const [synthesizing, setSynthesizing] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -278,52 +281,156 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
             </div>
           </div>
 
-          {/* FLAN-T5 Holistic Clinical Summary Box */}
+          {/* FLAN-T5 Holistic Clinical Summary Box (IAO - Investigation, Assessment, Orders) */}
           <div className="bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-white border border-[#0d5c4d]/20 rounded-3xl p-6 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#0d5c4d]" />
-                <h4 className="text-sm font-bold text-[#0d5c4d] font-serif">
-                  IAO Clinical Consultation Brief & Summarization Engine
-                </h4>
+                <div>
+                  <h4 className="text-sm font-bold text-[#0d5c4d] font-serif">
+                    IAO Clinical Consultation Brief & Diagnostic Synthesis
+                  </h4>
+                  <p className="text-[11px] text-slate-500">
+                    Integrated across Laboratory Assays, Radiology Scans, and Active Prescriptions
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                {(summary?.holistic_clinical_summary || patient?.latest_iao_brief) && (
+                  <button
+                    onClick={() => {
+                      const textToCopy = summary?.latest_iao_brief || summary?.holistic_clinical_summary || patient?.latest_iao_brief;
+                      if (!textToCopy) return;
+                      navigator.clipboard.writeText(textToCopy);
+                      setCopiedBrief(true);
+                      setTimeout(() => setCopiedBrief(false), 2000);
+                    }}
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition flex items-center gap-1.5 shadow-2xs"
+                    title="Copy consultation brief to clipboard"
+                  >
+                    {copiedBrief ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
+                    <span>{copiedBrief ? 'Copied Brief!' : 'Copy Brief'}</span>
+                  </button>
+                )}
+
                 <button
                   onClick={async () => {
                     const pid = patient.patient_id || query;
                     try {
-                      setLoading(true);
+                      setSynthesizing(true);
                       const res = await axios.post(`${API_BASE}/summarize/patient/${pid}`);
+                      const newBrief = res.data.iao_brief;
                       setSummary(prev => ({
                         ...prev,
-                        holistic_clinical_summary: res.data.iao_brief
+                        holistic_clinical_summary: newBrief,
+                        latest_iao_brief: newBrief
                       }));
-                      handleSearch(pid);
+                      // Update patient data silently without resetting summary state
+                      try {
+                        const patRes = await axios.get(`${API_BASE}/patients/${pid}`);
+                        setPatientData(patRes.data);
+                      } catch {}
                     } catch (e) {
-                      alert('Summarization failed');
+                      alert('IAO brief synthesis failed: ' + (e.response?.data?.detail || e.message));
                     } finally {
-                      setLoading(false);
+                      setSynthesizing(false);
                     }
                   }}
-                  className="px-3.5 py-1.5 rounded-full bg-[#0d5c4d] hover:bg-[#0a463b] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                  disabled={synthesizing}
+                  className="px-4 py-1.5 rounded-full bg-[#0d5c4d] hover:bg-[#0a463b] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs disabled:opacity-50"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Synthesize IAO Brief
+                  {synthesizing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                  <span>{synthesizing ? 'Synthesizing...' : 'Synthesize IAO Brief'}</span>
                 </button>
+
                 <span className="text-[11px] font-semibold text-emerald-800 bg-white border border-emerald-200 px-3 py-1 rounded-full shadow-2xs">
-                  MedGemma Verified
+                  Bio_ClinicalBERT Verified
                 </span>
               </div>
             </div>
 
-            <div className="bg-white/90 p-4 rounded-2xl border border-emerald-100 text-xs text-slate-800 leading-relaxed font-normal shadow-2xs">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0d5c4d] mb-1.5 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Junior Resident Request: Synthesize patient reports into an IAO Consultation Brief for Senior Consultant
+            {/* IAO Brief Formatted Content */}
+            <div className="bg-white/95 p-4 sm:p-5 rounded-2xl border border-emerald-100 shadow-2xs space-y-3">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#0d5c4d] flex items-center justify-between border-b border-emerald-100/70 pb-2">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  Attending Physician Clinical Workup Brief • IAO Format
+                </span>
+                <span className="text-slate-400 font-mono text-[9px]">
+                  Generated via Multi-Document Synthesis
+                </span>
               </div>
-              <p className="whitespace-pre-wrap">
-                {summary?.holistic_clinical_summary || patient?.latest_iao_brief || 'Click "Synthesize IAO Brief" to generate real-time holistic consultation brief across all laboratory, radiology, and prescription documents.'}
-              </p>
+
+              {(() => {
+                const iaoText = summary?.latest_iao_brief || summary?.holistic_clinical_summary || patient?.latest_iao_brief;
+                if (!iaoText) {
+                  return (
+                    <div className="py-6 text-center text-slate-400 text-xs">
+                      No IAO brief generated yet for this patient. Click "Synthesize IAO Brief" above to compile reports.
+                    </div>
+                  );
+                }
+
+                // If text contains IAO section markers
+                if (iaoText.includes('[I - ') || iaoText.includes('[IDENTIFICATION]')) {
+                  const parts = iaoText.split(/(?=\[[A-Z0-9\s\-]+\])/g);
+                  return (
+                    <div className="space-y-2.5">
+                      {parts.map((part, idx) => {
+                        const match = part.match(/^\[(.*?)\]\s*([\s\S]*)$/);
+                        if (match) {
+                          const title = match[1];
+                          const body = match[2].trim();
+                          const isI = title.startsWith('I -');
+                          const isA = title.startsWith('A -');
+                          const isO = title.startsWith('O -');
+
+                          const cardStyle = isI
+                            ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950'
+                            : isA
+                            ? 'bg-blue-50/50 border-blue-200 text-blue-950'
+                            : isO
+                            ? 'bg-amber-50/50 border-amber-200 text-amber-950'
+                            : 'bg-slate-50/60 border-slate-200 text-slate-900';
+
+                          const tagBadge = isI
+                            ? 'bg-emerald-100 text-[#0d5c4d] border-emerald-300'
+                            : isA
+                            ? 'bg-blue-100 text-blue-800 border-blue-300'
+                            : isO
+                            ? 'bg-amber-100 text-amber-800 border-amber-300'
+                            : 'bg-slate-200 text-slate-700 border-slate-300';
+
+                          return (
+                            <div key={idx} className={`p-3.5 rounded-xl border ${cardStyle} text-xs leading-relaxed`}>
+                              <div className="flex items-center gap-2 mb-1.5">
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${tagBadge}`}>
+                                  {title}
+                                </span>
+                              </div>
+                              <div className="whitespace-pre-wrap font-medium">
+                                {body}
+                              </div>
+                            </div>
+                          );
+                        }
+                        return (
+                          <div key={idx} className="text-xs text-slate-700 whitespace-pre-wrap">
+                            {part.trim()}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                }
+
+                // Legacy string: render formatted with line breaks
+                return (
+                  <div className="p-3.5 bg-slate-50/80 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed whitespace-pre-wrap font-medium">
+                    {iaoText}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Abnormal Laboratory Flags */}

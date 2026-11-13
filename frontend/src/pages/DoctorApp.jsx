@@ -135,7 +135,7 @@ export default function DoctorApp({ currentUser, onLogout }) {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500">
-        MedResearch AI • Clinical Decision Support System • St. Jude Memorial Hospital
+        MedResearch AI • Clinical Decision Support System • Hospital Management System
       </footer>
 
     </div>

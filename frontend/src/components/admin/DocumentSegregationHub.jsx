@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import {
   Upload, FileText, CheckCircle2, AlertTriangle, ChevronRight,
   Folder, Eye, RefreshCw, Sparkles, Filter, Check, ArrowRight,
-  ShieldCheck, HelpCircle, Layers, Image as ImageIcon, User
+  ShieldCheck, HelpCircle, Layers, Image as ImageIcon, User, Search
 } from 'lucide-react';
 
 const API_BASE = '/api';
@@ -48,6 +48,7 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
   const [selectedPatientId, setSelectedPatientId] = useState('PAT-001');
   const [patientData, setPatientData] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [foldersLoading, setFoldersLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState({});
   const [feedbackMsg, setFeedbackMsg] = useState(null);
 
@@ -57,6 +58,11 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
   const [uploadEngine, setUploadEngine] = useState('auto');
   const [uploading, setUploading] = useState(false);
   const [uploadResult, setUploadResult] = useState(null);
+
+  // Searchable Patient Selection in Upload
+  const [patientSearchQuery, setPatientSearchQuery] = useState('');
+  const [showPatientSearchDropdown, setShowPatientSearchDropdown] = useState(false);
+  const searchDropdownRef = useRef(null);
 
   // Staff Classification Form state for review queue
   const [staffCategoryChoices, setStaffCategoryChoices] = useState({});
@@ -72,6 +78,17 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
     }
   }, [selectedPatientId]);
 
+  // Click outside listener for upload patient dropdown
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (searchDropdownRef.current && !searchDropdownRef.current.contains(event.target)) {
+        setShowPatientSearchDropdown(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -86,8 +103,12 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
       const pts = patientsRes.data || [];
       setPatients(pts);
 
+      const targetPid = selectedPatientId || (pts.length > 0 ? pts[0].patient_id : 'PAT-001');
       if (pts.length > 0 && !selectedPatientId) {
-        setSelectedPatientId(pts[0].patient_id);
+        setSelectedPatientId(targetPid);
+      }
+      if (pts.length > 0) {
+        fetchPatientFolders(targetPid);
       }
     } catch (err) {
       console.error('Error fetching segregation data:', err);
@@ -97,11 +118,22 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
   };
 
   const fetchPatientFolders = async (pid) => {
+    if (!pid) return;
+    setFoldersLoading(true);
     try {
-      const res = await axios.get(`${API_BASE}/patients/${pid}/folders`);
+      // First try standard patient endpoint which returns patient profile + segregated folders
+      const res = await axios.get(`${API_BASE}/patients/${pid}`);
       setPatientData(res.data);
     } catch (err) {
-      console.error('Failed to load patient folders:', err);
+      console.warn('Direct patient load failed, attempting /folders fallback:', err);
+      try {
+        const res2 = await axios.get(`${API_BASE}/patients/${pid}/folders`);
+        setPatientData(res2.data);
+      } catch (err2) {
+        console.error('Failed to load patient folders:', err2);
+      }
+    } finally {
+      setFoldersLoading(false);
     }
   };
 
@@ -406,21 +438,98 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
             <div className="space-y-6">
               <form onSubmit={handleUploadSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Target Registered Patient:
-                    </label>
-                    <select
-                      value={uploadPatientId}
-                      onChange={(e) => setUploadPatientId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#0d5c4d] outline-none"
-                    >
-                      {patients.map(p => (
-                        <option key={p.patient_id} value={p.patient_id}>
-                          {p.full_name || p.name} ({p.patient_id})
-                        </option>
-                      ))}
-                    </select>
+                  <div className="relative" ref={searchDropdownRef}>
+                    <div className="flex items-center justify-between mb-1">
+                      <label className="text-xs font-bold text-slate-700">
+                        Target Patient (Search by Name):
+                      </label>
+                      {patients.find(p => p.patient_id === uploadPatientId) && (
+                        <span className="text-[10px] font-bold text-[#0d5c4d] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          ✓ {patients.find(p => p.patient_id === uploadPatientId).full_name || patients.find(p => p.patient_id === uploadPatientId).name} ({uploadPatientId})
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="relative">
+                      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Type name (e.g. Noor Fatima, Eleanor), phone, or UHID..."
+                        value={patientSearchQuery}
+                        onChange={(e) => {
+                          setPatientSearchQuery(e.target.value);
+                          setShowPatientSearchDropdown(true);
+                        }}
+                        onFocus={() => setShowPatientSearchDropdown(true)}
+                        className="w-full pl-10 pr-8 py-2.5 rounded-2xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-[#0d5c4d] focus:border-[#0d5c4d] outline-none transition"
+                      />
+                      {patientSearchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => { setPatientSearchQuery(''); }}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold"
+                        >
+                          ✕
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Filtered Dropdown */}
+                    {showPatientSearchDropdown && (
+                      <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 max-h-56 overflow-y-auto">
+                        {patients.filter(p => {
+                          if (!patientSearchQuery.trim()) return true;
+                          const q = patientSearchQuery.toLowerCase().trim();
+                          return (
+                            (p.full_name || p.name || '').toLowerCase().includes(q) ||
+                            (p.patient_id || '').toLowerCase().includes(q) ||
+                            (p.phone || '').toLowerCase().includes(q)
+                          );
+                        }).length === 0 ? (
+                          <div className="p-3 text-center text-xs text-slate-400">
+                            No patient found matching "{patientSearchQuery}"
+                          </div>
+                        ) : (
+                          patients.filter(p => {
+                            if (!patientSearchQuery.trim()) return true;
+                            const q = patientSearchQuery.toLowerCase().trim();
+                            return (
+                              (p.full_name || p.name || '').toLowerCase().includes(q) ||
+                              (p.patient_id || '').toLowerCase().includes(q) ||
+                              (p.phone || '').toLowerCase().includes(q)
+                            );
+                          }).map(p => {
+                            const isSelected = p.patient_id === uploadPatientId;
+                            return (
+                              <button
+                                key={p.patient_id}
+                                type="button"
+                                onClick={() => {
+                                  setUploadPatientId(p.patient_id);
+                                  setPatientSearchQuery(`${p.full_name || p.name} (${p.patient_id})`);
+                                  setShowPatientSearchDropdown(false);
+                                }}
+                                className={`w-full px-4 py-2.5 text-left text-xs transition flex items-center justify-between border-b border-slate-100 last:border-0 hover:bg-emerald-50 ${
+                                  isSelected ? 'bg-emerald-50/80 font-bold text-[#0d5c4d]' : 'text-slate-800'
+                                }`}
+                              >
+                                <div>
+                                  <div className="font-bold text-slate-900">{p.full_name || p.name}</div>
+                                  <div className="text-[11px] text-slate-500">
+                                    UHID: <span className="font-mono text-[#0d5c4d]">{p.patient_id}</span>
+                                    {p.phone ? ` • 📞 ${p.phone}` : ''}
+                                    {p.age ? ` • Age ${p.age}` : ''}
+                                  </div>
+                                </div>
+                                {isSelected && (
+                                  <Check className="w-4 h-4 text-[#0d5c4d] shrink-0" />
+                                )}
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div>
@@ -676,8 +785,22 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
                     </div>
                   ))}
                 </div>
+              ) : foldersLoading ? (
+                <div className="p-12 text-center text-xs text-[#0d5c4d] flex items-center justify-center gap-2 bg-slate-50 rounded-3xl border border-slate-200">
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <span>Loading segregated folders for {selectedPatientId}...</span>
+                </div>
               ) : (
-                <div className="p-8 text-center text-xs text-slate-400">Loading patient folders...</div>
+                <div className="p-8 text-center text-xs text-slate-500 bg-white border border-slate-200 rounded-3xl space-y-3">
+                  <Folder className="w-8 h-8 mx-auto text-slate-300" />
+                  <p className="font-semibold text-slate-700">No folder data available for {selectedPatientId}.</p>
+                  <button
+                    onClick={() => fetchPatientFolders(selectedPatientId)}
+                    className="px-4 py-2 rounded-full bg-[#0d5c4d] text-white text-xs font-bold hover:bg-[#0a463b] transition"
+                  >
+                    Refresh Patient Folders
+                  </button>
+                </div>
               )}
             </div>
           )}

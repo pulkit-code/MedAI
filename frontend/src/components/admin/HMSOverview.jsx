@@ -57,7 +57,7 @@ export default function HMSOverview({ onNavigate, onInspectDoc }) {
               Unified Hospital Operating System • Active Facility Hub
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-white mb-2">
-              St. Jude Memorial Hospital Management System
+              Hospital Management System
             </h1>
             <p className="text-emerald-100/90 text-sm max-w-2xl leading-relaxed">
               Real-time synchronization across Clinical Ingestion, Automated Document Segregation, 

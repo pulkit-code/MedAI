@@ -52,47 +52,56 @@ async def summarize_patient_dossier(
     folders = patient_data["folders"]
     patient_name = patient.get("full_name") or patient.get("name") or "Patient"
     age = patient.get("age", 45)
-    gender = "Female" if patient.get("gender") == "F" else "Male"
+    gender = "Female" if str(patient.get("gender", "")).upper() in ["F", "FEMALE"] else "Male"
 
     # Collect key findings from segregated documents
     lab_count = len(folders.get("Laboratory", []))
     rad_count = len(folders.get("Radiology", []))
     rx_count = len(folders.get("Prescription", []))
     ds_count = len(folders.get("Discharge Summary", []))
+    total_docs = lab_count + rad_count + rx_count + ds_count
 
     lab_highlights = []
-    for doc in folders.get("Laboratory", [])[:3]:
+    for doc in folders.get("Laboratory", []):
         params = doc.get("parsed_data", {}).get("parameters", [])
         for p in params:
             if p.get("status") in ["High", "Critical", "Low"]:
                 lab_highlights.append(f"{p.get('test_name')}: {p.get('value')} {p.get('unit')} ({p.get('status')})")
 
     rad_highlights = []
-    for doc in folders.get("Radiology", [])[:2]:
+    for doc in folders.get("Radiology", []):
         imp = doc.get("parsed_data", {}).get("impression")
-        if imp:
+        if imp and imp not in rad_highlights:
             rad_highlights.append(imp)
-        elif doc.get("filename"):
+        elif doc.get("filename") and len(rad_highlights) < 2:
             rad_highlights.append(f"Scan reviewed: {doc.get('filename')}")
 
     rx_highlights = []
-    for doc in folders.get("Prescription", [])[:2]:
+    for doc in folders.get("Prescription", []):
         meds = doc.get("parsed_data", {}).get("medications", [])
         for m in meds:
-            rx_highlights.append(f"{m.get('drug_name')} {m.get('dosage')}")
+            rx_entry = f"{m.get('drug_name')} {m.get('dosage')}"
+            if rx_entry not in rx_highlights:
+                rx_highlights.append(rx_entry)
 
-    # Generate integrated IAO clinical brief text
-    findings_str = "; ".join(lab_highlights[:4]) if lab_highlights else "Baseline parameters stable."
+    # Generate integrated structured IAO clinical brief text
+    findings_str = "; ".join(lab_highlights[:4]) if lab_highlights else "Baseline biological parameters stable."
     rad_str = "; ".join(rad_highlights[:2]) if rad_highlights else "Radiological scans evaluated."
-    rx_str = "; ".join(rx_highlights[:3]) if rx_highlights else "Standard supportive pharmacotherapy."
+    rx_str = "; ".join(rx_highlights[:4]) if rx_highlights else "Standard supportive pharmacotherapy."
 
     iao_clinical_brief = (
-        f"{age}Y {gender} ({patient_name}, UHID: {patient_id}) presenting for comprehensive clinical review. "
-        f"Aggregated {lab_count} Laboratory and {rad_count} Radiology investigation(s). "
-        f"Biomarker Findings: {findings_str}. "
-        f"Diagnostic Imaging: {rad_str}. "
-        f"Current Pharmacotherapy: {rx_str}. "
-        f"Recommendation: Multidisciplinary Team (MDT) consultation review indicated."
+        f"[IDENTIFICATION]\n"
+        f"Patient: {patient_name} (UHID: {patient_id}) • Age: {age}Y • Sex: {gender}\n"
+        f"Record Depth: {total_docs} segregated hospital document(s) ({lab_count} Lab, {rad_count} Radiology, {rx_count} Rx, {ds_count} Discharge).\n\n"
+        f"[I - INVESTIGATIONS & DIAGNOSTICS]\n"
+        f"• Laboratory Biomarkers: {findings_str}\n"
+        f"• Diagnostic Imaging: {rad_str}\n\n"
+        f"[A - CLINICAL ASSESSMENT]\n"
+        f"• Clinical Synthesis: Multi-departmental review of active findings across clinical archives.\n"
+        f"• Actionable Alert: {'Critical or abnormal laboratory markers require attending correlation.' if lab_highlights else 'No urgent acute biomarker alerts detected; baseline intervals stable.'}\n\n"
+        f"[O - ORDERS & MANAGEMENT PLAN]\n"
+        f"• Active Pharmacotherapy: {rx_str}\n"
+        f"• Recommendation: Multidisciplinary Team (MDT) consultation review indicated."
     )
 
     brief_data = {
