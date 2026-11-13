@@ -130,6 +130,22 @@ export default function PatientRegistry({ patients, documents, onPatientCreated,
                       <span className="text-sm font-bold text-slate-900 font-serif">{patientDocs.length}</span>
                       <span className="text-xs text-slate-500 block">Documents</span>
                     </div>
+                    {/* Storage usage mini bar */}
+                    {patient.storage_pct !== undefined && (
+                      <div className="hidden md:block text-right min-w-[80px]">
+                        <div className="text-[11px] font-bold text-slate-700 mb-0.5">
+                          {patient.storage_used_gb?.toFixed(2) || '0.00'} / 2 GB
+                        </div>
+                        <div className="w-20 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${
+                              patient.storage_pct > 85 ? 'bg-red-500' : patient.storage_pct > 60 ? 'bg-amber-500' : 'bg-[#0d5c4d]'
+                            }`}
+                            style={{ width: `${Math.min(100, patient.storage_pct || 0)}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
                     <div className={`w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center transition ${isExpanded ? 'rotate-90 bg-emerald-50 text-[#0d5c4d]' : 'text-slate-400'}`}>
                       <ChevronRight className="w-4 h-4" />
                     </div>

@@ -2,15 +2,13 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
   Activity, Upload, Users, FileText, Stethoscope,
-  LogOut, Bell, Shield, ChevronRight, UserPlus, RefreshCw,
-  Bed, Calendar, DollarSign, Folder, AlertTriangle
+  LogOut, Shield, Bed, Calendar, Folder, AlertTriangle
 } from 'lucide-react';
 
 import HMSOverview from '../components/admin/HMSOverview';
 import DocumentSegregationHub from '../components/admin/DocumentSegregationHub';
 import WardBedManagement from '../components/admin/WardBedManagement';
 import AppointmentsManagement from '../components/admin/AppointmentsManagement';
-import BillingInvoices from '../components/admin/BillingInvoices';
 import PatientRegistry from '../components/admin/PatientRegistry';
 import DoctorStaffRegistry from '../components/admin/DoctorStaffRegistry';
 import DocumentBoard from '../components/admin/DocumentBoard';
@@ -24,7 +22,6 @@ const NAV_TABS = [
   { id: 'beds', label: 'Ward Beds', icon: Bed },
   { id: 'appointments', label: 'OPD Appointments', icon: Calendar },
   { id: 'patients', label: 'Patient Directory', icon: Users },
-  { id: 'billing', label: 'Billing & Invoices', icon: DollarSign },
   { id: 'doctors', label: 'Medical Staff', icon: Stethoscope },
   { id: 'board', label: 'All Documents', icon: FileText },
 ];
@@ -203,12 +200,7 @@ export default function AdminApp({ currentUser, onLogout }) {
           />
         )}
 
-        {/* Tab 6: Billing & Invoices */}
-        {activeTab === 'billing' && (
-          <BillingInvoices />
-        )}
-
-        {/* Tab 7: Medical Staff Registry */}
+        {/* Tab 6: Medical Staff Registry */}
         {activeTab === 'doctors' && (
           <DoctorStaffRegistry />
         )}

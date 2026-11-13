@@ -5,6 +5,7 @@ from typing import List, Dict, Any
 from app.config import UPLOAD_DIR
 from app.database.mongodb import db
 from app.database.models import VerificationResolveRequest, VerificationStatus, DocumentCategory
+from app.services.classifier import detect_clinical_subtype
 from app.services.parser import (
     extract_laboratory_data, extract_prescription_data,
     extract_radiology_data, extract_discharge_data
@@ -108,6 +109,11 @@ async def resolve_document_verification(id: str, req: VerificationResolveRequest
     classification_update["needs_verification"] = False
     classification_update["verification_reason"] = f"Staff verified and segregated into {new_cat}. Notes: {req.notes or 'None'}"
 
+    # Clinical Subtype & Thumbnail Tag detection
+    thumbnail_tag, subtype_name = detect_clinical_subtype(raw_text, req.corrected_category)
+    classification_update["thumbnail_tag"] = thumbnail_tag
+    classification_update["sub_type"] = subtype_name
+
     updates = {
         "classification": classification_update,
         "verification_status": VerificationStatus.VERIFIED.value,
@@ -115,7 +121,9 @@ async def resolve_document_verification(id: str, req: VerificationResolveRequest
         "needs_review": False,
         "folder_path": new_folder_path,
         "parsed_data": parsed_data,
-        "summary": summary.model_dump()
+        "summary": summary.model_dump(),
+        "thumbnail_tag": thumbnail_tag,
+        "sub_type": subtype_name
     }
 
     updated_doc = await db.update_document(id, updates)

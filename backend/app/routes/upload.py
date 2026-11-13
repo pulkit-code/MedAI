@@ -6,7 +6,7 @@ from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 
-from app.config import UPLOAD_DIR, PREVIEW_DIR, CONFIDENCE_THRESHOLD
+from app.config import UPLOAD_DIR, PREVIEW_DIR, CONFIDENCE_THRESHOLD, PATIENT_STORAGE_QUOTA_BYTES
 from app.services.ingestion import save_and_extract_document
 from app.services.classifier import clinical_classifier
 from app.services.parser import (
@@ -173,6 +173,19 @@ async def upload_document(
 
         target_file_path = target_dir / page_filename
 
+        # --- 2 GB Per-Patient Storage Quota Check ---
+        additional_bytes = len(page_bytes) if page_bytes else extraction_res.get("file_size_bytes", 0)
+        patient_dir = UPLOAD_DIR / final_patient_id
+        used_bytes = sum(f.stat().st_size for f in patient_dir.rglob('*') if f.is_file()) if patient_dir.exists() else 0
+        if used_bytes + additional_bytes > PATIENT_STORAGE_QUOTA_BYTES:
+            used_gb = used_bytes / (1024 ** 3)
+            raise HTTPException(
+                status_code=413,
+                detail=f"Storage quota exceeded for patient '{final_patient_id}'. "
+                       f"Currently using {used_gb:.2f} GB of the 2 GB limit. "
+                       f"Cannot store additional {additional_bytes / (1024**2):.1f} MB."
+            )
+
         # Write or copy the page image / document to the physical categorized folder
         if page_bytes:
             with open(target_file_path, "wb") as pf:
@@ -201,7 +214,9 @@ async def upload_document(
             verification_status=v_status,
             verification_reason=v_reason,
             parsed_data=parsed_data,
-            summary=summary_res
+            summary=summary_res,
+            sub_type=classification_res.sub_type if classification_res else None,
+            thumbnail_tag=classification_res.thumbnail_tag if classification_res else None
         )
 
         doc_dict = hospital_doc.model_dump()

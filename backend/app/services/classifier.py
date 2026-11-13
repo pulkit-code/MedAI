@@ -166,14 +166,103 @@ class ClinicalClassifier:
                 f"Ambiguous document features between '{top_cat}' ({top_prob:.2f}) and '{sorted_cats[1][0]}' ({second_prob:.2f})."
             )
 
+        predicted_cat_enum = DocumentCategory(top_cat)
+        thumbnail_tag, subtype_name = detect_clinical_subtype(text, predicted_cat_enum)
+
         return ClassificationResult(
-            predicted_category=DocumentCategory(top_cat),
+            predicted_category=predicted_cat_enum,
             confidence_score=top_prob,
             all_probabilities=probs,
             model_architecture=f"{self.model_name} (Clinical Fine-Tuned)",
             needs_verification=needs_verification,
-            verification_reason=verification_reason
+            verification_reason=verification_reason,
+            sub_type=subtype_name,
+            thumbnail_tag=thumbnail_tag
         )
+
+
+def detect_clinical_subtype(text: str, category: DocumentCategory) -> Tuple[str, str]:
+    """
+    Analyzes extracted text to determine specific clinical investigation subtype
+    and its concise visual thumbnail tag (e.g. LFT, CBC, KFT, PET-CT, X-RAY, USG).
+    Returns (thumbnail_tag, subtype_name)
+    """
+    t = text.lower() if text else ""
+    cat_val = category.value if isinstance(category, DocumentCategory) else str(category)
+
+    if cat_val == DocumentCategory.LABORATORY.value:
+        # Check for LFT (Liver Function Test)
+        lft_signals = ["bilirubin", "sgot", "sgpt", "ast", "alt", "alkaline phosphatase", "alp", "albumin", "globulin", "lft", "liver function", "total protein", "a/g ratio"]
+        if sum(1 for s in lft_signals if s in t) >= 2 or "liver function" in t or "lft" in t:
+            return "LFT", "Liver Function Test (LFT)"
+
+        # Check for KFT / RFT (Kidney Function Test)
+        kft_signals = ["creatinine", "blood urea", "bun", "uric acid", "kft", "rft", "renal function", "kidney function", "serum urea"]
+        if sum(1 for s in kft_signals if s in t) >= 2 or "kidney function" in t or "renal function" in t:
+            return "KFT", "Kidney Function Test (KFT)"
+
+        # Check for CBC / Hemogram
+        cbc_signals = ["hemoglobin", "wbc", "rbc", "platelet", "hematocrit", "mcv", "mch", "mchc", "tlc", "dlc", "neutrophils", "lymphocytes", "cbc", "complete blood", "hemogram"]
+        if sum(1 for s in cbc_signals if s in t) >= 2 or "complete blood count" in t or "hemogram" in t:
+            return "CBC", "Complete Blood Count (CBC)"
+
+        # Check for Lipid Profile
+        lipid_signals = ["cholesterol", "triglycerides", "hdl", "ldl", "vldl", "lipid profile"]
+        if sum(1 for s in lipid_signals if s in t) >= 2 or "lipid profile" in t:
+            return "LIPID", "Lipid Profile Panel"
+
+        # Check for Blood Glucose & Diabetes
+        glucose_signals = ["fasting glucose", "post prandial", "hba1c", "glycated hemoglobin", "blood sugar", "fbs", "ppbs"]
+        if any(s in t for s in glucose_signals):
+            return "GLUCOSE", "Blood Glucose / HbA1c Panel"
+
+        # Check for Thyroid
+        if any(s in t for s in ["tsh", "t3", "t4", "thyroid function", "tft"]):
+            return "TFT", "Thyroid Profile (TFT)"
+
+        # Check for Urine
+        if any(s in t for s in ["urine routine", "urine analysis", "pus cells", "specific gravity", "epithelial cells"]):
+            return "URINE", "Urine Routine & Microscopy"
+
+        # Check for Electrolytes
+        if any(s in t for s in ["electrolytes", "sodium", "potassium", "chloride"]):
+            return "ELECTROLYTES", "Serum Electrolytes Panel"
+
+        return "LAB", "Clinical Laboratory Diagnostic"
+
+    elif cat_val == DocumentCategory.RADIOLOGY.value:
+        # Check for PET-CT
+        if any(s in t for s in ["pet-ct", "pet ct", "pet/ct", "positron emission", "18f-fdg", "fdg", "suvmax", "whole body pet", "pet study"]):
+            return "PET-CT", "Whole-Body 18F-FDG PET-CT"
+
+        # Check for Chest X-Ray
+        if any(s in t for s in ["chest x-ray", "chest pa", "chest radiograph", "x-ray", "radiograph"]):
+            return "X-RAY", "Chest Radiograph (X-Ray)"
+
+        # Check for MRI
+        if any(s in t for s in ["mri", "magnetic resonance", "t1-weighted", "t2-weighted", "flair"]):
+            return "MRI", "MRI Imaging Study"
+
+        # Check for CT Scan
+        if any(s in t for s in ["ct scan", "computed tomography", "axial", "coronal"]):
+            return "CT", "Computed Tomography (CT)"
+
+        # Check for Ultrasound
+        if any(s in t for s in ["ultrasound", "usg", "sonography", "doppler", "echocardiogram"]):
+            return "USG", "Ultrasound Sonography (USG)"
+
+        return "RAD", "Diagnostic Radiology Scan"
+
+    elif cat_val == DocumentCategory.PRESCRIPTION.value:
+        return "Rx", "Outpatient Prescription & Rx"
+
+    elif cat_val == DocumentCategory.DISCHARGE_SUMMARY.value:
+        return "DISCHARGE", "Hospital Discharge Summary"
+
+    elif cat_val == DocumentCategory.CONSULTATION.value:
+        return "CONSULT", "Specialist Consultation Brief"
+
+    return "CLINICAL", "General Clinical Document"
 
 
 # Global singleton classifier

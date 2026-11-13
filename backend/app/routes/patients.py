@@ -5,9 +5,17 @@ from app.database.mongodb import db
 from app.database.models import (
     PatientProfile, PatientCreateRequest, DoctorNotesUpdateRequest
 )
-from app.config import UPLOAD_DIR, TARGET_CATEGORIES
+from app.config import UPLOAD_DIR, TARGET_CATEGORIES, PATIENT_STORAGE_QUOTA_BYTES
 
 router = APIRouter(prefix="/patients", tags=["Patient Directory & Doctor Panel"])
+
+
+def get_patient_storage_used_bytes(patient_id: str) -> int:
+    """Calculate total disk space used by a patient's uploaded files."""
+    patient_dir = UPLOAD_DIR / patient_id
+    if not patient_dir.exists():
+        return 0
+    return sum(f.stat().st_size for f in patient_dir.rglob('*') if f.is_file())
 
 @router.post("", response_model=Dict[str, Any])
 async def create_patient(req: PatientCreateRequest):
@@ -73,15 +81,22 @@ async def list_patients(search: Optional[str] = Query(None)):
         pid = p.get("patient_id")
         p_copy = dict(p)
         p_copy["total_documents"] = doc_count_map.get(pid, 0)
+        # Attach storage usage
+        used_bytes = get_patient_storage_used_bytes(pid)
+        p_copy["storage_used_bytes"] = used_bytes
+        p_copy["storage_used_gb"] = round(used_bytes / (1024 ** 3), 3)
+        p_copy["storage_quota_gb"] = 2.0
+        p_copy["storage_pct"] = round(used_bytes / PATIENT_STORAGE_QUOTA_BYTES * 100, 1) if PATIENT_STORAGE_QUOTA_BYTES else 0
         enriched.append(p_copy)
 
     if search:
-        s = search.lower().strip()
+        s = search.lower().strip().replace(" ", "").replace("-", "")
         enriched = [
             p for p in enriched
-            if s in p.get("patient_id", "").lower()
-            or s in p.get("full_name", "").lower()
-            or s in p.get("name", "").lower()
+            if s in p.get("patient_id", "").lower().replace("-", "")
+            or s in p.get("full_name", "").lower().replace(" ", "")
+            or s in p.get("name", "").lower().replace(" ", "")
+            or s in p.get("phone", "").lower().replace(" ", "").replace("-", "").replace("+", "").replace("(", "").replace(")", "")
         ]
 
     return enriched
@@ -105,6 +120,14 @@ async def get_patient_profile_and_folders(patient_id: str):
     res = await db.get_patient_with_folders(patient_id)
     if not res:
         raise HTTPException(status_code=404, detail=f"Patient '{patient_id}' not found.")
+    # Attach storage info to patient sub-object
+    if res.get("patient"):
+        pid = res["patient"].get("patient_id", patient_id)
+        used_bytes = get_patient_storage_used_bytes(pid)
+        res["patient"]["storage_used_bytes"] = used_bytes
+        res["patient"]["storage_used_gb"] = round(used_bytes / (1024 ** 3), 3)
+        res["patient"]["storage_quota_gb"] = 2.0
+        res["patient"]["storage_pct"] = round(used_bytes / PATIENT_STORAGE_QUOTA_BYTES * 100, 1) if PATIENT_STORAGE_QUOTA_BYTES else 0
     return res
 
 

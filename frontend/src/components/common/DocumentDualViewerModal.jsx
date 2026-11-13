@@ -14,6 +14,28 @@ const CATEGORY_STYLES = {
   Other: { bg: 'bg-slate-50', text: 'text-slate-800', border: 'border-slate-200', badge: 'bg-slate-700 text-white' },
 };
 
+const THUMBNAIL_COLORS = {
+  LFT: 'bg-amber-100 text-amber-800 border-amber-300',
+  CBC: 'bg-blue-100 text-blue-800 border-blue-300',
+  KFT: 'bg-purple-100 text-purple-800 border-purple-300',
+  LIPID: 'bg-orange-100 text-orange-800 border-orange-300',
+  GLUCOSE: 'bg-pink-100 text-pink-800 border-pink-300',
+  TFT: 'bg-teal-100 text-teal-800 border-teal-300',
+  URINE: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  ELECTROLYTES: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  'PET-CT': 'bg-violet-100 text-violet-800 border-violet-300',
+  'X-RAY': 'bg-slate-100 text-slate-800 border-slate-300',
+  MRI: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  CT: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  USG: 'bg-sky-100 text-sky-800 border-sky-300',
+  Rx: 'bg-green-100 text-green-800 border-green-300',
+  DISCHARGE: 'bg-amber-100 text-amber-900 border-amber-300',
+  CONSULT: 'bg-blue-100 text-blue-800 border-blue-300',
+  LAB: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+  RAD: 'bg-purple-100 text-purple-800 border-purple-300',
+  CLINICAL: 'bg-slate-100 text-slate-700 border-slate-300',
+};
+
 export default function DocumentDualViewerModal({ document: doc, onClose }) {
   const [activeTab, setActiveTab] = useState('structured'); // 'structured', 'summary', 'raw', 'audit'
   const [zoomLevel, setZoomLevel] = useState(100);
@@ -28,6 +50,10 @@ export default function DocumentDualViewerModal({ document: doc, onClose }) {
     : doc.classification?.confidence
     ? (doc.classification.confidence * 100).toFixed(0)
     : '96';
+
+  const thumbnailTag = doc.classification?.thumbnail_tag || doc.thumbnail_tag;
+  const subType = doc.classification?.sub_type || doc.sub_type;
+  const tagColor = thumbnailTag ? (THUMBNAIL_COLORS[thumbnailTag] || 'bg-slate-100 text-slate-700 border-slate-300') : null;
 
   const imageUrl = doc.image_url || `/api/documents/${doc.id}/image`;
   const folderPath = doc.folder_path || `uploads/${doc.patient_id}/${cat}/${doc.filename}`;
@@ -54,6 +80,14 @@ export default function DocumentDualViewerModal({ document: doc, onClose }) {
                 <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${style.bg} ${style.text} border ${style.border}`}>
                   {cat} • Agree ({confidence}%)
                 </span>
+                {thumbnailTag && (
+                  <span
+                    className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${tagColor}`}
+                    title={subType || thumbnailTag}
+                  >
+                    🏷 {thumbnailTag}{subType ? ` — ${subType}` : ''}
+                  </span>
+                )}
                 {doc.verification_status === 'Needs Verification' ? (
                   <span className="text-xs bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-full flex items-center gap-1">
                     <AlertTriangle className="w-3 h-3 text-amber-600" /> Needs Verification

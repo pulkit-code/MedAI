@@ -111,6 +111,8 @@ class ClassificationResult(BaseModel):
     model_architecture: str = "Bio_ClinicalBERT fine-tuned"
     needs_verification: bool = False
     verification_reason: Optional[str] = None
+    sub_type: Optional[str] = "Clinical Report"
+    thumbnail_tag: Optional[str] = "DOC"
 
 # ---- Summarization Models ----
 class ClinicalSummary(BaseModel):
@@ -144,6 +146,8 @@ class HospitalDocument(BaseModel):
     verification_reason: Optional[str] = None
     parsed_data: Optional[Dict[str, Any]] = None
     summary: Optional[ClinicalSummary] = None
+    sub_type: Optional[str] = None
+    thumbnail_tag: Optional[str] = None
 
 # ---- User & Auth Models ----
 class UserRole(str, Enum):

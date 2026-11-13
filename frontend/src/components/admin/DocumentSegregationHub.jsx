@@ -17,6 +17,29 @@ const CATEGORIES = [
   'Other'
 ];
 
+// Thumbnail tag color palette
+const THUMBNAIL_COLORS = {
+  LFT: 'bg-amber-100 text-amber-800 border-amber-300',
+  CBC: 'bg-blue-100 text-blue-800 border-blue-300',
+  KFT: 'bg-purple-100 text-purple-800 border-purple-300',
+  LIPID: 'bg-orange-100 text-orange-800 border-orange-300',
+  GLUCOSE: 'bg-pink-100 text-pink-800 border-pink-300',
+  TFT: 'bg-teal-100 text-teal-800 border-teal-300',
+  URINE: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  ELECTROLYTES: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  'PET-CT': 'bg-violet-100 text-violet-800 border-violet-300',
+  'X-RAY': 'bg-slate-100 text-slate-800 border-slate-300',
+  MRI: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  CT: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  USG: 'bg-sky-100 text-sky-800 border-sky-300',
+  Rx: 'bg-green-100 text-green-800 border-green-300',
+  DISCHARGE: 'bg-amber-100 text-amber-900 border-amber-300',
+  CONSULT: 'bg-blue-100 text-blue-800 border-blue-300',
+  LAB: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+  RAD: 'bg-purple-100 text-purple-800 border-purple-300',
+  CLINICAL: 'bg-slate-100 text-slate-700 border-slate-300',
+};
+
 export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) {
   const [subTab, setSubTab] = useState('review'); // 'review' | 'upload' | 'folders'
   const [pendingDocs, setPendingDocs] = useState([]);
@@ -271,6 +294,9 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
                   {pendingDocs.map((doc) => {
                     const confidencePct = Math.round((doc.classification?.confidence_score || 0.5) * 100);
                     const selectedCat = staffCategoryChoices[doc.id] || doc.classification?.predicted_category || 'Laboratory';
+                    const tag = doc.classification?.thumbnail_tag || doc.thumbnail_tag;
+                    const subType = doc.classification?.sub_type || doc.sub_type;
+                    const tagColor = tag ? (THUMBNAIL_COLORS[tag] || 'bg-slate-100 text-slate-700 border-slate-300') : null;
 
                     return (
                       <div
@@ -307,6 +333,14 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
                               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                                 {confidencePct}% Confidence
                               </span>
+                              {tag && (
+                                <span
+                                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${tagColor}`}
+                                  title={subType || tag}
+                                >
+                                  🏷 {tag}
+                                </span>
+                              )}
                               <span className="text-[10px] font-semibold text-slate-500">
                                 Patient: <strong className="text-slate-700">{doc.patient_name}</strong> ({doc.patient_id})
                               </span>
@@ -476,41 +510,52 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {uploadResult.all_documents?.map((d, i) => (
-                      <div
-                        key={d.id}
-                        className="p-3.5 rounded-2xl bg-white border border-emerald-100 shadow-xs flex items-center justify-between"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-9 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0">
-                            <img
-                              src={`/api/documents/${d.id}/image`}
-                              alt={d.filename}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="text-xs font-bold text-slate-900 truncate">
-                              Page {d.page_number || (i + 1)}
-                            </div>
-                            <div className="text-[10px] font-semibold text-[#0d5c4d]">
-                              {d.classification?.predicted_category} ({Math.round(d.classification?.confidence_score * 100)}%)
-                            </div>
-                            <div className="text-[9px] text-slate-400 truncate">
-                              📁 {d.folder_path}
-                            </div>
-                          </div>
-                        </div>
-
-                        <button
-                          onClick={() => onInspectDoc(d)}
-                          className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600"
-                          title="Inspect Dual Viewer"
+                    {uploadResult.all_documents?.map((d, i) => {
+                      const tag = d.classification?.thumbnail_tag || d.thumbnail_tag;
+                      const tagColor = tag ? (THUMBNAIL_COLORS[tag] || 'bg-slate-100 text-slate-700 border-slate-300') : null;
+                      return (
+                        <div
+                          key={d.id}
+                          className="p-3.5 rounded-2xl bg-white border border-emerald-100 shadow-xs flex items-center justify-between"
                         >
-                          <Eye className="w-4 h-4" />
-                        </button>
-                      </div>
-                    ))}
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-9 h-11 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden shrink-0">
+                              <img
+                                src={`/api/documents/${d.id}/image`}
+                                alt={d.filename}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-slate-900 truncate">
+                                Page {d.page_number || (i + 1)}
+                              </div>
+                              <div className="flex items-center gap-1 flex-wrap">
+                                <div className="text-[10px] font-semibold text-[#0d5c4d]">
+                                  {d.classification?.predicted_category} ({Math.round(d.classification?.confidence_score * 100)}%)
+                                </div>
+                                {tag && (
+                                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${tagColor}`}>
+                                    {tag}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[9px] text-slate-400 truncate">
+                                📁 {d.folder_path}
+                              </div>
+                            </div>
+                          </div>
+
+                          <button
+                            onClick={() => onInspectDoc(d)}
+                            className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600"
+                            title="Inspect Dual Viewer"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -582,35 +627,50 @@ export default function DocumentSegregationHub({ onInspectDoc, onDataRefresh }) 
                         </div>
                       ) : (
                         <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                          {docs.map(doc => (
-                            <div
-                              key={doc.id}
-                              onClick={() => onInspectDoc(doc)}
-                              className="p-2 rounded-xl bg-slate-50 hover:bg-[#e8f5f1] border border-slate-100 transition flex items-center justify-between cursor-pointer group"
-                            >
-                              <div className="flex items-center gap-2 min-w-0">
-                                <div className="w-6 h-8 rounded bg-slate-200 overflow-hidden shrink-0">
-                                  <img
-                                    src={`/api/documents/${doc.id}/image`}
-                                    alt={doc.filename}
-                                    className="w-full h-full object-cover"
-                                  />
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="text-[11px] font-bold text-slate-800 truncate group-hover:text-[#0d5c4d]">
-                                    {doc.filename}
+                          {docs.map(doc => {
+                            const tag = doc.classification?.thumbnail_tag || doc.thumbnail_tag;
+                            const subType = doc.classification?.sub_type || doc.sub_type;
+                            const tagColor = tag ? (THUMBNAIL_COLORS[tag] || 'bg-slate-100 text-slate-700 border-slate-300') : null;
+                            return (
+                              <div
+                                key={doc.id}
+                                onClick={() => onInspectDoc(doc)}
+                                className="p-2 rounded-xl bg-slate-50 hover:bg-[#e8f5f1] border border-slate-100 transition flex items-center justify-between cursor-pointer group"
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <div className="w-6 h-8 rounded bg-slate-200 overflow-hidden shrink-0">
+                                    <img
+                                      src={`/api/documents/${doc.id}/image`}
+                                      alt={doc.filename}
+                                      className="w-full h-full object-cover"
+                                    />
                                   </div>
-                                  <div className="text-[9px] text-slate-400 truncate">
-                                    {doc.upload_timestamp?.slice(0, 10)}
+                                  <div className="min-w-0">
+                                    <div className="text-[11px] font-bold text-slate-800 truncate group-hover:text-[#0d5c4d]">
+                                      {doc.filename}
+                                    </div>
+                                    <div className="flex items-center gap-1.5 mt-0.5">
+                                      <div className="text-[9px] text-slate-400 truncate">
+                                        {doc.upload_timestamp?.slice(0, 10)}
+                                      </div>
+                                      {tag && (
+                                        <span
+                                          className={`text-[8px] font-bold px-1.5 py-0.5 rounded-full border ${tagColor} shrink-0`}
+                                          title={subType || tag}
+                                        >
+                                          {tag}
+                                        </span>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
 
-                              <span className="text-[10px] font-bold text-[#0d5c4d] opacity-0 group-hover:opacity-100 transition flex items-center gap-0.5">
-                                Inspect <Eye className="w-3 h-3" />
-                              </span>
-                            </div>
-                          ))}
+                                <span className="text-[10px] font-bold text-[#0d5c4d] opacity-0 group-hover:opacity-100 transition flex items-center gap-0.5">
+                                  Inspect <Eye className="w-3 h-3" />
+                                </span>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

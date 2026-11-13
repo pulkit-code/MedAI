@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
-  Bed, Users, Calendar, DollarSign, Activity, FileCheck,
+  Bed, Users, Calendar, Activity, FileCheck,
   AlertTriangle, Clock, ChevronRight, CheckCircle2, Building,
-  ArrowUpRight, HeartPulse, Stethoscope, ShieldAlert, Sparkles
+  ArrowUpRight, Stethoscope, Sparkles
 } from 'lucide-react';
 
 const API_BASE = '/api';

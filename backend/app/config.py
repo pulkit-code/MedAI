@@ -33,6 +33,10 @@ TARGET_CATEGORIES = [
 # Clinical Confidence Threshold (Human-in-the-Loop guardrail: 75% threshold)
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.75"))
 
+# Storage Quota Configuration: 2 GB maximum storage allocated per patient
+PATIENT_STORAGE_QUOTA_BYTES = int(os.getenv("PATIENT_STORAGE_QUOTA_BYTES", str(2 * 1024 * 1024 * 1024)))  # 2 GB = 2,147,483,648 bytes
+PATIENT_STORAGE_QUOTA_GB = 2.0
+
 # Models Configuration
 BIO_CLINICALBERT_MODEL_NAME = "emilyalsentzer/Bio_ClinicalBERT"
 FLAN_T5_MODEL_NAME = "google/flan-t5-base"

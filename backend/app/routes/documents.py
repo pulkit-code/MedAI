@@ -91,14 +91,6 @@ async def get_system_stats() -> Dict[str, Any]:
     return await db.get_stats()
 
 
-@router.get("/patients")
-async def get_patients() -> List[Dict[str, Any]]:
-    """
-    GET /patients: Lists unique patients registered in the clinical repository.
-    """
-    return await db.list_patients()
-
-
 # Realistic Clinical Sample Documents for Instant Testing
 SAMPLE_DOCUMENTS = [
     {

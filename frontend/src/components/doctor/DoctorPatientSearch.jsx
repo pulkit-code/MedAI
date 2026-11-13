@@ -27,8 +27,31 @@ const CATEGORY_STYLES = {
   Other: { bg: 'bg-slate-50', text: 'text-slate-800', border: 'border-slate-200' },
 };
 
+// Thumbnail tag color palette for clinical sub-types
+const THUMBNAIL_COLORS = {
+  LFT: 'bg-amber-100 text-amber-800 border-amber-300',
+  CBC: 'bg-blue-100 text-blue-800 border-blue-300',
+  KFT: 'bg-purple-100 text-purple-800 border-purple-300',
+  LIPID: 'bg-orange-100 text-orange-800 border-orange-300',
+  GLUCOSE: 'bg-pink-100 text-pink-800 border-pink-300',
+  TFT: 'bg-teal-100 text-teal-800 border-teal-300',
+  URINE: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  ELECTROLYTES: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  'PET-CT': 'bg-violet-100 text-violet-800 border-violet-300',
+  'X-RAY': 'bg-slate-100 text-slate-800 border-slate-300',
+  MRI: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+  CT: 'bg-cyan-100 text-cyan-800 border-cyan-300',
+  USG: 'bg-sky-100 text-sky-800 border-sky-300',
+  Rx: 'bg-green-100 text-green-800 border-green-300',
+  DISCHARGE: 'bg-amber-100 text-amber-900 border-amber-300',
+  CONSULT: 'bg-blue-100 text-blue-800 border-blue-300',
+  LAB: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+  RAD: 'bg-purple-100 text-purple-800 border-purple-300',
+  CLINICAL: 'bg-slate-100 text-slate-700 border-slate-300',
+};
+
 export default function DoctorPatientSearch({ patients, onInspectDoc }) {
-  const [query, setQuery] = useState('PAT-001');
+  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [patientData, setPatientData] = useState(null);
   const [summary, setSummary] = useState(null);
@@ -37,32 +60,67 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
   const [newDoctorNote, setNewDoctorNote] = useState('');
   const [savingNote, setSavingNote] = useState(false);
   const [noteSuccess, setNoteSuccess] = useState(false);
+  const [searchResults, setSearchResults] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [searching, setSearching] = useState(false);
 
-  // Auto-search default PAT-001 on mount if not loaded
+  // Auto-load first patient on mount
   React.useEffect(() => {
     if (patients.length > 0 && !patientData) {
-      handleSearch(patients[0].patient_id);
+      loadPatient(patients[0].patient_id);
     }
   }, [patients]);
+
+  // Search patients by name, phone, or UHID
+  const handleSearchInput = async (val) => {
+    setQuery(val);
+    setError('');
+    if (val.trim().length < 2) {
+      setSearchResults([]);
+      setShowDropdown(false);
+      return;
+    }
+    setSearching(true);
+    try {
+      const res = await axios.get(`/api/patients?search=${encodeURIComponent(val.trim())}`);
+      const results = res.data || [];
+      setSearchResults(results);
+      setShowDropdown(results.length > 0);
+    } catch {
+      setSearchResults([]);
+      setShowDropdown(false);
+    } finally {
+      setSearching(false);
+    }
+  };
 
   const handleSearch = async (patientId) => {
     const pid = (patientId || query).trim().toUpperCase();
     if (!pid) return;
+    // Try direct UHID lookup first
+    setShowDropdown(false);
+    setSearchResults([]);
+    await loadPatient(pid);
+  };
+
+  const loadPatient = async (pid) => {
     setLoading(true);
     setError('');
     try {
       const [patRes, sumRes] = await Promise.all([
-        axios.get(`${API_BASE}/patients/${pid}`),
-        axios.get(`${API_BASE}/patients/${pid}/summary`),
+        axios.get(`/api/patients/${pid}`),
+        axios.get(`/api/patients/${pid}/summary`),
       ]);
       setPatientData(patRes.data);
       setSummary(sumRes.data);
+      setQuery(pid);
       try {
-        const trendRes = await axios.get(`${API_BASE}/trends/${pid}`);
+        const trendRes = await axios.get(`/api/trends/${pid}`);
         setTrends(trendRes.data);
       } catch {}
     } catch {
-      setError(`No patient record found for identifier "${pid}". Please verify UHID.`);
+      setError(`No patient record found for "${pid}". Try searching by name or phone number.`);
+      setPatientData(null);
     } finally {
       setLoading(false);
     }
@@ -73,7 +131,7 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
     setSavingNote(true);
     try {
       const pid = patientData.patient?.patient_id || query;
-      const res = await axios.put(`${API_BASE}/patients/${pid}/notes`, {
+      await axios.put(`${API_BASE}/patients/${pid}/notes`, {
         doctor_notes: newDoctorNote,
         doctor_name: 'Dr. Attending'
       });
@@ -81,7 +139,7 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
       setNoteSuccess(true);
       setTimeout(() => setNoteSuccess(false), 3000);
       // Refresh patient data
-      handleSearch(pid);
+      loadPatient(pid);
     } catch (e) {
       alert('Failed to save clinical note.');
     } finally {
@@ -100,21 +158,44 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
         <div>
           <h2 className="text-xl font-bold text-slate-900 font-serif">Patient Clinical Workup & IAO Synthesis</h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Search patient by UHID to synthesize multi-document clinical dossiers and inspect segregated reports
+            Search patient by <strong>Name</strong>, <strong>Phone Number</strong>, or <strong>UHID</strong> to access clinical dossier & segregated reports
           </p>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex gap-3 relative">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
-              placeholder="Enter Patient ID (e.g. PAT-001, PAT-2026-0001) or Legal Name..."
+              placeholder="Search by Name (e.g. Noor Fatima), Phone (+91...) or UHID (PAT-001)..."
               value={query}
-              onChange={e => setQuery(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleSearch()}
+              onChange={e => handleSearchInput(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') handleSearch(); if (e.key === 'Escape') setShowDropdown(false); }}
               className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition"
+              autoComplete="off"
             />
+            {/* Search results dropdown */}
+            {showDropdown && searchResults.length > 0 && (
+              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 overflow-hidden">
+                {searchResults.slice(0, 6).map(p => (
+                  <button
+                    key={p.patient_id}
+                    onClick={() => { setShowDropdown(false); loadPatient(p.patient_id); }}
+                    className="w-full px-4 py-2.5 text-left hover:bg-emerald-50 transition flex items-center justify-between gap-3 border-b border-slate-100 last:border-0"
+                  >
+                    <div>
+                      <div className="text-xs font-bold text-slate-900">{p.full_name || p.name}</div>
+                      <div className="text-[11px] text-slate-500">
+                        {p.patient_id} {p.phone ? `• 📞 ${p.phone}` : ''} {p.age ? `• Age ${p.age}` : ''}
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#0d5c4d] border border-emerald-200 shrink-0">
+                      {p.total_documents || 0} docs
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <button
             onClick={() => handleSearch()}
@@ -129,11 +210,11 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
         {/* Quick Access Chips */}
         {patients.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs text-slate-400 font-medium">Quick Access UHID:</span>
+            <span className="text-xs text-slate-400 font-medium">Quick Access:</span>
             {patients.map(p => (
               <button
                 key={p.patient_id}
-                onClick={() => { setQuery(p.patient_id); handleSearch(p.patient_id); }}
+                onClick={() => { setQuery(p.patient_id); loadPatient(p.patient_id); }}
                 className={`text-xs px-3 py-1 rounded-full font-semibold border transition ${
                   query.toUpperCase() === p.patient_id
                     ? 'bg-[#0d5c4d] text-white border-[#0d5c4d]'
@@ -309,24 +390,39 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
                         {docs.length === 0 ? (
                           <p className="text-xs text-slate-400 italic py-2">No documents in this folder.</p>
                         ) : (
-                          docs.map(doc => (
-                            <div
-                              key={doc.id}
-                              className="p-3 bg-slate-50 hover:bg-emerald-50/40 border border-slate-200 rounded-xl flex items-center justify-between gap-2 transition"
-                            >
-                              <div className="min-w-0">
-                                <p className="text-xs font-bold text-slate-800 truncate">{doc.filename}</p>
-                                <p className="text-[11px] text-slate-500 font-mono truncate">{doc.folder_path}</p>
-                              </div>
-                              <button
-                                onClick={() => onInspectDoc && onInspectDoc(doc)}
-                                className="flex items-center gap-1 text-xs font-semibold text-[#0d5c4d] bg-white border border-[#0d5c4d]/20 hover:border-[#0d5c4d] px-3 py-1.5 rounded-full transition shadow-2xs shrink-0"
+                          docs.map(doc => {
+                            const tag = doc.classification?.thumbnail_tag || doc.thumbnail_tag;
+                            const subType = doc.classification?.sub_type || doc.sub_type;
+                            const tagColor = tag ? (THUMBNAIL_COLORS[tag] || 'bg-slate-100 text-slate-700 border-slate-300') : null;
+                            return (
+                              <div
+                                key={doc.id}
+                                className="p-3 bg-slate-50 hover:bg-emerald-50/40 border border-slate-200 rounded-xl flex items-center justify-between gap-2 transition"
                               >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>Inspect</span>
-                              </button>
-                            </div>
-                          ))
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <p className="text-xs font-bold text-slate-800 truncate">{doc.filename}</p>
+                                    {tag && (
+                                      <span
+                                        className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${tagColor} shrink-0`}
+                                        title={subType || tag}
+                                      >
+                                        {tag}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-[11px] text-slate-500 font-mono truncate">{doc.folder_path}</p>
+                                </div>
+                                <button
+                                  onClick={() => onInspectDoc && onInspectDoc(doc)}
+                                  className="flex items-center gap-1 text-xs font-semibold text-[#0d5c4d] bg-white border border-[#0d5c4d]/20 hover:border-[#0d5c4d] px-3 py-1.5 rounded-full transition shadow-2xs shrink-0"
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>Inspect</span>
+                                </button>
+                              </div>
+                            );
+                          })
                         )}
                       </div>
                     </div>
