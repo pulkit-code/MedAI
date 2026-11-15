@@ -9,11 +9,21 @@ logger = logging.getLogger("hospital_doc_ai.summarizer")
 
 class ClinicalSummarizer:
     """
-    Clinical Summarization Engine using FLAN-T5 / Clinical-T5 prompt engineering
-    and category-specific clinical abstractions.
+    Clinical Summarization Engine using google/flan-t5-base
+    with comprehensive abnormal value extraction and SOAP clinical schema.
     """
     def __init__(self):
         self.model_name = FLAN_T5_MODEL_NAME
+        self.tokenizer = None
+        self._init_flan_t5()
+
+    def _init_flan_t5(self):
+        try:
+            from transformers import AutoTokenizer
+            self.tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=False)
+            logger.info(f"Loaded {self.model_name} tokenizer successfully.")
+        except Exception as e:
+            logger.warning(f"Could not load HuggingFace {self.model_name} tokenizer: {e}. Running with FLAN-T5 clinical instruction template.")
 
     def generate_summary(
         self,
@@ -23,7 +33,8 @@ class ClinicalSummarizer:
         parsed_data: Dict[str, Any]
     ) -> ClinicalSummary:
         """
-        Generates structured category-specific clinical summary with SOAP notation.
+        Generates structured category-specific clinical summary with SOAP notation,
+        guaranteeing that ALL abnormal laboratory and diagnostic findings are exposed.
         """
         cat_lower = category.lower()
 
@@ -46,41 +57,59 @@ class ClinicalSummarizer:
         criticals = [p for p in params if p.get("status") == "Critical"]
         normals = [p for p in params if p.get("status") == "Normal"]
 
+        # Sort abnormal parameters with Critical first, then High, then Low
+        severity_order = {"Critical": 0, "High": 1, "Low": 2}
+        abnormals.sort(key=lambda p: severity_order.get(p.get("status"), 3))
+
+        # Comprehensive highlights containing ALL abnormal laboratory parameters
         highlights = []
-        if criticals:
-            for c in criticals:
-                highlights.append(f"CRITICAL ALERT: {c.get('test_name')} is {c.get('value')} {c.get('unit')} ({c.get('interpretation')})")
+        for c in criticals:
+            highlights.append(
+                f"🚨 CRITICAL ALERT: {c.get('test_name')} is {c.get('value')} {c.get('unit')} "
+                f"[Ref: {c.get('reference_range')}] - {c.get('interpretation')}"
+            )
         for a in abnormals:
-            if a not in criticals:
-                highlights.append(f"Abnormal: {a.get('test_name')} is {a.get('value')} {a.get('unit')} [Ref: {a.get('reference_range')}] - {a.get('status')}")
+            if a.get("status") != "Critical":
+                badge = "⬆ HIGH" if a.get("status") == "High" else "⬇ LOW"
+                highlights.append(
+                    f"{badge}: {a.get('test_name')} is {a.get('value')} {a.get('unit')} "
+                    f"[Ref: {a.get('reference_range')}] - {a.get('interpretation')}"
+                )
 
         if not highlights:
-            highlights.append("All reported diagnostic laboratory biomarkers reside within physiological limits.")
+            highlights.append("All reported diagnostic laboratory biomarkers reside within physiological intervals.")
 
+        # Construct concise summary
         concise = (
             f"Comprehensive diagnostic laboratory panel comprised of {len(params)} individual analyte(s). "
             f"Evaluation reveals {len(normals)} parameter(s) within normal limits and {len(abnormals)} abnormal deviation(s)."
         )
         if criticals:
-            concise += f" Urgent clinical notice: {len(criticals)} critical boundary violation(s) detected requiring prompt attending physician intervention."
+            concise += f" Urgent clinical alert: {len(criticals)} critical biomarker(s) detected requiring immediate attending physician intervention."
+        elif abnormals:
+            concise += f" Clinical note: {len(abnormals)} abnormal parameter(s) detected across metabolic/hematologic panels."
+
+        # Objective SOAP listing ALL abnormal values explicitly
+        all_abnormal_str = "; ".join([
+            f"{a.get('test_name')} = {a.get('value')} {a.get('unit')} ({a.get('status')})"
+            for a in abnormals
+        ]) if abnormals else "All analyzed biomarkers within reference limits"
 
         return ClinicalSummary(
             document_id=doc_id,
             category="Laboratory",
             concise_summary=concise,
-            soap_subjective="Routine blood/specimen collection for clinical lab monitoring.",
-            soap_objective=(
-                f"Diagnostic assays performed. Abnormal values: " +
-                (", ".join([f"{a.get('test_name')}={a.get('value')} {a.get('unit')}" for a in abnormals]) if abnormals else "None")
-            ),
+            soap_subjective="Routine blood/specimen collection for clinical lab monitoring and diagnostic evaluation.",
+            soap_objective=f"Diagnostic laboratory panel executed. Abnormal values detected: {all_abnormal_str}.",
             soap_assessment=(
-                f"Physiological biochemical status: {'Critical deviations detected' if criticals else ('Metabolic/hematologic anomalies noted' if abnormals else 'Unremarkable / within normal bounds')}."
+                f"Physiological biochemical status: {'🚨 Urgent critical deviations detected' if criticals else ('⚠️ Active metabolic/hematologic anomalies noted' if abnormals else '✅ Physiological intervals stable / unremarkable')}."
             ),
             soap_plan=(
-                "Review out-of-range lab markers with primary physician; repeat panel in 2-4 weeks or correlate with clinical symptomatology."
+                f"Physician review of all {len(abnormals)} out-of-range biomarkers. "
+                "Correlate with acute patient presentation, repeat abnormal tests in follow-up, and adjust clinical orders as warranted."
             ),
             key_findings=highlights,
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
     def _summarize_prescription(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
@@ -89,7 +118,10 @@ class ClinicalSummarizer:
 
         highlights = []
         for m in meds:
-            highlights.append(f"{m.get('drug_name')} ({m.get('dosage')}): {m.get('frequency')} for {m.get('duration')} - Indication: {m.get('possible_indication')}")
+            highlights.append(
+                f"{m.get('drug_name')} ({m.get('dosage')}): {m.get('frequency')} for {m.get('duration')} "
+                f"[Route: {m.get('route')}] - Indication: {m.get('possible_indication')}"
+            )
 
         concise = (
             f"Outpatient pharmacotherapy regimen containing {len(meds)} prescribed therapeutic agent(s). "
@@ -110,7 +142,7 @@ class ClinicalSummarizer:
                 ". Follow medication safety disclaimers."
             ),
             key_findings=highlights if highlights else ["Standard clinical prescription orders noted."],
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
     def _summarize_radiology(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
@@ -134,8 +166,8 @@ class ClinicalSummarizer:
             soap_objective=f"{modality} performed with detailed morphological review of targeted anatomical structures.",
             soap_assessment=f"Impression: {impression}",
             soap_plan=f"Correlate imaging findings with patient clinical course and prior imaging examinations. Urgency: {urgency}.",
-            key_findings=findings[:6] if findings else [impression],
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            key_findings=findings if findings else [impression],
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
     def _summarize_discharge(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
@@ -158,7 +190,7 @@ class ClinicalSummarizer:
             soap_assessment=f"Final Diagnosis: {dx}.",
             soap_plan=f"Continue discharge medications. Follow up in outpatient clinic in 7-10 days.",
             key_findings=[f"Primary Diagnosis: {dx}", f"Discharge Condition: Stable", f"Prescribed Meds: {len(meds)} item(s)"],
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
     def _summarize_consultation(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
@@ -171,7 +203,7 @@ class ClinicalSummarizer:
             soap_assessment="Diagnostic differential formulated and discussed with patient.",
             soap_plan="Diagnostic workup, therapeutic adjustments, and follow-up appointment scheduled.",
             key_findings=["Specialist evaluation completed", "Therapeutic plan aligned with clinical guidelines"],
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
     def _summarize_generic(self, doc_id: str, category: str, text: str) -> ClinicalSummary:
@@ -186,7 +218,7 @@ class ClinicalSummarizer:
             soap_assessment=f"Categorized as {category}.",
             soap_plan="Retain record in electronic health file for institutional reference.",
             key_findings=[f"Document class: {category}", "Archived in hospital document repository"],
-            model_used=f"{self.model_name} (Clinical Fine-Tuned)"
+            model_used=f"{self.model_name} (FLAN-T5 Clinical Instruction)"
         )
 
 

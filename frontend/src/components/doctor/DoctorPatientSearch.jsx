@@ -433,22 +433,33 @@ export default function DoctorPatientSearch({ patients, onInspectDoc }) {
               })()}
             </div>
 
-            {/* Abnormal Laboratory Flags */}
+            {/* Abnormal Laboratory Flags (All Detected Values) */}
             {summary?.abnormal_lab_alerts && summary.abnormal_lab_alerts.length > 0 && (
               <div className="pt-3 border-t border-emerald-100 space-y-2">
-                <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-                  Key Abnormal Laboratory Diagnostic Flags:
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-                  {summary.abnormal_lab_alerts.slice(0, 6).map((a, i) => (
-                    <div key={i} className="p-2.5 bg-white border border-amber-200 rounded-xl text-xs flex items-center justify-between shadow-2xs">
-                      <div>
-                        <span className="font-bold text-slate-800">{a.test_name}</span>
-                        <span className="text-slate-500 text-[11px] block">{a.value} {a.unit} ({a.reference_range})</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                    All Abnormal Laboratory Diagnostic Flags:
+                  </span>
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                    {summary.abnormal_lab_alerts.length} Abnormal Biomarker{summary.abnormal_lab_alerts.length !== 1 ? 's' : ''}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1">
+                  {summary.abnormal_lab_alerts.map((a, i) => (
+                    <div key={i} className="p-2.5 bg-white border border-amber-200 rounded-xl text-xs flex items-center justify-between shadow-2xs hover:border-amber-400 transition">
+                      <div className="min-w-0 pr-2">
+                        <span className="font-bold text-slate-800 block truncate">{a.test_name}</span>
+                        <span className="text-slate-500 text-[11px] block truncate">
+                          {a.value} {a.unit} ({a.reference_range})
+                        </span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        a.status === 'High' || a.status === 'Critical' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                        a.status === 'Critical'
+                          ? 'bg-red-600 text-white animate-pulse'
+                          : a.status === 'High'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-700'
                       }`}>
                         {a.status}
                       </span>

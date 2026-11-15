@@ -153,45 +153,45 @@ class LocalDocumentStore:
                     "patient_name": None,
                     "admitted_at": None,
                     "attending_doctor": None,
-                    "notes": "Ready for ambulance triage"
+                    "notes": "Ready for emergency intake"
                 },
-                "GW-101": {
-                    "bed_number": "GW-101",
-                    "ward": "General Medicine (Male)",
-                    "bed_type": "Standard Electric",
-                    "status": "Available",
-                    "patient_id": None,
-                    "patient_name": None,
-                    "admitted_at": None,
-                    "attending_doctor": None,
-                    "notes": "Regular inpatient bed"
-                },
-                "GW-102": {
-                    "bed_number": "GW-102",
-                    "ward": "General Medicine (Male)",
-                    "bed_type": "Standard Electric",
+                "GEN-101": {
+                    "bed_number": "GEN-101",
+                    "ward": "General Ward A",
+                    "bed_type": "Standard Inpatient Bed",
                     "status": "Occupied",
-                    "patient_id": "PAT-001",
-                    "patient_name": "Eleanor Vance",
-                    "admitted_at": "2026-11-07T14:00:00",
+                    "patient_id": "PAT-003",
+                    "patient_name": "Sofia Rossi",
+                    "admitted_at": "2026-11-07T14:20:00",
                     "attending_doctor": "Dr. Sarah Jenkins",
-                    "notes": "Step-down observation"
+                    "notes": "Recovery post-bronchoscopy"
                 },
-                "GW-201": {
-                    "bed_number": "GW-201",
-                    "ward": "General Medicine (Female)",
-                    "bed_type": "Standard Electric",
+                "GEN-102": {
+                    "bed_number": "GEN-102",
+                    "ward": "General Ward A",
+                    "bed_type": "Standard Inpatient Bed",
                     "status": "Available",
                     "patient_id": None,
                     "patient_name": None,
                     "admitted_at": None,
                     "attending_doctor": None,
-                    "notes": "Ready for admission"
+                    "notes": "Sanitized"
                 },
-                "GW-202": {
-                    "bed_number": "GW-202",
-                    "ward": "General Medicine (Female)",
-                    "bed_type": "Oxygen Enriched",
+                "GEN-103": {
+                    "bed_number": "GEN-103",
+                    "ward": "General Ward A",
+                    "bed_type": "Standard Inpatient Bed",
+                    "status": "Occupied",
+                    "patient_id": "PAT-004",
+                    "patient_name": "Liam Chen",
+                    "admitted_at": "2026-11-08T11:00:00",
+                    "attending_doctor": "Dr. Marcus Brody",
+                    "notes": "Cardiac rehabilitation & medication titration"
+                },
+                "GEN-201": {
+                    "bed_number": "GEN-201",
+                    "ward": "General Ward B (Pediatrics)",
+                    "bed_type": "Pediatric Crib / Bed",
                     "status": "Available",
                     "patient_id": None,
                     "patient_name": None,
@@ -321,7 +321,6 @@ class LocalDocumentStore:
     async def save_document(self, doc: Dict[str, Any]) -> str:
         doc_id = str(doc.get("id"))
         self.documents[doc_id] = doc
-        # Sync patient if present
         patient_id = doc.get("patient_id")
         if patient_id and patient_id not in self.patients:
             self.patients[patient_id] = {
@@ -340,7 +339,6 @@ class LocalDocumentStore:
         return doc_id
 
     async def generate_patient_id(self) -> str:
-        """Generates next unique patient identifier (e.g. PAT-2026-0001)."""
         year = datetime.utcnow().year
         existing_ids = [pid for pid in self.patients.keys() if pid.startswith(f"PAT-{year}-")]
         next_num = len(existing_ids) + 1
@@ -351,62 +349,52 @@ class LocalDocumentStore:
         return new_id
 
     async def save_patient(self, patient: Dict[str, Any]) -> str:
-        pid = str(patient.get("patient_id"))
-        if not pid or pid == "None":
+        pid = patient.get("patient_id")
+        if not pid:
             pid = await self.generate_patient_id()
             patient["patient_id"] = pid
-        # Ensure full_name and name are synchronized
-        full_name = patient.get("full_name") or patient.get("name") or "Unknown"
-        patient["full_name"] = full_name
-        patient["name"] = full_name
-        if "admission_status" not in patient:
-            patient["admission_status"] = "Outpatient"
+        if "full_name" in patient and "name" not in patient:
+            patient["name"] = patient["full_name"]
+        elif "name" in patient and "full_name" not in patient:
+            patient["full_name"] = patient["name"]
+        if "created_at" not in patient:
+            patient["created_at"] = datetime.utcnow().isoformat()
         self.patients[pid] = patient
         self._save()
         return pid
 
     async def get_patient(self, patient_id: str) -> Optional[Dict[str, Any]]:
         p = self.patients.get(str(patient_id))
+        if not p:
+            for pat in self.patients.values():
+                if pat.get("patient_id") == patient_id:
+                    p = pat
+                    break
         if p:
-            if "full_name" not in p and "name" in p:
-                p["full_name"] = p["name"]
-            elif "name" not in p and "full_name" in p:
-                p["name"] = p["full_name"]
-        return p
+            p_copy = dict(p)
+            if "name" in p_copy and "full_name" not in p_copy:
+                p_copy["full_name"] = p_copy["name"]
+            elif "full_name" in p_copy and "name" not in p_copy:
+                p_copy["name"] = p_copy["full_name"]
+            return p_copy
+        return None
 
     async def update_patient(self, patient_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        pid = str(patient_id)
-        if pid in self.patients:
-            self.patients[pid].update(updates)
-            if "full_name" in self.patients[pid] and "name" not in updates:
-                self.patients[pid]["name"] = self.patients[pid]["full_name"]
+        patient_id = str(patient_id)
+        if patient_id in self.patients:
+            self.patients[patient_id].update(updates)
             self._save()
-            return self.patients[pid]
+            return self.patients[patient_id]
         return None
 
     async def get_patient_with_folders(self, patient_id: str) -> Optional[Dict[str, Any]]:
         patient = await self.get_patient(patient_id)
         if not patient:
-            docs_for_p = [d for d in self.documents.values() if d.get("patient_id") == patient_id]
-            if docs_for_p:
-                p_name = docs_for_p[0].get("patient_name", "Unknown")
-                patient = {
-                    "patient_id": patient_id,
-                    "full_name": p_name,
-                    "name": p_name,
-                    "age": docs_for_p[0].get("patient_age", 45),
-                    "gender": docs_for_p[0].get("patient_gender", "M"),
-                    "created_at": datetime.utcnow().isoformat()
-                }
-            else:
-                return None
-
-        linked_docs = [
+            return None
+        patient_docs = [
             d for d in self.documents.values()
             if d.get("patient_id") == patient_id
         ]
-        linked_docs.sort(key=lambda d: d.get("upload_timestamp", ""), reverse=True)
-
         folders = {
             "Laboratory": [],
             "Radiology": [],
@@ -415,21 +403,15 @@ class LocalDocumentStore:
             "Consultation": [],
             "Other": []
         }
-        for doc in linked_docs:
+        for doc in patient_docs:
             cat = doc.get("classification", {}).get("predicted_category", "Other")
-            doc_copy = dict(doc)
-            doc_copy["image_url"] = f"/api/documents/{doc.get('id')}/image"
-            doc_copy["has_image"] = True
-            if cat in folders:
-                folders[cat].append(doc_copy)
-            else:
-                folders["Other"].append(doc_copy)
-
+            if cat not in folders:
+                folders[cat] = []
+            folders[cat].append(doc)
         return {
             "patient": patient,
-            "total_documents": len(linked_docs),
-            "folders": folders,
-            "documents": linked_docs
+            "total_documents": len(patient_docs),
+            "folders": folders
         }
 
     async def get_document(self, doc_id: str) -> Optional[Dict[str, Any]]:
@@ -444,35 +426,19 @@ class LocalDocumentStore:
     ) -> List[Dict[str, Any]]:
         results = list(self.documents.values())
         if category:
-            results = [
-                d for d in results 
-                if d.get("classification", {}).get("predicted_category") == category
-            ]
+            results = [r for r in results if r.get("classification", {}).get("predicted_category") == category]
         if verification_status:
-            # Flexible matching for review statuses
-            if verification_status in ["Needs Verification", "Pending Review"]:
-                results = [
-                    d for d in results 
-                    if d.get("verification_status") in ["Needs Verification", "Pending Review"]
-                    or d.get("classification", {}).get("needs_verification", False) is True
-                ]
-            else:
-                results = [
-                    d for d in results 
-                    if d.get("verification_status") == verification_status
-                ]
+            results = [r for r in results if r.get("verification_status") == verification_status]
         if patient_id:
-            results = [
-                d for d in results 
-                if d.get("patient_id") == patient_id
-            ]
+            results = [r for r in results if r.get("patient_id") == patient_id]
         if search:
             s = search.lower()
             results = [
-                d for d in results 
-                if s in d.get("filename", "").lower() 
-                or s in d.get("patient_name", "").lower() 
-                or s in d.get("raw_text", "").lower()
+                r for r in results
+                if s in r.get("patient_name", "").lower()
+                or s in r.get("patient_id", "").lower()
+                or s in r.get("filename", "").lower()
+                or s in r.get("raw_text", "").lower()
             ]
         results.sort(key=lambda d: d.get("upload_timestamp", ""), reverse=True)
         return results
@@ -500,7 +466,6 @@ class LocalDocumentStore:
                 p["full_name"] = p["name"]
             elif "name" not in p and "full_name" in p:
                 p["name"] = p["full_name"]
-            # Attach doc count
             p["document_count"] = len([d for d in self.documents.values() if d.get("patient_id") == p.get("patient_id")])
         return p_list
 
@@ -700,7 +665,7 @@ class LocalDocumentStore:
 
 class DatabaseManager:
     """
-    Manages MongoDB connection with transparent local failover.
+    Manages direct MongoDB operations as the primary database with transparent local fallback.
     """
     def __init__(self):
         self.is_connected_to_mongo = False
@@ -710,30 +675,80 @@ class DatabaseManager:
         self.local_store = LocalDocumentStore(data_file)
 
     async def connect(self):
+        """
+        Connects to live MongoDB and synchronizes existing records.
+        """
         try:
             from motor.motor_asyncio import AsyncIOMotorClient
-            client = AsyncIOMotorClient(MONGODB_URL, serverSelectionTimeoutMS=1500)
+            client = AsyncIOMotorClient(MONGODB_URL, serverSelectionTimeoutMS=2000)
             await client.admin.command('ping')
             self.motor_client = client
             self.mongo_db = client[DATABASE_NAME]
             self.is_connected_to_mongo = True
-            logger.info("Successfully connected to live MongoDB server.")
+            logger.info(f"Successfully connected to primary MongoDB database '{DATABASE_NAME}' at {MONGODB_URL}.")
+
+            # Sync local records to MongoDB to ensure data integrity
+            await self._sync_local_to_mongodb()
+
         except Exception as e:
             self.is_connected_to_mongo = False
-            logger.info(f"MongoDB not available at {MONGODB_URL} ({e}). Using local persistent document store.")
+            logger.warning(f"MongoDB not available at {MONGODB_URL} ({e}). Operating in local fallback store.")
+
+    async def _sync_local_to_mongodb(self):
+        """
+        Bidirectional synchronization on boot: populates MongoDB collections from disk
+        and ensures MongoDB records are mirrored to local store.
+        """
+        try:
+            if not self.is_connected_to_mongo or self.mongo_db is None:
+                return
+
+            # Sync patients
+            for pid, pat in self.local_store.patients.items():
+                await self.mongo_db.patients.update_one({"patient_id": pid}, {"$set": pat}, upsert=True)
+            # Sync documents
+            for did, doc in self.local_store.documents.items():
+                await self.mongo_db.documents.update_one({"id": did}, {"$set": doc}, upsert=True)
+            # Sync doctors
+            for doc_id, doc in self.local_store.doctors.items():
+                await self.mongo_db.doctors.update_one({"id": doc_id}, {"$set": doc}, upsert=True)
+            # Sync beds
+            for b_num, bed in self.local_store.beds.items():
+                await self.mongo_db.beds.update_one({"bed_number": b_num}, {"$set": bed}, upsert=True)
+            # Sync appointments
+            for apt_id, apt in self.local_store.appointments.items():
+                await self.mongo_db.appointments.update_one({"id": apt_id}, {"$set": apt}, upsert=True)
+            # Sync invoices
+            for inv_id, inv in self.local_store.invoices.items():
+                await self.mongo_db.invoices.update_one({"invoice_id": inv_id}, {"$set": inv}, upsert=True)
+
+            logger.info("MongoDB collections synchronized successfully with repository records.")
+        except Exception as e:
+            logger.error(f"Error during MongoDB sync: {e}")
 
     async def disconnect(self):
         if self.motor_client:
             self.motor_client.close()
             self.is_connected_to_mongo = False
 
+    # ---- Document Operations (Direct MongoDB) ----
     async def save_document(self, doc: Dict[str, Any]) -> str:
+        doc_id = str(doc.get("id"))
+        # Mirror to local store
+        await self.local_store.save_document(doc)
         if self.is_connected_to_mongo and self.mongo_db is not None:
-            doc_id = str(doc.get("id"))
             await self.mongo_db.documents.update_one({"id": doc_id}, {"$set": doc}, upsert=True)
-            await self.local_store.save_document(doc)
-            return doc_id
-        return await self.local_store.save_document(doc)
+            # Ensure patient exists in mongo
+            patient_id = doc.get("patient_id")
+            if patient_id:
+                p_exists = await self.mongo_db.patients.find_one({"patient_id": patient_id})
+                if not p_exists and patient_id in self.local_store.patients:
+                    await self.mongo_db.patients.update_one(
+                        {"patient_id": patient_id},
+                        {"$set": self.local_store.patients[patient_id]},
+                        upsert=True
+                    )
+        return doc_id
 
     async def get_document(self, doc_id: str) -> Optional[Dict[str, Any]]:
         if self.is_connected_to_mongo and self.mongo_db is not None:
@@ -749,6 +764,25 @@ class DatabaseManager:
         patient_id: Optional[str] = None,
         search: Optional[str] = None
     ) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            query = {}
+            if category:
+                query["classification.predicted_category"] = category
+            if verification_status:
+                query["verification_status"] = verification_status
+            if patient_id:
+                query["patient_id"] = patient_id
+            if search:
+                query["$or"] = [
+                    {"patient_name": {"$regex": search, "$options": "i"}},
+                    {"patient_id": {"$regex": search, "$options": "i"}},
+                    {"filename": {"$regex": search, "$options": "i"}},
+                    {"raw_text": {"$regex": search, "$options": "i"}}
+                ]
+            cursor = self.mongo_db.documents.find(query, {"_id": 0}).sort("upload_timestamp", -1)
+            docs = await cursor.to_list(length=2000)
+            return docs
+
         return await self.local_store.list_documents(
             category=category,
             verification_status=verification_status,
@@ -757,88 +791,367 @@ class DatabaseManager:
         )
 
     async def update_document(self, doc_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        await self.local_store.update_document(doc_id, updates)
         if self.is_connected_to_mongo and self.mongo_db is not None:
             await self.mongo_db.documents.update_one({"id": str(doc_id)}, {"$set": updates})
-        return await self.local_store.update_document(doc_id, updates)
+            return await self.mongo_db.documents.find_one({"id": str(doc_id)}, {"_id": 0})
+        return await self.local_store.get_document(doc_id)
 
     async def delete_document(self, doc_id: str) -> bool:
+        await self.local_store.delete_document(doc_id)
         if self.is_connected_to_mongo and self.mongo_db is not None:
-            await self.mongo_db.documents.delete_one({"id": str(doc_id)})
-        return await self.local_store.delete_document(doc_id)
+            res = await self.mongo_db.documents.delete_one({"id": str(doc_id)})
+            return res.deleted_count > 0
+        return True
 
-    async def get_patient_lab_history(self, patient_id: str) -> List[Dict[str, Any]]:
-        return await self.local_store.get_patient_lab_history(patient_id)
-
+    # ---- Patient Operations (Direct MongoDB) ----
     async def generate_patient_id(self) -> str:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            year = datetime.utcnow().year
+            cursor = self.mongo_db.patients.find({"patient_id": {"$regex": f"^PAT-{year}-"}}, {"patient_id": 1})
+            pids = [doc["patient_id"] for doc in await cursor.to_list(length=5000)]
+            next_num = len(pids) + 1
+            new_id = f"PAT-{year}-{next_num:04d}"
+            while new_id in pids:
+                next_num += 1
+                new_id = f"PAT-{year}-{next_num:04d}"
+            return new_id
         return await self.local_store.generate_patient_id()
 
     async def save_patient(self, patient: Dict[str, Any]) -> str:
-        pid = await self.local_store.save_patient(patient)
+        pid = patient.get("patient_id")
+        if not pid:
+            pid = await self.generate_patient_id()
+            patient["patient_id"] = pid
+        if "full_name" in patient and "name" not in patient:
+            patient["name"] = patient["full_name"]
+        elif "name" in patient and "full_name" not in patient:
+            patient["full_name"] = patient["name"]
+        if "created_at" not in patient:
+            patient["created_at"] = datetime.utcnow().isoformat()
+
+        await self.local_store.save_patient(patient)
         if self.is_connected_to_mongo and self.mongo_db is not None:
             await self.mongo_db.patients.update_one({"patient_id": pid}, {"$set": patient}, upsert=True)
         return pid
 
     async def get_patient(self, patient_id: str) -> Optional[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            p = await self.mongo_db.patients.find_one({"patient_id": str(patient_id)}, {"_id": 0})
+            if p:
+                if "name" in p and "full_name" not in p:
+                    p["full_name"] = p["name"]
+                elif "full_name" in p and "name" not in p:
+                    p["name"] = p["full_name"]
+                return p
         return await self.local_store.get_patient(patient_id)
 
     async def update_patient(self, patient_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        await self.local_store.update_patient(patient_id, updates)
         if self.is_connected_to_mongo and self.mongo_db is not None:
             await self.mongo_db.patients.update_one({"patient_id": str(patient_id)}, {"$set": updates})
-        return await self.local_store.update_patient(patient_id, updates)
-
-    async def get_patient_with_folders(self, patient_id: str) -> Optional[Dict[str, Any]]:
-        return await self.local_store.get_patient_with_folders(patient_id)
+            return await self.mongo_db.patients.find_one({"patient_id": str(patient_id)}, {"_id": 0})
+        return await self.local_store.get_patient(patient_id)
 
     async def list_patients(self) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            cursor = self.mongo_db.patients.find({}, {"_id": 0})
+            patients = await cursor.to_list(length=2000)
+            for p in patients:
+                if "full_name" not in p and "name" in p:
+                    p["full_name"] = p["name"]
+                elif "name" not in p and "full_name" in p:
+                    p["name"] = p["full_name"]
+                p["document_count"] = await self.mongo_db.documents.count_documents({"patient_id": p.get("patient_id")})
+            return patients
+
         return await self.local_store.list_patients()
 
+    async def get_patient_with_folders(self, patient_id: str) -> Optional[Dict[str, Any]]:
+        patient = await self.get_patient(patient_id)
+        if not patient:
+            return None
+
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            cursor = self.mongo_db.documents.find({"patient_id": str(patient_id)}, {"_id": 0}).sort("upload_timestamp", -1)
+            patient_docs = await cursor.to_list(length=1000)
+        else:
+            patient_docs = [
+                d for d in self.local_store.documents.values()
+                if d.get("patient_id") == patient_id
+            ]
+
+        folders = {
+            "Laboratory": [],
+            "Radiology": [],
+            "Prescription": [],
+            "Discharge Summary": [],
+            "Consultation": [],
+            "Other": []
+        }
+        for doc in patient_docs:
+            cat = doc.get("classification", {}).get("predicted_category", "Other")
+            if cat not in folders:
+                folders[cat] = []
+            folders[cat].append(doc)
+
+        return {
+            "patient": patient,
+            "total_documents": len(patient_docs),
+            "folders": folders
+        }
+
+    async def get_patient_lab_history(self, patient_id: str) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            cursor = self.mongo_db.documents.find({
+                "patient_id": patient_id,
+                "classification.predicted_category": "Laboratory"
+            }, {"_id": 0}).sort("upload_timestamp", 1)
+            return await cursor.to_list(length=500)
+        return await self.local_store.get_patient_lab_history(patient_id)
+
+    async def get_stats(self) -> Dict[str, Any]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            total = await self.mongo_db.documents.count_documents({})
+            total_patients = await self.mongo_db.patients.count_documents({})
+            needs_verification = await self.mongo_db.documents.count_documents({
+                "$or": [
+                    {"verification_status": {"$in": ["Needs Verification", "Pending Review"]}},
+                    {"classification.needs_verification": True}
+                ]
+            })
+            pipeline = [
+                {"$group": {"_id": "$classification.predicted_category", "count": {"$sum": 1}}}
+            ]
+            agg = await self.mongo_db.documents.aggregate(pipeline).to_list(length=50)
+            cat_counts = {item["_id"] or "Other": item["count"] for item in agg}
+
+            return {
+                "total_documents": total,
+                "category_counts": cat_counts,
+                "needs_verification": needs_verification,
+                "total_patients": total_patients
+            }
+        return await self.local_store.get_stats()
+
+    # ---- Doctors Management (Direct MongoDB) ----
     async def list_doctors(self) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            cursor = self.mongo_db.doctors.find({}, {"_id": 0})
+            docs = await cursor.to_list(length=200)
+            if docs:
+                return docs
         return await self.local_store.list_doctors()
 
     async def save_doctor(self, doctor: Dict[str, Any]) -> str:
-        return await self.local_store.save_doctor(doctor)
+        doc_id = doctor.get("id") or f"usr-doc-{datetime.utcnow().strftime('%y%m%d%H%M%S')}"
+        doctor["id"] = doc_id
+        if "status" not in doctor:
+            doctor["status"] = "Active"
+        if "created_at" not in doctor:
+            doctor["created_at"] = datetime.utcnow().isoformat()
+
+        await self.local_store.save_doctor(doctor)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.doctors.update_one({"id": doc_id}, {"$set": doctor}, upsert=True)
+        return doc_id
 
     async def get_doctor_by_username(self, username: str) -> Optional[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            doc = await self.mongo_db.doctors.find_one({"username": username}, {"_id": 0})
+            if doc:
+                return doc
         return await self.local_store.get_doctor_by_username(username)
 
     async def get_doctor(self, doc_id: str) -> Optional[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            doc = await self.mongo_db.doctors.find_one({"id": str(doc_id)}, {"_id": 0})
+            if doc:
+                return doc
         return await self.local_store.get_doctor(doc_id)
 
     async def delete_doctor(self, doc_id: str) -> bool:
-        return await self.local_store.delete_doctor(doc_id)
+        await self.local_store.delete_doctor(doc_id)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            res = await self.mongo_db.doctors.delete_one({"id": str(doc_id)})
+            return res.deleted_count > 0
+        return True
 
-    async def get_stats(self) -> Dict[str, Any]:
-        return await self.local_store.get_stats()
-
-    # ---- HMS Delegations ----
+    # ---- HMS Bed Management (Direct MongoDB) ----
     async def list_beds(self) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            cursor = self.mongo_db.beds.find({}, {"_id": 0})
+            beds = await cursor.to_list(length=200)
+            if beds:
+                return beds
         return await self.local_store.list_beds()
 
     async def admit_patient_to_bed(self, bed_number: str, patient_id: str, attending_doctor: str = "Dr. Sarah Jenkins", notes: str = "") -> Optional[Dict[str, Any]]:
-        return await self.local_store.admit_patient_to_bed(bed_number, patient_id, attending_doctor, notes)
+        patient = await self.get_patient(patient_id)
+        patient_name = patient.get("full_name", "Patient") if patient else "Patient"
+        bed_update = {
+            "status": "Occupied",
+            "patient_id": patient_id,
+            "patient_name": patient_name,
+            "admitted_at": datetime.utcnow().isoformat(),
+            "attending_doctor": attending_doctor,
+            "notes": notes
+        }
+        await self.local_store.admit_patient_to_bed(bed_number, patient_id, attending_doctor, notes)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.beds.update_one({"bed_number": bed_number}, {"$set": bed_update})
+            await self.mongo_db.patients.update_one(
+                {"patient_id": patient_id},
+                {"$set": {"admission_status": "Admitted", "bed_number": bed_number, "attending_doctor": attending_doctor}}
+            )
+            return await self.mongo_db.beds.find_one({"bed_number": bed_number}, {"_id": 0})
+        return self.local_store.beds.get(bed_number)
 
     async def discharge_patient_from_bed(self, bed_number: str, notes: str = "") -> Optional[Dict[str, Any]]:
-        return await self.local_store.discharge_patient_from_bed(bed_number, notes)
+        bed = None
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            bed = await self.mongo_db.beds.find_one({"bed_number": bed_number}, {"_id": 0})
+        if not bed:
+            bed = self.local_store.beds.get(bed_number)
 
+        pid = bed.get("patient_id") if bed else None
+        bed_update = {
+            "status": "Available",
+            "patient_id": None,
+            "patient_name": None,
+            "admitted_at": None,
+            "attending_doctor": None,
+            "notes": notes or "Cleaned and available"
+        }
+        await self.local_store.discharge_patient_from_bed(bed_number, notes)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.beds.update_one({"bed_number": bed_number}, {"$set": bed_update})
+            if pid:
+                await self.mongo_db.patients.update_one(
+                    {"patient_id": pid},
+                    {"$set": {"admission_status": "Discharged / Outpatient", "bed_number": None}}
+                )
+            return await self.mongo_db.beds.find_one({"bed_number": bed_number}, {"_id": 0})
+        return self.local_store.beds.get(bed_number)
+
+    # ---- HMS Appointments (Direct MongoDB) ----
     async def list_appointments(self, status: Optional[str] = None, doctor_id: Optional[str] = None, patient_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            query = {}
+            if status:
+                query["status"] = status
+            if doctor_id:
+                query["doctor_id"] = doctor_id
+            if patient_id:
+                query["patient_id"] = patient_id
+            cursor = self.mongo_db.appointments.find(query, {"_id": 0}).sort("appointment_time", 1)
+            apts = await cursor.to_list(length=500)
+            if apts:
+                return apts
         return await self.local_store.list_appointments(status, doctor_id, patient_id)
 
     async def save_appointment(self, apt: Dict[str, Any]) -> str:
-        return await self.local_store.save_appointment(apt)
+        apt_id = apt.get("id") or f"apt-{datetime.utcnow().strftime('%y%m%d%H%M%S')}"
+        apt["id"] = apt_id
+        if "status" not in apt:
+            apt["status"] = "Scheduled"
+        await self.local_store.save_appointment(apt)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.appointments.update_one({"id": apt_id}, {"$set": apt}, upsert=True)
+        return apt_id
 
     async def update_appointment_status(self, apt_id: str, status: str) -> Optional[Dict[str, Any]]:
-        return await self.local_store.update_appointment_status(apt_id, status)
+        await self.local_store.update_appointment_status(apt_id, status)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.appointments.update_one({"id": apt_id}, {"$set": {"status": status}})
+            return await self.mongo_db.appointments.find_one({"id": apt_id}, {"_id": 0})
+        return self.local_store.appointments.get(apt_id)
 
+    # ---- HMS Invoices & Billing (Direct MongoDB) ----
     async def list_invoices(self, patient_id: Optional[str] = None, status: Optional[str] = None) -> List[Dict[str, Any]]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            query = {}
+            if patient_id:
+                query["patient_id"] = patient_id
+            if status:
+                query["payment_status"] = status
+            cursor = self.mongo_db.invoices.find(query, {"_id": 0}).sort("date", -1)
+            invs = await cursor.to_list(length=500)
+            if invs:
+                return invs
         return await self.local_store.list_invoices(patient_id, status)
 
     async def save_invoice(self, inv: Dict[str, Any]) -> str:
-        return await self.local_store.save_invoice(inv)
+        inv_id = inv.get("invoice_id") or f"INV-{datetime.utcnow().strftime('%Y%m%d-%H%M')}"
+        inv["invoice_id"] = inv_id
+        if "payment_status" not in inv:
+            inv["payment_status"] = "Pending"
+        if "date" not in inv:
+            inv["date"] = datetime.utcnow().strftime("%Y-%m-%d")
+        await self.local_store.save_invoice(inv)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.invoices.update_one({"invoice_id": inv_id}, {"$set": inv}, upsert=True)
+        return inv_id
 
     async def pay_invoice(self, invoice_id: str, payment_method: str = "Cash / Card") -> Optional[Dict[str, Any]]:
-        return await self.local_store.pay_invoice(invoice_id, payment_method)
+        await self.local_store.pay_invoice(invoice_id, payment_method)
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            await self.mongo_db.invoices.update_one(
+                {"invoice_id": invoice_id},
+                {"$set": {"payment_status": "Paid", "payment_method": payment_method}}
+            )
+            return await self.mongo_db.invoices.find_one({"invoice_id": invoice_id}, {"_id": 0})
+        return self.local_store.invoices.get(invoice_id)
 
+    # ---- HMS Overview Dashboard (Direct MongoDB) ----
     async def get_hms_overview(self) -> Dict[str, Any]:
+        if self.is_connected_to_mongo and self.mongo_db is not None:
+            total_beds = await self.mongo_db.beds.count_documents({})
+            occupied_beds = await self.mongo_db.beds.count_documents({"status": "Occupied"})
+            bed_occupancy_rate = round((occupied_beds / total_beds * 100), 1) if total_beds > 0 else 0.0
+
+            total_patients = await self.mongo_db.patients.count_documents({})
+            admitted_patients = await self.mongo_db.patients.count_documents({"admission_status": "Admitted"})
+            opd_patients = total_patients - admitted_patients
+
+            active_doctors = await self.mongo_db.doctors.count_documents({"status": "Active"})
+
+            pending_review_docs = await self.mongo_db.documents.count_documents({
+                "$or": [
+                    {"verification_status": {"$in": ["Needs Verification", "Pending Review"]}},
+                    {"classification.needs_verification": True}
+                ]
+            })
+
+            inv_pipeline = [
+                {"$group": {
+                    "_id": "$payment_status",
+                    "total": {"$sum": "$total_amount"}
+                }}
+            ]
+            inv_agg = await self.mongo_db.invoices.aggregate(inv_pipeline).to_list(length=20)
+            total_rev = sum([item["total"] for item in inv_agg if item["_id"] == "Paid"])
+            pending_rev = sum([item["total"] for item in inv_agg if item["_id"] != "Paid"])
+
+            total_appts = await self.mongo_db.appointments.count_documents({})
+            total_docs = await self.mongo_db.documents.count_documents({})
+
+            return {
+                "total_patients": total_patients,
+                "admitted_patients": admitted_patients,
+                "opd_patients": opd_patients,
+                "total_beds": total_beds,
+                "occupied_beds": occupied_beds,
+                "available_beds": total_beds - occupied_beds,
+                "bed_occupancy_rate": bed_occupancy_rate,
+                "active_doctors": active_doctors,
+                "total_appointments": total_appts,
+                "pending_review_documents": pending_review_docs,
+                "total_classified_documents": total_docs,
+                "total_revenue": total_rev,
+                "pending_revenue": pending_rev
+            }
+
         return await self.local_store.get_hms_overview()
 
 

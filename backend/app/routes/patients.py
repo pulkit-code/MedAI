@@ -213,15 +213,15 @@ async def get_patient_doctor_summary(patient_id: str):
     inv_lines = []
     if abnormal_markers:
         critical_count = sum(1 for a in abnormal_markers if a.get("status") == "Critical")
-        top_abnormal = [f"{a['test_name']} ({a['value']} {a.get('unit', '')} - {a['status']})" for a in abnormal_markers[:4]]
-        inv_lines.append(f"Laboratory Alerts ({len(abnormal_markers)} abnormal, {critical_count} critical): {', '.join(top_abnormal)}.")
+        all_abnormal_formatted = [f"{a['test_name']} ({a['value']} {a.get('unit', '')} - {a['status']})" for a in abnormal_markers]
+        inv_lines.append(f"All Laboratory Alerts ({len(abnormal_markers)} abnormal parameter(s), {critical_count} critical): {'; '.join(all_abnormal_formatted)}.")
     elif lab_docs:
         inv_lines.append("Laboratory assays: Documented tests reside within baseline biological intervals.")
     else:
         inv_lines.append("Laboratory assays: No laboratory reports on file.")
 
     if radiology_summaries:
-        rad_parts = [f"{r['modality']} ({r['date']}): {r['impression']}" for r in radiology_summaries[:2]]
+        rad_parts = [f"{r['modality']} ({r['date']}): {r['impression']}" for r in radiology_summaries]
         inv_lines.append(f"Diagnostic Imaging: {'; '.join(rad_parts)}.")
     elif rad_docs:
         inv_lines.append("Diagnostic Imaging: Scans recorded in radiology repository.")
