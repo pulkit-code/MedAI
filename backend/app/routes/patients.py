@@ -153,6 +153,10 @@ async def get_patient_doctor_summary(patient_id: str):
     abnormal_markers = []
     for doc in lab_docs:
         params = doc.get("parsed_data", {}).get("parameters", [])
+        if not params and doc.get("raw_text"):
+            from app.services.parser import extract_laboratory_data
+            parsed_rec = extract_laboratory_data(doc.get("raw_text"))
+            params = [p.model_dump() for p in parsed_rec.parameters]
         for p in params:
             if p.get("status") in ["Low", "High", "Critical"]:
                 abnormal_markers.append({
@@ -247,28 +251,29 @@ async def get_patient_doctor_summary(patient_id: str):
         orders_lines.append("Active Pharmacotherapy: No active outpatient medications recorded.")
     orders_lines.append("Follow-up / Recommendation: Continue scheduled clinical monitoring and MDT review.")
 
-    # Compose clean IAO Brief
-    stored_brief = patient.get("latest_iao_brief")
-    if stored_brief and len(stored_brief.strip()) > 30:
-        holistic_summary = stored_brief
-    else:
-        holistic_summary = (
-            f"[IDENTIFICATION]\n"
-            f"Patient: {p_name} (UHID: {patient.get('patient_id')}) • Age: {p_age}Y • Sex: {p_gender}.\n"
-            f"Record Depth: {total_docs} segregated hospital document(s) across {len([k for k, v in folders.items() if len(v) > 0])} departments.\n\n"
-            f"[I - INVESTIGATIONS & DIAGNOSTICS]\n"
-            f"• " + "\n• ".join(inv_lines) + "\n\n"
-            f"[A - CLINICAL ASSESSMENT]\n"
-            f"• " + "\n• ".join(assessment_lines) + "\n\n"
-            f"[O - ORDERS & MANAGEMENT PLAN]\n"
-            f"• " + "\n• ".join(orders_lines)
-        )
+    # Compose clean up-to-date IAO Brief incorporating all abnormal biomarkers
+    holistic_summary = (
+        f"[IDENTIFICATION]\n"
+        f"Patient: {p_name} (UHID: {patient.get('patient_id')}) • Age: {p_age}Y • Sex: {p_gender}.\n"
+        f"Record Depth: {total_docs} segregated hospital document(s) across {len([k for k, v in folders.items() if len(v) > 0])} departments.\n\n"
+        f"[I - INVESTIGATIONS & DIAGNOSTICS]\n"
+        f"• " + "\n• ".join(inv_lines) + "\n\n"
+        f"[A - CLINICAL ASSESSMENT]\n"
+        f"• " + "\n• ".join(assessment_lines) + "\n\n"
+        f"[O - ORDERS & MANAGEMENT PLAN]\n"
+        f"• " + "\n• ".join(orders_lines)
+    )
+
+    # Save fresh IAO brief to patient profile
+    await db.update_patient(patient_id, {
+        "latest_iao_brief": holistic_summary
+    })
 
     return {
         "patient": patient,
         "total_documents": total_docs,
         "holistic_clinical_summary": holistic_summary,
-        "latest_iao_brief": stored_brief or holistic_summary,
+        "latest_iao_brief": holistic_summary,
         "iao_structured": {
             "investigations": inv_lines,
             "assessment": assessment_lines,

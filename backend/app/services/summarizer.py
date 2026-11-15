@@ -52,7 +52,12 @@ class ClinicalSummarizer:
             return self._summarize_generic(document_id, category, text)
 
     def _summarize_laboratory(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
-        params = parsed.get("parameters", [])
+        params = parsed.get("parameters", []) if parsed else []
+        if not params and text:
+            from app.services.parser import extract_laboratory_data
+            parsed_rec = extract_laboratory_data(text)
+            params = [p.model_dump() for p in parsed_rec.parameters]
+
         abnormals = [p for p in params if p.get("status") in ["Low", "High", "Critical"]]
         criticals = [p for p in params if p.get("status") == "Critical"]
         normals = [p for p in params if p.get("status") == "Normal"]
@@ -113,8 +118,14 @@ class ClinicalSummarizer:
         )
 
     def _summarize_prescription(self, doc_id: str, text: str, parsed: Dict[str, Any]) -> ClinicalSummary:
-        meds = parsed.get("medications", [])
-        symptoms = parsed.get("symptoms", [])
+        meds = parsed.get("medications", []) if parsed else []
+        symptoms = parsed.get("symptoms", []) if parsed else []
+        if not meds and text:
+            from app.services.parser import extract_prescription_data
+            parsed_rec = extract_prescription_data(text)
+            meds = [m.model_dump() for m in parsed_rec.medications]
+            if not symptoms:
+                symptoms = parsed_rec.symptoms
 
         highlights = []
         for m in meds:

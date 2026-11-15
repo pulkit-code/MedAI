@@ -68,6 +68,10 @@ async def summarize_patient_dossier(
 
     for doc in folders.get("Laboratory", []):
         params = doc.get("parsed_data", {}).get("parameters", [])
+        if not params and doc.get("raw_text"):
+            from app.services.parser import extract_laboratory_data
+            parsed_rec = extract_laboratory_data(doc.get("raw_text"))
+            params = [p.model_dump() for p in parsed_rec.parameters]
         for p in params:
             status = p.get("status")
             if status in ["High", "Critical", "Low"]:
