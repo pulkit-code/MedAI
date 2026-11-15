@@ -1,41 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import axios from 'axios';
-import { Shield, Stethoscope, Eye, EyeOff, AlertCircle, Activity, Check, ArrowRight } from 'lucide-react';
+import { Shield, Stethoscope, Eye, EyeOff, AlertCircle, Activity, ArrowRight } from 'lucide-react';
 
 const API_BASE = '/api';
 
 export default function LoginPage({ onLoginSuccess }) {
   const [selectedRole, setSelectedRole] = useState('admin');
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [doctors, setDoctors] = useState([]);
-
-  useEffect(() => {
-    // Fetch available doctors for 1-click convenience
-    axios.get(`${API_BASE}/auth/doctors`)
-      .then(res => setDoctors(res.data))
-      .catch(e => console.warn('Could not load doctors for login:', e));
-  }, []);
 
   const handleSelectRole = (role) => {
     setSelectedRole(role);
-    setError('');
-    if (role === 'admin') {
-      setUsername('admin');
-      setPassword('admin123');
-    } else {
-      setUsername('doctor');
-      setPassword('doctor123');
-    }
-  };
-
-  const handleSelectDoctor = (doc) => {
-    setSelectedRole('doctor');
-    setUsername(doc.username || 'doctor');
-    setPassword('doctor123');
     setError('');
   };
 
@@ -45,7 +23,7 @@ export default function LoginPage({ onLoginSuccess }) {
     setLoading(true);
     try {
       const res = await axios.post(`${API_BASE}/auth/login`, {
-        username_or_email: username,
+        username_or_email: username.trim(),
         password: password,
         role: selectedRole
       });
@@ -125,13 +103,15 @@ export default function LoginPage({ onLoginSuccess }) {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-slate-700 block mb-1">Username or Hospital Email</label>
+              <label className="text-xs font-semibold text-slate-700 block mb-1">
+                {selectedRole === 'admin' ? 'Admin Username or Email' : 'Doctor Username or Email'}
+              </label>
               <input
                 type="text"
                 required
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                placeholder={selectedRole === 'admin' ? 'admin' : 'doctor'}
+                placeholder={selectedRole === 'admin' ? 'Enter admin username or email' : 'Enter doctor username or email'}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition"
               />
             </div>
@@ -144,7 +124,7 @@ export default function LoginPage({ onLoginSuccess }) {
                   required
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Enter password"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 pr-10 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0d5c4d] focus:bg-white transition"
                 />
                 <button
@@ -173,48 +153,6 @@ export default function LoginPage({ onLoginSuccess }) {
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>
           </form>
-
-          {/* Quick Demo Credentials */}
-          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">1-Click Test Credentials:</span>
-            
-            <div className="space-y-1.5">
-              <button
-                type="button"
-                onClick={() => handleSelectRole('admin')}
-                className={`w-full text-left p-2 rounded-xl text-xs flex items-center justify-between border transition ${
-                  selectedRole === 'admin' && username === 'admin'
-                    ? 'bg-emerald-50/80 border-emerald-300 text-[#0d5c4d]'
-                    : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
-                }`}
-              >
-                <div>
-                  <span className="font-semibold block">Hospital Administrator</span>
-                  <span className="text-[11px] text-slate-400 font-mono">admin / admin123</span>
-                </div>
-                {selectedRole === 'admin' && <Check className="w-4 h-4 text-[#0d5c4d]" />}
-              </button>
-
-              {doctors.slice(0, 3).map((d) => (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => handleSelectDoctor(d)}
-                  className={`w-full text-left p-2 rounded-xl text-xs flex items-center justify-between border transition ${
-                    selectedRole === 'doctor' && username === d.username
-                      ? 'bg-emerald-50/80 border-emerald-300 text-[#0d5c4d]'
-                      : 'bg-white border-slate-200 hover:border-slate-300 text-slate-700'
-                  }`}
-                >
-                  <div>
-                    <span className="font-semibold block">{d.full_name}</span>
-                    <span className="text-[11px] text-slate-400 font-mono">@{d.username} ({d.department?.split(' ')[0]})</span>
-                  </div>
-                  {selectedRole === 'doctor' && username === d.username && <Check className="w-4 h-4 text-[#0d5c4d]" />}
-                </button>
-              ))}
-            </div>
-          </div>
 
         </div>
       </div>

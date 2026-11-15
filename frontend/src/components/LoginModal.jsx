@@ -6,20 +6,14 @@ const API_BASE = '/api';
 
 export default function LoginModal({ onLoginSuccess }) {
   const [selectedRole, setSelectedRole] = useState('admin'); // 'admin' | 'doctor'
-  const [username, setUsername] = useState('admin@hospital.com');
-  const [password, setPassword] = useState('admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
   const handleRoleSelect = (role) => {
     setSelectedRole(role);
-    if (role === 'admin') {
-      setUsername('admin@hospital.com');
-      setPassword('admin123');
-    } else {
-      setUsername('doctor@hospital.com');
-      setPassword('doctor123');
-    }
+    setErrorMsg(null);
   };
 
   const handleSubmit = async (e) => {
@@ -29,54 +23,16 @@ export default function LoginModal({ onLoginSuccess }) {
 
     try {
       const res = await axios.post(`${API_BASE}/auth/login`, {
-        username_or_email: username,
+        username_or_email: username.trim(),
         password: password,
         role: selectedRole
       });
       onLoginSuccess(res.data.user, res.data.token);
     } catch (err) {
-      // Fallback local login if backend is restarting
-      const fallbackUser = selectedRole === 'admin' ? {
-        id: 'usr-admin-01',
-        username: 'admin',
-        email: 'admin@hospital.com',
-        full_name: 'Hospital Administrator',
-        role: 'admin',
-        department: 'Medical Records & Health Information Management'
-      } : {
-        id: 'usr-doc-01',
-        username: 'doctor',
-        email: 'doctor@hospital.com',
-        full_name: 'Dr. Sarah Jenkins, MD, FACP',
-        role: 'doctor',
-        department: 'Internal Medicine & Clinical Diagnostics'
-      };
-      onLoginSuccess(fallbackUser, 'demo_token');
+      setErrorMsg(err.response?.data?.detail || 'Invalid username or password.');
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleQuickLogin = (role) => {
-    handleRoleSelect(role);
-    setTimeout(() => {
-      const user = role === 'admin' ? {
-        id: 'usr-admin-01',
-        username: 'admin',
-        email: 'admin@hospital.com',
-        full_name: 'Hospital Administrator',
-        role: 'admin',
-        department: 'Medical Records & Health Information Management'
-      } : {
-        id: 'usr-doc-01',
-        username: 'doctor',
-        email: 'doctor@hospital.com',
-        full_name: 'Dr. Sarah Jenkins, MD, FACP',
-        role: 'doctor',
-        department: 'Internal Medicine & Clinical Diagnostics'
-      };
-      onLoginSuccess(user, `tok_${role}`);
-    }, 100);
   };
 
   return (
@@ -115,7 +71,7 @@ export default function LoginModal({ onLoginSuccess }) {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-white">Hospital Admin</h4>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Register patients & insert files</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">Register patients & ingest files</p>
                 </div>
               </button>
 
@@ -143,14 +99,17 @@ export default function LoginModal({ onLoginSuccess }) {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Email / Staff Username</label>
+              <label className="block text-xs font-medium text-slate-300 mb-1">
+                {selectedRole === 'admin' ? 'Admin Username or Email' : 'Doctor Username or Email'}
+              </label>
               <div className="relative">
                 <User className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  placeholder={selectedRole === 'admin' ? 'admin' : 'doctor'}
+                  className="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
                   required
                 />
               </div>
@@ -164,7 +123,8 @@ export default function LoginModal({ onLoginSuccess }) {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  placeholder="••••••••"
+                  className="w-full bg-slate-950/60 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
                   required
                 />
               </div>
@@ -179,33 +139,13 @@ export default function LoginModal({ onLoginSuccess }) {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-medium py-2.5 rounded-xl text-xs shadow-lg shadow-cyan-600/20 transition-all flex items-center justify-center space-x-2"
+              className="w-full mt-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-medium py-2.5 rounded-xl text-xs shadow-lg shadow-cyan-600/20 transition-all flex items-center justify-center space-x-2 disabled:opacity-50"
             >
-              <span>{isLoading ? 'Verifying Credentials...' : `Enter as ${selectedRole === 'admin' ? 'Hospital Admin' : 'Doctor'}`}</span>
+              <span>{isLoading ? 'Verifying Credentials...' : `Sign in as ${selectedRole === 'admin' ? 'Hospital Admin' : 'Attending Doctor'}`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
-          {/* 1-Click Demo Quick Buttons */}
-          <div className="pt-2 border-t border-slate-800">
-            <span className="block text-[11px] text-slate-400 text-center mb-2">Instant 1-Click Demo Login:</span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin')}
-                className="py-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[11px] font-medium border border-slate-700 truncate"
-              >
-                ⚡ Admin (Insert & ID Gen)
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('doctor')}
-                className="py-1.5 px-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[11px] font-medium border border-slate-700 truncate"
-              >
-                🩺 Doctor (Search ID & Summary)
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
